@@ -1,0 +1,408 @@
+/* phantom-opal — Persona 5 collage layout in the user's own colour.
+ * Same angular panels, halftone, speed-lines and hard shadows as phantom-red,
+ * but every accent is derived from --ck-user-color so each message pops in its
+ * own safe, readable palette. Header and body share one background. */
+
+/* ── Dark (fallback + explicit dark) ──────────────────────────────────── */
+:root, :root[data-mode="dark"] {
+  --ck-font: 'Bebas Neue', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Anton', var(--ck-font-fallback, sans-serif);
+
+  --ck-fg: #f5f5f7;
+  --ck-muted: rgba(245, 245, 247, 0.6);
+  --ck-accent: #a78bfa;
+  --ck-accent-2: #5eead4;
+
+  --ck-border: #a78bfa;
+  --ck-border-width: 0.125rem;
+  --ck-radius: 0;
+  --ck-radius-sm: 0;
+  --ck-shadow: 0.3rem 0.3rem 0 rgba(167, 139, 250, 0.95);
+
+  --ck-overlay-bg: rgba(9, 9, 12, 0.92);
+
+  --ck-head-bg: rgba(17, 17, 19, 0.95);
+  --ck-head-fg: #ffffff;
+  --ck-head-blend: normal;
+  --ck-body-bg: rgba(17, 17, 19, 0.95);
+  --ck-body-fg: #f5f5f7;
+  --ck-name-fg: #ffffff;
+
+  --ck-platform-bg: #a78bfa;
+  --ck-platform-fg: #ffffff;
+  --ck-badge-bg: #ffffff;
+  --ck-badge-fg: #111111;
+  --ck-badge-panel-bg: #000000;
+  --ck-rank-bg: #a78bfa;
+  --ck-rank-fg: #ffffff;
+  --ck-rank-font: 'Anton', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #ffffff;
+  --ck-donation-fg: #a78bfa;
+  --ck-command-bg: #000000;
+  --ck-command-fg: #ffffff;
+  --ck-flag-key: #a78bfa;
+
+  --ck-avatar-radius: 0;
+  --ck-texture: none;
+}
+
+/* ── Light: white collage ─────────────────────────────────────────────── */
+:root[data-mode="light"] {
+  --ck-font: 'Bebas Neue', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Anton', var(--ck-font-fallback, sans-serif);
+
+  --ck-fg: #101010;
+  --ck-muted: rgba(16, 16, 16, 0.62);
+  --ck-accent: #6d28d9;
+  --ck-accent-2: #0d9488;
+
+  --ck-border: #6d28d9;
+  --ck-border-width: 0.125rem;
+  --ck-radius: 0;
+  --ck-radius-sm: 0;
+  --ck-shadow: 0.3rem 0.3rem 0 rgba(16, 16, 16, 0.92);
+
+  --ck-overlay-bg: rgba(250, 250, 252, 0.94);
+
+  --ck-head-bg: rgba(255, 255, 255, 0.96);
+  --ck-head-fg: #101010;
+  --ck-head-blend: normal;
+  --ck-body-bg: rgba(255, 255, 255, 0.96);
+  --ck-body-fg: #101010;
+  --ck-name-fg: #000000;
+
+  --ck-platform-bg: #111111;
+  --ck-platform-fg: #ffffff;
+  --ck-badge-bg: #111111;
+  --ck-badge-fg: #ffffff;
+  --ck-badge-panel-bg: #111111;
+  --ck-rank-bg: #6d28d9;
+  --ck-rank-fg: #ffffff;
+  --ck-rank-font: 'Anton', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #6d28d9;
+  --ck-donation-fg: #ffffff;
+  --ck-command-bg: #000000;
+  --ck-command-fg: #ffffff;
+  --ck-flag-key: #6d28d9;
+
+  --ck-avatar-radius: 0;
+  --ck-texture: none;
+}
+
+/* Backgrounds are confined to the message panels (no feed/row washes). */
+
+/* Per-message palette: borders and hard shadows follow the user's colour. */
+chat-message {
+  --ck-border: var(--ck-user-color, var(--ck-accent));
+  --ck-shadow: 0.3rem 0.3rem 0 color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 82%, #000);
+}
+
+/* Header and body share one background so the panel reads as a single card. */
+chat-message[data-head-color="1"] message-head {
+  background-color: var(--ck-body-bg) !important;
+}
+
+/* Tail uses the user's colour. */
+tail-container {
+  background-color: var(--ck-user-color, var(--ck-accent));
+}
+
+message-container {
+  translate: var(--ck-ox, 0rem) var(--ck-oy, 0rem);
+}
+
+/* ── Skewed collage header with speed-lines ───────────────────────────── */
+message-head {
+  position: relative;
+  overflow: hidden;
+  transform: skewX(calc(var(--ck-skew, 0deg) * -1));
+  background-image: linear-gradient(90deg, var(--ck-user-bg, var(--ck-body-bg)), transparent 40%);
+}
+
+message-head::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.35rem;
+  height: 100%;
+  background: var(--ck-user-color, var(--ck-accent));
+  pointer-events: none;
+}
+
+message-head::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(115deg,
+    transparent 0, transparent 0.8rem,
+    color-mix(in oklab, var(--ck-user-fg, var(--ck-head-fg)) 22%, transparent) 0.8rem,
+    color-mix(in oklab, var(--ck-user-fg, var(--ck-head-fg)) 22%, transparent) 0.86rem,
+    transparent 0.86rem, transparent 1.6rem);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 65%);
+  mask-image: linear-gradient(90deg, transparent, #000 65%);
+  opacity: 0.55;
+  /* Exact 2D tile period of the 115deg stripe keeps the scroll seamless. */
+  background-size: 1.7654rem 3.7859rem;
+  animation: ck-opal-lines calc(7s + var(--ck-noise, 0.5) * 5s) linear var(--ck-delay, 0s) infinite;
+}
+
+/* ── Angular body panels: 40 clip-path shapes seeded per message ──────── */
+message-body {
+  position: relative;
+  overflow: hidden;
+  transform: rotate(calc(var(--ck-rot, 0deg) * 0.4)) skewX(var(--ck-skew, 0deg));
+  clip-path: polygon(0% 0%, 100% 0%, 100% 92%, 94% 100%, 0% 100%);
+  background-image:
+    var(--ck-grain, none),
+    radial-gradient(circle,
+      color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 34%, transparent) 0,
+      color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 34%, transparent) 0.09rem,
+      transparent 0.1rem),
+    linear-gradient(90deg, transparent 0 94%, var(--ck-user-accent, var(--ck-user-color-comp, var(--ck-accent-2))) 94% 100%);
+  background-size: 100% 100%, 0.6rem 0.6rem, 100% 100%;
+  background-blend-mode: overlay, normal, normal;
+  animation: ck-opal-dots calc(2.379s + var(--ck-noise, 0.5) * 1.699s) linear var(--ck-delay, 0s) infinite;
+}
+
+chat-message[data-msg-shape="0"] message-body {
+  clip-path: polygon(0% 0%, 96% 0%, 100% 14%, 100% 89%, 90% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="1"] message-body {
+  clip-path: polygon(0% 0%, 88% 0%, 100% 6%, 100% 84%, 88% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="2"] message-body {
+  clip-path: polygon(0% 16%, 10% 0%, 100% 0%, 100% 86%, 86% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="3"] message-body {
+  clip-path: polygon(0% 0%, 86% 0%, 100% 18%, 100% 100%, 16% 100%, 0% 84%);
+}
+chat-message[data-msg-shape="4"] message-body {
+  clip-path: polygon(0% 0%, 36% 0%, 47% 4%, 58% 0%, 100% 0%, 100% 94%, 84% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="5"] message-body {
+  clip-path: polygon(0% 8%, 6% 0%, 100% 0%, 100% 100%, 14% 100%, 0% 88%);
+}
+chat-message[data-msg-shape="6"] message-body {
+  clip-path: polygon(0% 18%, 16% 0%, 100% 0%, 100% 100%, 15% 100%, 0% 89%);
+}
+chat-message[data-msg-shape="7"] message-body {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 88%, 92% 100%, 58% 100%, 47% 93%, 36% 100%, 12% 100%, 0% 84%);
+}
+chat-message[data-msg-shape="8"] message-body {
+  clip-path: polygon(0% 10%, 4% 0%, 85% 0%, 100% 8%, 100% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="9"] message-body {
+  clip-path: polygon(0% 12%, 12% 0%, 100% 0%, 100% 100%, 42% 100%, 33% 96%, 24% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="10"] message-body {
+  clip-path: polygon(0% 4%, 8% 0%, 88% 0%, 100% 12%, 100% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="11"] message-body {
+  clip-path: polygon(0% 11%, 7% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="12"] message-body {
+  clip-path: polygon(0% 16%, 14% 0%, 96% 0%, 100% 11%, 100% 92%, 90% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="13"] message-body {
+  clip-path: polygon(0% 14%, 4% 0%, 94% 0%, 100% 20%, 100% 82%, 96% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="14"] message-body {
+  clip-path: polygon(0% 10%, 6% 0%, 92% 0%, 100% 8%, 100% 92%, 96% 100%, 12% 100%, 0% 82%);
+}
+chat-message[data-msg-shape="15"] message-body {
+  clip-path: polygon(0% 8%, 16% 0%, 36% 0%, 45% 6%, 54% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="16"] message-body {
+  clip-path: polygon(0% 17%, 13% 0%, 97% 0%, 100% 6%, 100% 92%, 94% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="17"] message-body {
+  clip-path: polygon(0% 14%, 10% 0%, 88% 0%, 100% 18%, 100% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="18"] message-body {
+  clip-path: polygon(0% 8%, 14% 0%, 82% 0%, 100% 16%, 100% 86%, 86% 100%, 4% 100%, 0% 94%);
+}
+chat-message[data-msg-shape="19"] message-body {
+  clip-path: polygon(0% 18%, 10% 0%, 96% 0%, 100% 6%, 100% 100%, 12% 100%, 0% 84%);
+}
+chat-message[data-msg-shape="20"] message-body {
+  clip-path: polygon(0% 0%, 94% 0%, 100% 14%, 100% 84%, 86% 100%, 50% 100%, 43% 94%, 36% 100%, 11% 100%, 0% 88%);
+}
+chat-message[data-msg-shape="21"] message-body {
+  clip-path: polygon(0% 11%, 3% 0%, 92% 0%, 100% 8%, 100% 82%, 94% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="22"] message-body {
+  clip-path: polygon(0% 0%, 96% 0%, 100% 20%, 100% 86%, 82% 100%, 12% 100%, 0% 80%);
+}
+chat-message[data-msg-shape="23"] message-body {
+  clip-path: polygon(0% 4%, 6% 0%, 24% 0%, 35% 7%, 46% 0%, 90% 0%, 100% 16%, 100% 86%, 84% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="24"] message-body {
+  clip-path: polygon(0% 10%, 10% 0%, 82% 0%, 100% 18%, 100% 100%, 4% 100%, 0% 82%);
+}
+chat-message[data-msg-shape="25"] message-body {
+  clip-path: polygon(0% 16%, 4% 0%, 100% 0%, 100% 88%, 94% 100%, 8% 100%, 0% 88%);
+}
+chat-message[data-msg-shape="26"] message-body {
+  clip-path: polygon(0% 0%, 30% 0%, 39% 6%, 48% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="27"] message-body {
+  clip-path: polygon(0% 0%, 86% 0%, 100% 16%, 100% 86%, 84% 100%, 4% 100%, 0% 82%);
+}
+chat-message[data-msg-shape="28"] message-body {
+  clip-path: polygon(0% 16%, 8% 0%, 100% 0%, 100% 100%, 50% 100%, 43% 94%, 36% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="29"] message-body {
+  clip-path: polygon(0% 3%, 8% 0%, 100% 0%, 100% 100%, 42% 100%, 33% 94%, 24% 100%, 4% 100%, 0% 92%);
+}
+chat-message[data-msg-shape="30"] message-body {
+  clip-path: polygon(0% 4%, 16% 0%, 100% 0%, 100% 90%, 82% 100%, 12% 100%, 0% 86%);
+}
+chat-message[data-msg-shape="31"] message-body {
+  clip-path: polygon(0% 11%, 16% 0%, 36% 0%, 43% 5%, 50% 0%, 84% 0%, 100% 6%, 100% 84%, 87% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="32"] message-body {
+  clip-path: polygon(0% 8%, 10% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="33"] message-body {
+  clip-path: polygon(0% 0%, 36% 0%, 43% 7%, 50% 0%, 82% 0%, 100% 14%, 100% 86%, 88% 100%, 8% 100%, 0% 80%);
+}
+chat-message[data-msg-shape="34"] message-body {
+  clip-path: polygon(0% 10%, 14% 0%, 82% 0%, 100% 6%, 100% 90%, 96% 100%, 8% 100%, 0% 82%);
+}
+chat-message[data-msg-shape="35"] message-body {
+  clip-path: polygon(0% 0%, 88% 0%, 100% 4%, 100% 86%, 88% 100%, 12% 100%, 0% 84%);
+}
+chat-message[data-msg-shape="36"] message-body {
+  clip-path: polygon(0% 10%, 18% 0%, 100% 0%, 100% 96%, 92% 100%, 52% 100%, 41% 96%, 30% 100%, 8% 100%, 0% 84%);
+}
+chat-message[data-msg-shape="37"] message-body {
+  clip-path: polygon(0% 10%, 14% 0%, 30% 0%, 39% 5%, 48% 0%, 84% 0%, 100% 6%, 100% 94%, 84% 100%, 10% 100%, 0% 84%);
+}
+chat-message[data-msg-shape="38"] message-body {
+  clip-path: polygon(0% 0%, 90% 0%, 100% 17%, 100% 82%, 92% 100%, 0% 100%);
+}
+chat-message[data-msg-shape="39"] message-body {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 92%, 85% 100%, 20% 100%, 0% 86%);
+}
+
+/* Complementary jagged wedge accent. */
+message-body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 35%;
+  height: 0.3rem;
+  pointer-events: none;
+  background: var(--ck-user-color-comp, var(--ck-accent-2));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 12% 100%);
+  animation: ck-p5-flash var(--ck-speed, 4s) steps(2) var(--ck-delay, 0s) infinite;
+}
+
+/* ── Punchy type + hard graphic trim ──────────────────────────────────── */
+username {
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+  text-shadow: 0.08rem 0.08rem 0 var(--ck-user-color-comp, var(--ck-accent-2));
+}
+
+platform-info,
+user-rank-container,
+donation-container,
+badge-container {
+  box-shadow: 0.15rem 0.15rem 0 var(--ck-user-color-comp, var(--ck-accent-2));
+}
+
+badge-container {
+  box-shadow: 0.15rem 0.15rem 0 var(--ck-user-color, var(--ck-accent));
+}
+
+command {
+  border-left: 0.25rem solid var(--ck-user-color, var(--ck-accent));
+}
+
+#status {
+  box-shadow: 0.15rem 0.15rem 0 var(--ck-accent);
+}
+
+#theme-bar,
+.ck-dropdown {
+  border-radius: 0;
+  box-shadow: 0.25rem 0.25rem 0 var(--ck-accent);
+}
+
+/* ── Light overrides ──────────────────────────────────────────────────── */
+:root[data-mode="light"] message-head::after {
+  mix-blend-mode: normal;
+}
+
+:root[data-mode="light"] username {
+  text-shadow: 0.08rem 0.08rem 0 color-mix(in oklab, var(--ck-user-color-comp, var(--ck-accent-2)) 75%, #000);
+}
+
+:root[data-mode="light"] platform-info,
+:root[data-mode="light"] user-rank-container,
+:root[data-mode="light"] donation-container,
+:root[data-mode="light"] badge-container {
+  box-shadow: 0.15rem 0.15rem 0 color-mix(in oklab, var(--ck-user-color-comp, var(--ck-accent-2)) 75%, #000);
+}
+
+:root[data-mode="light"] message-body {
+  background-image:
+    var(--ck-grain, none),
+    radial-gradient(circle,
+      color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 28%, transparent) 0,
+      color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 28%, transparent) 0.09rem,
+      transparent 0.1rem),
+    linear-gradient(90deg, transparent 0 94%, var(--ck-user-color-comp, var(--ck-accent-2)) 94% 100%);
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────── */
+@keyframes ck-p5-flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+@keyframes ck-opal-lines {
+  from { background-position: 0 0; }
+  to { background-position: 1.7654rem 0; }
+}
+
+/* Same rightward speed as the header lines (0.6/1.7654 of its period). */
+@keyframes ck-opal-dots {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 0 0, 0.6rem 0, 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  message-body::before {
+    animation: none !important;
+  }
+  message-head::after {
+    animation: none !important;
+  }
+  message-head {
+    transform: none !important;
+  }
+  message-body {
+    transform: none !important;
+    animation: none !important;
+  }
+  message-container {
+    translate: 0 0 !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 1.6s;
+  --ck-aged-transform: translateX(1rem) skewX(-8deg) scale(0.95);
+  --ck-aged-filter: blur(0.1rem);
+}
+
+tail-container {
+  outline: 0.125rem solid var(--ck-user-accent, var(--ck-user-color-comp));
+  outline-offset: -0.125rem;
+}

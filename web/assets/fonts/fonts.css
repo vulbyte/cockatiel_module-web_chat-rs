@@ -1,0 +1,320 @@
+/* Vendored @font-face declarations for the Cockatiel web-chat OBS overlay.
+ *
+ * This file is generated/maintained by the font-vendoring step; see
+ * SOURCES.md for provenance and licenses. Offline-only: every src is a
+ * relative path to a local file (submodule or bundled copy) — no CDNs.
+ * Declarations are lazy: the browser fetches a face only when a theme uses it.
+ * Paths are relative to this file (web/assets/fonts/).
+ */
+
+/* Geist */
+@font-face {
+  font-family: 'Geist';
+  src: url('geist/packages/next/dist/fonts/geist-sans/Geist-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist';
+  src: url('geist/packages/next/dist/fonts/geist-sans/Geist-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist';
+  src: url('geist/packages/next/dist/fonts/geist-sans/Geist-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Inter */
+@font-face {
+  font-family: 'Inter';
+  src: url('inter/docs/font-files/Inter-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('inter/docs/font-files/Inter-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Inter';
+  src: url('inter/docs/font-files/Inter-Black.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* IBM Plex Mono */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('bundled/ibmplexmono/IBMPlexMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('bundled/ibmplexmono/IBMPlexMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* JetBrains Mono */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('jetbrains-mono/fonts/webfonts/JetBrainsMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('jetbrains-mono/fonts/webfonts/JetBrainsMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Orbitron */
+@font-face {
+  font-family: 'Orbitron';
+  src: url('orbitron/webfonts/orbitron-medium-webfont.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Orbitron';
+  src: url('orbitron/webfonts/orbitron-bold-webfont.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Orbitron';
+  src: url('orbitron/webfonts/orbitron-black-webfont.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Cinzel (variable) */
+@font-face {
+  font-family: 'Cinzel';
+  src: url('bundled/cinzel/Cinzel[wght].ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* EB Garamond (variable) */
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('bundled/ebgaramond/EBGaramond[wght].ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'EB Garamond';
+  src: url('bundled/ebgaramond/EBGaramond-Italic[wght].ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* IM Fell English */
+@font-face {
+  font-family: 'IM Fell English';
+  src: url('bundled/imfellenglish/IMFeENrm28P.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IM Fell English';
+  src: url('bundled/imfellenglish/IMFeENit28P.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Cormorant */
+@font-face {
+  font-family: 'Cormorant';
+  src: url('cormorant/fonts/webfonts/Cormorant-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant';
+  src: url('cormorant/fonts/webfonts/Cormorant-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bebas Neue */
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('bundled/bebasneue/BebasNeue-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Anton */
+@font-face {
+  font-family: 'Anton';
+  src: url('bundled/anton/Anton-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Archivo Black */
+@font-face {
+  font-family: 'Archivo Black';
+  src: url('archivo/fonts/webfonts/Archivo-Black.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bangers */
+@font-face {
+  font-family: 'Bangers';
+  src: url('bundled/bangers/Bangers-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Comic Neue */
+@font-face {
+  font-family: 'Comic Neue';
+  src: url('bundled/comicneue/ComicNeue-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Comic Neue';
+  src: url('bundled/comicneue/ComicNeue-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Comic Neue';
+  src: url('bundled/comicneue/ComicNeue-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Comic Neue';
+  src: url('bundled/comicneue/ComicNeue-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Patrick Hand */
+@font-face {
+  font-family: 'Patrick Hand';
+  src: url('bundled/patrickhand/PatrickHand-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Caveat (variable) */
+@font-face {
+  font-family: 'Caveat';
+  src: url('bundled/caveat/Caveat[wght].ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Press Start 2P */
+@font-face {
+  font-family: 'Press Start 2P';
+  src: url('bundled/pressstart2p/PressStart2P-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* VT323 */
+@font-face {
+  font-family: 'VT323';
+  src: url('bundled/vt323/VT323-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Monoton */
+@font-face {
+  font-family: 'Monoton';
+  src: url('bundled/monoton/Monoton-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bungee */
+@font-face {
+  font-family: 'Bungee';
+  src: url('bundled/bungee/Bungee-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Nunito (variable) */
+@font-face {
+  font-family: 'Nunito';
+  src: url('nunito/fonts/variable/Nunito[wght].ttf') format('truetype');
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nunito';
+  src: url('nunito/fonts/variable/Nunito-Italic[wght].ttf') format('truetype');
+  font-weight: 200 1000;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Special Elite */
+@font-face {
+  font-family: 'Special Elite';
+  src: url('bundled/specialelite/SpecialElite-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Share Tech Mono */
+@font-face {
+  font-family: 'Share Tech Mono';
+  src: url('bundled/sharetechmono/ShareTechMono-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

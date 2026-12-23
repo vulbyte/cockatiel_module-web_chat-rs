@@ -1,0 +1,173 @@
+/* win11 — Windows 11 Fluent: Mica/Acrylic translucent panels, soft rounded
+ * corners, Segoe-style type and the Fluent blue accent. Static (no motion). */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Segoe UI Variable', 'Segoe UI', 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Segoe UI Variable', 'Segoe UI', 'Geist', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #f3f3f3;
+  --ck-muted: rgba(243, 243, 243, 0.62);
+  --ck-accent: #60cdff;
+  --ck-accent-2: #ff99a4;
+
+  --ck-border: rgba(255, 255, 255, 0.08);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.5rem;
+  --ck-radius-sm: 0.25rem;
+  --ck-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.28);
+
+  --ck-overlay-bg: rgba(32, 32, 32, 0.78);
+
+  --ck-head-bg: rgba(36, 36, 36, 0.72);
+  --ck-head-fg: #ffffff;
+  --ck-head-blend: normal;
+  --ck-body-bg: rgba(28, 28, 28, 0.78);
+  --ck-body-fg: #f3f3f3;
+  --ck-name-fg: #ffffff;
+
+  --ck-platform-bg: rgba(255, 255, 255, 0.08);
+  --ck-platform-fg: #ffffff;
+  --ck-badge-bg: rgba(255, 255, 255, 0.08);
+  --ck-badge-fg: #ffffff;
+  --ck-badge-panel-bg: rgba(0, 0, 0, 0.3);
+  --ck-rank-bg: rgba(96, 205, 255, 0.18);
+  --ck-rank-fg: #9fe4ff;
+  --ck-rank-font: 'Segoe UI Variable', 'Segoe UI', 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #60cdff;
+  --ck-donation-fg: #003547;
+  --ck-command-bg: rgba(0, 0, 0, 0.3);
+  --ck-command-fg: #cfeeff;
+  --ck-flag-key: #60cdff;
+
+  --ck-avatar-radius: 0.45rem;
+  --ck-texture: none;
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'Segoe UI Variable', 'Segoe UI', 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Segoe UI Variable', 'Segoe UI', 'Geist', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #1b1b1b;
+  --ck-muted: rgba(0, 0, 0, 0.55);
+  --ck-accent: #005fb8;
+  --ck-accent-2: #c42b1c;
+
+  --ck-border: rgba(0, 0, 0, 0.08);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.5rem;
+  --ck-radius-sm: 0.25rem;
+  --ck-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.14);
+
+  --ck-overlay-bg: rgba(249, 249, 249, 0.82);
+
+  --ck-head-bg: rgba(252, 252, 252, 0.78);
+  --ck-head-fg: #1b1b1b;
+  --ck-head-blend: normal;
+  --ck-body-bg: rgba(249, 249, 249, 0.8);
+  --ck-body-fg: #1b1b1b;
+  --ck-name-fg: #1b1b1b;
+
+  --ck-platform-bg: rgba(0, 0, 0, 0.06);
+  --ck-platform-fg: #1b1b1b;
+  --ck-badge-bg: rgba(0, 0, 0, 0.06);
+  --ck-badge-fg: #1b1b1b;
+  --ck-badge-panel-bg: rgba(0, 0, 0, 0.07);
+  --ck-rank-bg: rgba(0, 95, 184, 0.12);
+  --ck-rank-fg: #00447a;
+  --ck-rank-font: 'Segoe UI Variable', 'Segoe UI', 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #005fb8;
+  --ck-donation-fg: #ffffff;
+  --ck-command-bg: rgba(0, 0, 0, 0.05);
+  --ck-command-fg: #1b1b1b;
+  --ck-flag-key: #005fb8;
+
+  --ck-avatar-radius: 0.45rem;
+  --ck-texture: none;
+}
+
+/* ── Fluent acrylic surfaces ────────────────────────────────────────── */
+chat-message {
+  padding: 0.65rem 0.8rem;
+}
+
+message-head,
+message-body {
+  border: var(--ck-border-width) solid var(--ck-border);
+  backdrop-filter: blur(1rem) saturate(1.15);
+  -webkit-backdrop-filter: blur(1rem) saturate(1.15);
+}
+
+message-head {
+  border-radius: var(--ck-radius) var(--ck-radius) 0.25rem var(--ck-radius);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 60%);
+  box-shadow:
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.1),
+    var(--ck-shadow);
+}
+
+tail-container {
+  background-color: var(--ck-head-bg-actual, var(--ck-head-bg));
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 60%);
+}
+
+message-body {
+  margin-top: 0.2rem;
+  border-radius: 0.25rem var(--ck-radius) var(--ck-radius) var(--ck-radius);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 55%);
+  box-shadow:
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.06),
+    var(--ck-shadow);
+  color: var(--ck-body-fg);
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+/* ── Fluent controls ────────────────────────────────────────────────── */
+username {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-avatar-radius);
+  box-shadow: inset 0 0.0625rem 0 rgba(255, 255, 255, 0.1);
+}
+
+badge-container {
+  background: transparent;
+}
+
+command {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: 0.375rem;
+}
+
+icon-container {
+  border: 0.0625rem solid var(--ck-border);
+  box-shadow: inset 0 0.0625rem 0 rgba(255, 255, 255, 0.16);
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: var(--ck-border-width) solid var(--ck-border);
+  backdrop-filter: blur(1rem) saturate(1.15);
+  -webkit-backdrop-filter: blur(1rem) saturate(1.15);
+  box-shadow: inset 0 0.0625rem 0 rgba(255, 255, 255, 0.1);
+}
+
+message-head {
+  border-left: 0.2rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ck-accent));
+}
+tail-container {
+  background-color: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 45%, var(--ck-mix-bg));
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ck-accent));
+  outline-offset: -0.125rem;
+}

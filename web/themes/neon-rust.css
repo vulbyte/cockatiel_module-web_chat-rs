@@ -1,0 +1,270 @@
+/* neon-rust — Cyberpunk 2077-inspired neon grunge terminal.
+ * Black graphite base, cyan/magenta/acid-yellow accents, scanline sweeps,
+ * chromatic-aberration text and clipped-corner chamfers. Dark = deep neon
+ * night; light = washed "daylight terminal" with dark text and colored ink. */
+
+/* ── Dark (fallback + explicit dark) ─────────────────────────────────── */
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Share Tech Mono', var(--ck-font-fallback, monospace);
+  --ck-font-mono: 'Orbitron', var(--ck-font-fallback, monospace);
+
+  --ck-fg: #dff9ff;
+  --ck-muted: rgba(159, 232, 240, 0.6);
+  --ck-accent: #00f0ff;
+  --ck-accent-2: #ff2e88;
+
+  --ck-border: rgba(0, 240, 255, 0.35);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.35rem;
+  --ck-radius-sm: 0.15rem;
+  --ck-shadow: 0 0.35rem 0.9rem rgba(0, 0, 0, 0.55);
+
+  --ck-overlay-bg: rgba(6, 8, 10, 0.9);
+
+  --ck-head-bg: #0a0f13;
+  --ck-head-fg: #aef6ff;
+  --ck-head-blend: screen;
+  --ck-body-bg: #07090b;
+  --ck-body-fg: #d9f7ff;
+  --ck-name-fg: #00f0ff;
+
+  --ck-platform-bg: #0a1114;
+  --ck-platform-fg: #00f0ff;
+  --ck-badge-bg: #12181c;
+  --ck-badge-fg: #f5ff3a;
+  --ck-badge-panel-bg: #05080a;
+  --ck-rank-bg: #ff2e88;
+  --ck-rank-fg: #08040a;
+  --ck-rank-font: 'Orbitron', sans-serif;
+  --ck-donation-bg: #f5ff3a;
+  --ck-donation-fg: #0a0a06;
+  --ck-command-bg: #0b1418;
+  --ck-command-fg: #6ff8ff;
+  --ck-flag-key: #f5ff3a;
+
+  --ck-avatar-radius: 0.15rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+
+  --ck-texture: none;
+  --ck-grain: none;
+}
+
+/* ── Light ───────────────────────────────────────────────────────────── */
+:root[data-mode="light"] {
+  --ck-font: 'Share Tech Mono', var(--ck-font-fallback, monospace);
+  --ck-font-mono: 'Orbitron', var(--ck-font-fallback, monospace);
+
+  --ck-fg: #08191b;
+  --ck-muted: rgba(8, 25, 27, 0.58);
+  --ck-accent: #007a86;
+  --ck-accent-2: #b3125f;
+
+  --ck-border: rgba(0, 90, 100, 0.35);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.35rem;
+  --ck-radius-sm: 0.15rem;
+  --ck-shadow: 0 0.3rem 0.8rem rgba(20, 50, 55, 0.18);
+
+  --ck-overlay-bg: rgba(233, 240, 238, 0.94);
+
+  --ck-head-bg: #d5e0dd;
+  --ck-head-fg: #062427;
+  --ck-head-blend: normal;
+  --ck-body-bg: #eef3f1;
+  --ck-body-fg: #0a1a1c;
+  --ck-name-fg: #08191b;
+
+  --ck-platform-bg: #f5f9f8;
+  --ck-platform-fg: #006a72;
+  --ck-badge-bg: #dbe6e3;
+  --ck-badge-fg: #10221d;
+  --ck-badge-panel-bg: #c6d2cf;
+  --ck-rank-bg: #b3125f;
+  --ck-rank-fg: #fff3f8;
+  --ck-rank-font: 'Orbitron', sans-serif;
+  --ck-donation-bg: #b7c400;
+  --ck-donation-fg: #10130a;
+  --ck-command-bg: #dfe8e6;
+  --ck-command-fg: #053033;
+  --ck-flag-key: #007a86;
+
+  --ck-avatar-radius: 0.15rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+
+  --ck-texture: none;
+  --ck-grain: none;
+}
+
+/* ── Structure ───────────────────────────────────────────────────────── */
+chat-message {
+  padding: 0.5rem 0.45rem;
+  transform: skewX(var(--ck-skew, 0deg));
+  transform-origin: center left;
+}
+
+message-container {
+  filter: hue-rotate(calc(var(--ck-hue, 0) * 0.15deg));
+}
+
+message-head {
+  position: relative;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 0.7rem) 0,
+    100% 0.7rem,
+    100% 100%,
+    0.5rem 100%,
+    0 100%
+  );
+  background-image:
+    linear-gradient(90deg, rgba(0, 240, 255, 0.1), transparent 40%),
+    var(--ck-grain, none);
+  background-blend-mode: screen, overlay;
+  box-shadow:
+    inset 0 0 0.6rem rgba(0, 240, 255, 0.15),
+    inset 0 -0.0625rem 0 rgba(255, 46, 136, 0.35);
+  animation: ck-neon-flicker 6s steps(1, end) var(--ck-delay, 0s) infinite;
+}
+
+message-head::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0.7rem;
+  width: 2.4rem;
+  height: 0.12rem;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 65%, var(--ck-mix-fg)), color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ck-mix-fg)));
+  opacity: 0.85;
+}
+
+message-body {
+  position: relative;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 0.6rem),
+    calc(100% - 0.6rem) 100%,
+    0 100%
+  );
+  background-color: var(--ck-body-bg);
+  background-image:
+    linear-gradient(rgba(0, 240, 255, 0.05) 0.0625rem, transparent 0.0625rem),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.05) 0.0625rem, transparent 0.0625rem),
+    var(--ck-grain, none);
+  background-size: 0.75rem 0.75rem, 0.75rem 0.75rem, auto;
+  background-blend-mode: screen, screen, overlay;
+  box-shadow:
+    inset 0 0 0.4rem rgba(0, 240, 255, 0.1),
+    inset 0.12rem 0 0 rgba(255, 46, 136, 0.4);
+}
+
+/* Moving scanline sweep across the body. */
+message-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0,
+    rgba(0, 240, 255, 0.12) 48%,
+    rgba(0, 240, 255, 0.16) 50%,
+    rgba(0, 240, 255, 0.12) 52%,
+    transparent 100%
+  );
+  background-size: 100% 2.4rem;
+  background-repeat: no-repeat;
+  opacity: 0.5;
+  animation: ck-scan-sweep var(--ck-speed, 4s) linear var(--ck-delay, 0s) infinite;
+}
+
+username {
+  text-shadow:
+    0.045rem 0 rgba(255, 46, 136, 0.7),
+    -0.045rem 0 rgba(0, 240, 255, 0.7);
+  animation: ck-neon-flicker 5s steps(1, end) var(--ck-delay, 0s) infinite;
+}
+
+platform-info {
+  border: 0.0625rem solid var(--ck-accent);
+  box-shadow: inset 0 0 0 0.0625rem rgba(0, 240, 255, 0.25);
+}
+
+user-perms {
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.3rem) 100%, 0 100%);
+  border-left: 0.12rem solid var(--ck-accent-2);
+}
+
+user-rank-container {
+  clip-path: polygon(0.3rem 0, 100% 0, 100% 100%, 0 100%);
+  box-shadow: inset 0 0 0 0.0625rem rgba(255, 46, 136, 0.35);
+}
+
+donation-container {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.3rem), calc(100% - 0.3rem) 100%, 0 100%);
+  box-shadow: inset 0 0 0 0.0625rem rgba(245, 255, 58, 0.35);
+}
+
+badge-container {
+  border: 0.0625rem solid var(--ck-accent-2);
+  box-shadow: inset 0 0 0.4rem rgba(255, 46, 136, 0.3);
+}
+
+icon-container {
+  border: 0.0625rem solid var(--ck-accent);
+}
+
+command {
+  border-left: 0.2rem solid var(--ck-accent-2);
+  box-shadow: inset 0 0 0.5rem rgba(0, 240, 255, 0.12);
+  text-transform: uppercase;
+}
+
+/* Chrome. */
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.0625rem solid var(--ck-border);
+  box-shadow: var(--ck-shadow);
+}
+#status {
+  text-transform: uppercase;
+  letter-spacing: 0.06rem;
+}
+#theme-bar,
+.ck-dropdown {
+  clip-path: polygon(0 0, calc(100% - 0.5rem) 0, 100% 0.5rem, 100% 100%, 0.5rem 100%, 0 100%);
+}
+
+@keyframes ck-scan-sweep {
+  0% { background-position: 0 -2.4rem; }
+  100% { background-position: 0 calc(100% + 2.4rem); }
+}
+
+@keyframes ck-neon-flicker {
+  0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+  20%, 24%, 55% { opacity: 0.55; }
+  21%, 56% { opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  chat-message,
+  message-container,
+  message-head,
+  message-body::after,
+  username {
+    animation: none !important;
+    transition: none !important;
+  }
+  message-body::after {
+    opacity: 0.25;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 1.8s;
+  --ck-aged-transform: translateX(var(--ck-ox, 0rem)) scaleX(1.04) skewX(var(--ck-skew, 0deg));
+  --ck-aged-filter: blur(0.2rem) brightness(1.3);
+}

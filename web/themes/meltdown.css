@@ -1,0 +1,347 @@
+/* meltdown — psychedelic: warped organic blobs, hue-cycling gradients,
+ * molten border wobble, groovy wavy edges and trippy repeats. */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Bungee', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Monoton', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #f6e9ff;
+  --ck-muted: rgba(246, 233, 255, 0.6);
+  --ck-accent: #62ffd0;
+  --ck-accent-2: #ff5ec4;
+
+  --ck-border: rgba(255, 255, 255, 0.3);
+  --ck-border-width: 0.125rem;
+  --ck-radius: 2rem;
+  --ck-radius-sm: 1.1rem;
+  --ck-shadow: 0 0.35rem 0.9rem rgba(0, 0, 0, 0.45);
+
+  --ck-overlay-bg: rgba(12, 6, 22, 0.8);
+
+  --ck-head-bg: rgba(40, 12, 66, 0.72);
+  --ck-head-fg: #fdf3ff;
+  --ck-head-blend: screen;
+  --ck-body-bg: rgba(26, 8, 44, 0.62);
+  --ck-body-fg: #f8eeff;
+  --ck-name-fg: #ffd2ff;
+
+  --ck-platform-bg: rgba(98, 255, 208, 0.18);
+  --ck-platform-fg: #9bffe6;
+  --ck-badge-bg: rgba(255, 94, 196, 0.2);
+  --ck-badge-fg: #ffd2f4;
+  --ck-badge-panel-bg: rgba(10, 4, 20, 0.6);
+  --ck-rank-bg: rgba(255, 94, 196, 0.22);
+  --ck-rank-fg: #ffe0f8;
+  --ck-rank-font: 'Bungee', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: rgba(98, 255, 208, 0.24);
+  --ck-donation-fg: #062a24;
+  --ck-command-bg: rgba(8, 3, 18, 0.7);
+  --ck-command-fg: #9bffe6;
+  --ck-flag-key: #62ffd0;
+
+  --ck-avatar-radius: 45% 55% 50% 50%;
+  --ck-texture: none;
+
+  --md-bg: rgba(20, 6, 36, 0.55);
+  --md-line: rgba(255, 255, 255, 0.22);
+  --md-glow: rgba(180, 120, 255, 0.5);
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'Bungee', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Monoton', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #3a1a4a;
+  --ck-muted: rgba(58, 26, 74, 0.58);
+  --ck-accent: #00a98a;
+  --ck-accent-2: #d6338f;
+
+  --ck-border: rgba(90, 30, 120, 0.32);
+  --ck-border-width: 0.125rem;
+  --ck-radius: 2rem;
+  --ck-radius-sm: 1.1rem;
+  --ck-shadow: 0 0.3rem 0.8rem rgba(90, 40, 100, 0.2);
+
+  --ck-overlay-bg: rgba(255, 248, 255, 0.82);
+
+  --ck-head-bg: rgba(255, 220, 250, 0.78);
+  --ck-head-fg: #4a1560;
+  --ck-head-blend: normal;
+  --ck-body-bg: rgba(255, 244, 255, 0.8);
+  --ck-body-fg: #3a1a4a;
+  --ck-name-fg: #a3197a;
+
+  --ck-platform-bg: rgba(0, 169, 138, 0.16);
+  --ck-platform-fg: #00735e;
+  --ck-badge-bg: rgba(214, 51, 143, 0.16);
+  --ck-badge-fg: #a3197a;
+  --ck-badge-panel-bg: rgba(255, 240, 255, 0.7);
+  --ck-rank-bg: rgba(214, 51, 143, 0.16);
+  --ck-rank-fg: #a3197a;
+  --ck-rank-font: 'Bungee', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: rgba(0, 169, 138, 0.22);
+  --ck-donation-fg: #005a4a;
+  --ck-command-bg: rgba(255, 255, 255, 0.6);
+  --ck-command-fg: #7a1a8a;
+  --ck-flag-key: #00735e;
+
+  --ck-avatar-radius: 45% 55% 50% 50%;
+  --ck-texture: none;
+
+  --md-bg: rgba(255, 244, 255, 0.72);
+  --md-line: rgba(90, 30, 120, 0.24);
+  --md-glow: rgba(214, 120, 230, 0.45);
+}
+
+/* ── warped blob panels ─────────────────────────────────────────────── */
+chat-message {
+  padding: 0.9rem 1.2rem;
+}
+
+message-head {
+  position: relative;
+  border-style: solid;
+  border-radius: 2rem 1rem 2.4rem 1.2rem;
+  background-color: var(--ck-head-bg);
+  box-shadow: var(--ck-shadow);
+  overflow: hidden;
+  text-shadow: 0 0.0625rem 0.2rem rgba(0, 0, 0, 0.55);
+}
+
+/* Gradient lives on ::before so hue-cycling only tints the background and
+   the 360deg turn loops seamlessly (no background-position jump). */
+message-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: linear-gradient(
+    120deg,
+    hsl(calc(var(--ck-hue, 280) + 0) 92% 62% / 0.72),
+    hsl(calc(var(--ck-hue, 280) + 90) 92% 58% / 0.72),
+    hsl(calc(var(--ck-hue, 280) + 180) 92% 62% / 0.72)
+  );
+  background-size: 220% 220%;
+  background-position: calc(var(--ck-pattern, 0) * 7%) 0;
+  animation: md-slide calc(var(--ck-speed, 5s) * 3.2) linear var(--ck-delay, 0s) infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+message-head > * {
+  position: relative;
+  z-index: 1;
+}
+
+message-head::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: repeating-radial-gradient(
+    circle at
+      calc(20% + var(--ck-noise, 0.5) * 60%)
+      calc(20% + var(--ck-msg-hue, 0) * 0.1667%),
+    var(--md-line) 0 0.125rem,
+    transparent 0.125rem 0.75rem
+  );
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 2;
+}
+
+message-body {
+  position: relative;
+  border-style: solid;
+  margin-top: 0.35rem;
+  padding: 1.1rem 1.2rem 1.15rem;
+  background-color: var(--md-bg);
+  background-image: linear-gradient(
+    135deg,
+    hsl(calc(var(--ck-hue, 280) + 45) 90% 60% / 0.18),
+    transparent 45%
+  );
+  background-size: auto;
+  background-blend-mode: screen;
+  translate: var(--ck-ox, 0rem) var(--ck-oy, 0rem);
+  box-shadow:
+    inset 0 0 0.9rem var(--md-glow),
+    var(--ck-shadow);
+  font-size: 1.15rem;
+  line-height: 1.4;
+  animation: md-blob calc(var(--ck-speed, 5s) * 1.6) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+/* ── groovy type ────────────────────────────────────────────────────── */
+username {
+  font-family: 'Monoton', var(--ck-font-fallback, sans-serif);
+  font-size: 1.75rem;
+  letter-spacing: 0.03rem;
+  text-transform: uppercase;
+  text-shadow:
+    0 0.09rem 0.22rem rgba(0, 0, 0, 0.7),
+    0.09375rem 0 0 hsl(calc(var(--ck-hue, 280) + 150) 90% 60%),
+    -0.09375rem 0 0 hsl(calc(var(--ck-hue, 280) + 300) 90% 62%);
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  border: 0.09375rem solid var(--md-line);
+  border-radius: 1.1rem 0.5rem 1.2rem 0.6rem;
+  background-image: linear-gradient(
+    130deg,
+    hsl(calc(var(--ck-hue, 280) + 60) 90% 62% / 0.2),
+    transparent 60%
+  );
+  font-family: 'Bungee', var(--ck-font-fallback, sans-serif);
+  font-size: 0.68rem;
+  text-shadow: 0 0.0625rem 0.18rem rgba(0, 0, 0, 0.65);
+}
+
+/* Opaque safe fills so the header ripple never shows through the pills. */
+user-perms,
+user-rank-container {
+  background-image: none;
+}
+
+user-perms {
+  background-color: color-mix(in oklab, var(--ck-perm-color, var(--ck-badge-fg)) 45%, var(--ck-mix-bg));
+  color: color-mix(in oklab, var(--ck-perm-color, var(--ck-badge-fg)) 62%, var(--ck-mix-fg));
+}
+
+user-rank-container {
+  background-color: color-mix(in oklab, var(--ck-rank-color, var(--ck-rank-fg)) 45%, var(--ck-mix-bg));
+  color: color-mix(in oklab, var(--ck-rank-color, var(--ck-rank-fg)) 62%, var(--ck-mix-fg));
+}
+
+user-score-container,
+merit-container {
+  text-shadow: 0 0.0625rem 0.18rem rgba(0, 0, 0, 0.65);
+}
+
+command {
+  border: 0.09375rem solid var(--md-line);
+  border-radius: 0.9rem 0.4rem 1rem 0.5rem;
+  background-image: repeating-linear-gradient(
+    60deg,
+    hsl(calc(var(--ck-hue, 280) + 30) 90% 60% / 0.12) 0 0.3rem,
+    transparent 0.3rem 0.6rem
+  );
+  font-family: 'Bungee', var(--ck-font-fallback, monospace);
+  font-size: 0.9rem;
+}
+
+badge-container {
+  border: 0.09375rem solid var(--md-line);
+  border-radius: 1.2rem 0.6rem 1.1rem 0.5rem;
+}
+
+icon-container {
+  border: 0.09375rem solid var(--md-line);
+  animation:
+    md-icon-blob calc(var(--ck-speed, 5s) * 1.6) ease-in-out var(--ck-delay, 0s) infinite,
+    md-icon-hue calc(var(--ck-speed, 5s) * 3.2) linear var(--ck-delay, 0s) infinite;
+}
+
+icon-container > img {
+  animation: md-icon-blob calc(var(--ck-speed, 5s) * 1.6) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.09375rem solid var(--md-line);
+  border-radius: 1rem 0.5rem 1.1rem 0.6rem;
+  background-image: linear-gradient(
+    130deg,
+    hsl(calc(var(--ck-hue, 280) + 90) 90% 60% / 0.14),
+    transparent 60%
+  );
+}
+
+/* ── molten motion ──────────────────────────────────────────────────── */
+@keyframes md-blob {
+  0%, 100% { border-radius: 2rem 1rem 2.4rem 1.2rem; }
+  33% { border-radius: 1rem 2.5rem 1rem 2rem; }
+  66% { border-radius: 2.5rem 1.2rem 2rem 1rem; }
+}
+
+@keyframes md-slide {
+  0%, 100% { filter: hue-rotate(0deg); }
+  50% { filter: hue-rotate(180deg); }
+}
+
+@keyframes md-icon-blob {
+  0%, 100% { border-radius: 45% 55% 50% 50%; }
+  33% { border-radius: 55% 45% 52% 48%; }
+  66% { border-radius: 48% 52% 45% 55%; }
+}
+
+@keyframes md-icon-hue {
+  0%, 100% { border-color: hsl(calc(var(--ck-hue, 280) + 0) 90% 65% / 0.55); }
+  33% { border-color: hsl(calc(var(--ck-hue, 280) + 120) 90% 65% / 0.55); }
+  66% { border-color: hsl(calc(var(--ck-hue, 280) + 240) 90% 65% / 0.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  message-head,
+  message-head::before,
+  message-body,
+  message-container,
+  icon-container,
+  icon-container > img,
+  chat-message {
+    animation: none !important;
+    transition: none !important;
+  }
+  message-body {
+    border-radius: var(--ck-radius);
+    translate: none !important;
+  }
+  icon-container,
+  icon-container > img {
+    border-radius: var(--ck-avatar-radius) !important;
+  }
+  chat-message {
+    transform: none !important;
+  }
+}
+
+/* Light mode: softer shadow so text stays legible on pale gradients. */
+:root[data-mode="light"] message-head,
+:root[data-mode="light"] platform-info,
+:root[data-mode="light"] user-perms,
+:root[data-mode="light"] user-rank-container,
+:root[data-mode="light"] donation-container,
+:root[data-mode="light"] user-score-container,
+:root[data-mode="light"] merit-container {
+  text-shadow: 0 0.0625rem 0.16rem rgba(60, 20, 70, 0.35);
+}
+
+:root[data-mode="light"] username {
+  text-shadow:
+    0 0.09rem 0.2rem rgba(255, 255, 255, 0.6),
+    0.09375rem 0 0 hsl(calc(var(--ck-hue, 280) + 150) 75% 45% / 0.75),
+    -0.09375rem 0 0 hsl(calc(var(--ck-hue, 280) + 300) 75% 45% / 0.75);
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 2.6s;
+  --ck-aged-transform: translateY(0.6rem) scaleY(0.85) rotate(var(--ck-rot, 0deg));
+  --ck-aged-filter: blur(0.3rem) hue-rotate(80deg);
+}
+
+message-head {
+  border-left: 0.22rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ck-accent));
+}
+tail-container {
+  background-color: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 45%, var(--ck-mix-bg));
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ck-accent));
+  outline-offset: -0.125rem;
+}

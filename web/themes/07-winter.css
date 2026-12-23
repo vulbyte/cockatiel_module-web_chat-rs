@@ -1,0 +1,450 @@
+/* 07-winter — generic winter holiday, no text.
+ * Snowy ice blue/white/silver, falling procedural snow, frosted glass
+ * panels, pine-green and candle-gold accents, knitted borders.
+ * Dark = winter-night navy/ice; light = snowy white/pale blue with dark ink. */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Nunito', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'EB Garamond', var(--ck-font-fallback, serif);
+  --ck-font-fallback: sans-serif;
+
+  --ck-mix-bg: #000000;
+  --ck-mix-fg: #ffffff;
+
+  --ck-fg: #eaf4ff;
+  --ck-muted: rgba(214, 234, 255, 0.64);
+  --ck-accent: #9bd9ff;
+  --ck-accent-2: #f2c14e;
+
+  --ck-border: rgba(150, 185, 255, 0.32);
+  --ck-border-width: 0.125rem;
+  --ck-radius: 1rem;
+  --ck-radius-sm: 0.6rem;
+  --ck-shadow: 0 0.3rem 0.9rem rgba(1, 4, 22, 0.6);
+
+  --ck-overlay-bg: rgba(6, 12, 40, 0.92);
+
+  --ck-head-bg: rgba(28, 38, 100, 0.88);
+  --ck-head-fg: #eef5ff;
+  --ck-head-blend: normal;
+  --ck-body-bg: rgba(9, 16, 52, 0.92);
+  --ck-body-fg: #e8f2ff;
+  --ck-name-fg: #a9d8ff;
+
+  --ck-platform-bg: rgba(42, 58, 132, 0.8);
+  --ck-platform-fg: #d9e8ff;
+  --ck-badge-bg: rgba(44, 62, 140, 0.8);
+  --ck-badge-fg: #f2f8ff;
+  --ck-badge-panel-bg: rgba(8, 14, 44, 0.88);
+  --ck-rank-bg: #7fd0ff;
+  --ck-rank-fg: #041226;
+  --ck-rank-font: 'Cinzel', var(--ck-font-fallback, serif);
+  --ck-donation-bg: #f2c14e;
+  --ck-donation-fg: #241500;
+  --ck-command-bg: rgba(3, 7, 26, 0.92);
+  --ck-command-fg: #b9dcff;
+  --ck-flag-key: #8fd4ff;
+
+  --ck-avatar-radius: 0.85rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+  --ck-texture: none;
+  --ck-grain: none;
+
+  --wk-frost: rgba(160, 190, 255, 0.14);
+  --wk-edge: rgba(200, 228, 255, 0.42);
+  --wk-pine: #46c08f;
+  --wk-pine-soft: rgba(70, 192, 143, 0.38);
+  --wk-gold: #f2c14e;
+  --wk-gold-glow: rgba(242, 193, 78, 0.22);
+  --wk-snow: rgba(240, 250, 255, 0.86);
+  --wk-knit-a: rgba(130, 190, 255, 0.46);
+  --wk-knit-b: rgba(242, 193, 78, 0.36);
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'Nunito', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'EB Garamond', var(--ck-font-fallback, serif);
+  --ck-font-fallback: sans-serif;
+
+  --ck-mix-bg: #ffffff;
+  --ck-mix-fg: #000000;
+
+  --ck-fg: #14263d;
+  --ck-muted: rgba(20, 38, 61, 0.62);
+  --ck-accent: #1d6fa5;
+  --ck-accent-2: #9a6700;
+
+  --ck-border: rgba(40, 80, 120, 0.24);
+  --ck-border-width: 0.125rem;
+  --ck-radius: 1rem;
+  --ck-radius-sm: 0.6rem;
+  --ck-shadow: 0 0.2rem 0.65rem rgba(40, 80, 120, 0.16);
+
+  --ck-overlay-bg: rgba(248, 252, 255, 0.92);
+
+  --ck-head-bg: rgba(212, 234, 255, 0.78);
+  --ck-head-fg: #14263d;
+  --ck-head-blend: normal;
+  --ck-body-bg: rgba(255, 255, 255, 0.82);
+  --ck-body-fg: #14263d;
+  --ck-name-fg: #0f4c75;
+
+  --ck-platform-bg: rgba(210, 232, 252, 0.85);
+  --ck-platform-fg: #0f4c75;
+  --ck-badge-bg: rgba(222, 240, 255, 0.9);
+  --ck-badge-fg: #14263d;
+  --ck-badge-panel-bg: rgba(196, 224, 248, 0.8);
+  --ck-rank-bg: #1d6fa5;
+  --ck-rank-fg: #f7fbff;
+  --ck-rank-font: 'Cinzel', var(--ck-font-fallback, serif);
+  --ck-donation-bg: #a16207;
+  --ck-donation-fg: #fff8e7;
+  --ck-command-bg: #16283f;
+  --ck-command-fg: #d8ecff;
+  --ck-flag-key: #1d6fa5;
+
+  --ck-avatar-radius: 0.85rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+  --ck-texture: none;
+  --ck-grain: none;
+
+  --wk-frost: rgba(255, 255, 255, 0.72);
+  --wk-edge: rgba(255, 255, 255, 0.95);
+  --wk-pine: #2f7d5f;
+  --wk-pine-soft: rgba(47, 125, 95, 0.28);
+  --wk-gold: #b8860b;
+  --wk-gold-glow: rgba(184, 134, 11, 0.14);
+  --wk-snow: rgba(75, 125, 175, 0.4);
+  --wk-knit-a: rgba(60, 120, 170, 0.34);
+  --wk-knit-b: rgba(184, 134, 11, 0.32);
+}
+
+/* ── Message shape ──────────────────────────────────────────────────── */
+chat-message {
+  padding: 0.65rem 0.6rem;
+  transform: rotate(var(--ck-rot, 0deg));
+}
+
+message-container {
+  translate: var(--ck-ox, 0rem) var(--ck-oy, 0rem);
+}
+
+message-head {
+  position: relative;
+  overflow: hidden;
+  border: var(--ck-border-width) solid var(--ck-border);
+  border-radius: 1.1rem 1.1rem 0.55rem 0.55rem;
+  padding-top: 0.7rem;
+  background-color: var(--ck-head-bg-actual, var(--ck-head-bg));
+  background-image:
+    linear-gradient(135deg, var(--wk-frost), transparent 46%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 58%),
+    radial-gradient(circle at 92% 18%, var(--wk-snow) 0 0.055rem, transparent 0.065rem),
+    radial-gradient(circle at 74% 68%, var(--wk-snow) 0 0.045rem, transparent 0.055rem),
+    var(--ck-grain, none);
+  background-size: 100% 100%, 100% 100%, 3.2rem 2.8rem, 4.1rem 3.4rem, auto;
+  background-repeat: no-repeat, no-repeat, repeat, repeat, repeat;
+  backdrop-filter: blur(0.7rem) saturate(1.1);
+  -webkit-backdrop-filter: blur(0.7rem) saturate(1.1);
+  box-shadow:
+    inset 0 0.0625rem 0 var(--wk-edge),
+    inset 0 -0.0625rem 0 rgba(0, 0, 0, 0.1),
+    inset 0 0 1.1rem rgba(150, 205, 255, 0.14);
+}
+
+/* Pine-needle garland along the top edge of the header. */
+message-head::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.32rem;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      65deg,
+      transparent 0 0.13rem,
+      var(--wk-pine) 0.13rem 0.18rem,
+      transparent 0.18rem 0.32rem
+    ),
+    repeating-linear-gradient(
+      115deg,
+      transparent 0 0.13rem,
+      var(--wk-pine) 0.13rem 0.18rem,
+      transparent 0.18rem 0.32rem
+    );
+  opacity: 0.65;
+}
+
+message-body {
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.2rem;
+  border: var(--ck-border-width) solid var(--ck-border);
+  border-left: 0.24rem solid var(--wk-pine);
+  border-radius: 0.55rem 1.05rem 1.05rem 1.05rem;
+  background-color: var(--ck-body-bg);
+  background-image:
+    linear-gradient(135deg, var(--wk-frost), transparent 42%),
+    radial-gradient(ellipse 48% 40% at 8% 0%, var(--wk-gold-glow) 0, transparent 62%),
+    repeating-linear-gradient(
+      135deg,
+      var(--wk-knit-a) 0 0.1rem,
+      transparent 0.1rem 0.2rem,
+      var(--wk-knit-b) 0.2rem 0.3rem,
+      transparent 0.3rem 0.4rem
+    ),
+    linear-gradient(
+      180deg,
+      transparent 0 88%,
+      var(--wk-pine-soft) 88% 100%
+    ),
+    var(--ck-grain, none);
+  background-size: 100% 100%, 100% 100%, 100% 0.36rem, 100% 100%, auto;
+  background-position: 0 0, 0 0, left bottom, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  backdrop-filter: blur(0.65rem) saturate(1.05);
+  -webkit-backdrop-filter: blur(0.65rem) saturate(1.05);
+  box-shadow:
+    inset 0 0.0625rem 0 var(--wk-edge),
+    inset 0 -0.0625rem 0 rgba(0, 0, 0, 0.1),
+    inset 0 0 1.4rem var(--wk-gold-glow),
+    var(--ck-shadow);
+  color: var(--ck-body-fg);
+}
+
+message-body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Falling procedural snow, seamless vertical loop. */
+message-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--wk-snow) 0 0.065rem, transparent 0.075rem),
+    radial-gradient(circle at 50% 50%, var(--wk-snow) 0 0.05rem, transparent 0.06rem),
+    radial-gradient(circle at 50% 50%, var(--wk-snow) 0 0.04rem, transparent 0.05rem);
+  background-size: 3.2rem 2.8rem, 3.8rem 3rem, 3rem 2.6rem;
+  background-position: 0 0, 0.6rem 0.2rem, 1.1rem 0.4rem;
+  background-repeat: repeat;
+  opacity: 0.62;
+  animation: ck-wk-snow calc(9s + var(--ck-noise, 0.5) * 5s) linear
+    var(--ck-delay, 0s) infinite;
+}
+
+/* Soft frost-corner sparkle. */
+message-body::after {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  right: 0.5rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(
+      ellipse 70% 10% at 50% 50%,
+      var(--wk-snow) 0 60%,
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 10% 70% at 50% 50%,
+      var(--wk-snow) 0 60%,
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 58% 8% at 50% 50%,
+      var(--wk-snow) 0 55%,
+      transparent 57%
+    ),
+    radial-gradient(
+      ellipse 8% 58% at 50% 50%,
+      var(--wk-snow) 0 55%,
+      transparent 57%
+    );
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+  opacity: 0.35;
+  transform: rotate(calc(var(--ck-spin, 0deg) * 0.25));
+  animation: ck-wk-crystal calc(4.5s + var(--ck-noise, 0.5) * 2.5s) ease-in-out
+    var(--ck-delay, 0s) infinite;
+}
+
+/* ── Text / pills ───────────────────────────────────────────────────── */
+username {
+  font-family: 'Cinzel', var(--ck-font-fallback, serif);
+  font-weight: 700;
+  letter-spacing: 0.025rem;
+  color: color-mix(
+    in oklab,
+    var(--ck-user-color, var(--ck-accent)) 36%,
+    var(--ck-mix-fg)
+  );
+  text-decoration: underline 0.075rem solid
+    var(--ck-user-color-comp, var(--wk-gold));
+  text-underline-offset: 0.14rem;
+  text-shadow:
+    0 0.05rem 0.12rem rgba(0, 0, 0, 0.3),
+    0 0 0.5rem rgba(155, 217, 255, 0.25);
+}
+
+platform-info {
+  border: 0.0625rem solid var(--ck-border);
+  box-shadow: inset 0 0 0.4rem rgba(200, 235, 255, 0.2);
+  font-family: 'EB Garamond', var(--ck-font-fallback, serif);
+}
+
+user-perms {
+  background-color: color-mix(
+    in oklab,
+    var(--ck-perm-color, var(--ck-badge-bg)) 45%,
+    var(--ck-mix-bg)
+  );
+  color: color-mix(
+    in oklab,
+    var(--ck-perm-color, var(--ck-badge-fg)) 50%,
+    var(--ck-mix-fg)
+  );
+  box-shadow: inset 0 0 0 0.0625rem rgba(220, 242, 255, 0.25);
+}
+
+user-rank-container {
+  font-family: var(--ck-rank-font);
+  letter-spacing: 0.03rem;
+  background-color: color-mix(
+    in oklab,
+    var(--ck-rank-color, var(--ck-rank-bg)) 45%,
+    var(--ck-mix-bg)
+  );
+  color: color-mix(
+    in oklab,
+    var(--ck-rank-color, var(--ck-rank-fg)) 52%,
+    var(--ck-mix-fg)
+  );
+  box-shadow:
+    inset 0 0 0 0.0625rem rgba(235, 248, 255, 0.35),
+    inset 0 0 0.5rem rgba(155, 217, 255, 0.25);
+}
+
+user-score-container,
+merit-container {
+  color: var(--ck-head-fg);
+}
+
+user-score-label,
+merit-label {
+  color: var(--ck-head-fg);
+  opacity: 0.78;
+}
+
+user-score-value,
+merit-display {
+  color: color-mix(in oklab, var(--ck-accent) 50%, var(--ck-mix-fg));
+  font-weight: 800;
+  text-shadow: 0 0.04rem 0 rgba(0, 0, 0, 0.25);
+}
+
+donation-container {
+  letter-spacing: 0.02rem;
+  box-shadow: inset 0 0 0.4rem rgba(255, 248, 220, 0.35);
+}
+
+badge-container {
+  box-shadow: inset 0 0 0.5rem rgba(155, 217, 255, 0.18);
+}
+
+icon-container {
+  background-color: var(--ck-user-bg);
+  box-shadow:
+    inset 0 0 0 0.0625rem rgba(235, 248, 255, 0.5),
+    0 0.12rem 0.3rem rgba(0, 0, 0, 0.3);
+}
+
+icon-container > .avatar-initial {
+  color: var(--ck-user-fg);
+}
+
+tail-container {
+  background-color: var(--ck-user-bg);
+}
+
+command {
+  border-left: 0.2rem solid var(--wk-pine);
+  border-radius: 0.2rem 0.6rem 0.6rem 0.6rem;
+  box-shadow: inset 0 0 0.5rem rgba(155, 217, 255, 0.16);
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-radius);
+  backdrop-filter: blur(0.5rem);
+  -webkit-backdrop-filter: blur(0.5rem);
+  box-shadow: var(--ck-shadow);
+}
+
+/* ── Motion (seamless snow/crystal) ─────────────────────────────────── */
+@keyframes ck-wk-snow {
+  from {
+    background-position: 0 0, 0.6rem 0.2rem, 1.1rem 0.4rem;
+  }
+  to {
+    background-position: 0 2.8rem, 0.6rem 3.2rem, 1.1rem 3rem;
+  }
+}
+
+@keyframes ck-wk-crystal {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: rotate(calc(var(--ck-spin, 0deg) * 0.25)) scale(0.96);
+  }
+  50% {
+    opacity: 0.55;
+    transform: rotate(calc(var(--ck-spin, 0deg) * 0.25)) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  chat-message,
+  message-container,
+  message-head,
+  message-body,
+  message-body::before,
+  message-body::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  chat-message {
+    transform: none !important;
+  }
+  message-container {
+    translate: 0 0 !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 3s;
+  --ck-aged-transform: translateY(-0.35rem) rotate(calc(var(--ck-rot, 0deg) * 1.5)) scale(0.97);
+  --ck-aged-filter: blur(0.3rem);
+}
+
+message-body {
+  border-left-color: color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 55%, var(--wk-pine));
+}
+username {
+  text-decoration: underline;
+  text-decoration-color: var(--ck-user-accent, var(--ck-user-color-comp));
+  text-decoration-thickness: 0.1rem;
+  text-underline-offset: 0.18rem;
+}

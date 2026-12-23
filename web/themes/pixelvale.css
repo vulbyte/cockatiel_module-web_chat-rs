@@ -1,0 +1,348 @@
+/* pixelvale — cozy 16-bit pixel-art chat: chunky stepped borders, dither
+ * fills, hard offset shadows and blocky VT323 / Press Start 2P type. */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'VT323', var(--ck-font-fallback, monospace);
+  --ck-font-mono: 'VT323', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: monospace;
+
+  --ck-fg: #ece7ff;
+  --ck-muted: #b7aee0;
+  --ck-accent: #8be9a8;
+  --ck-accent-2: #ff8a9b;
+
+  --ck-border: #0b0817;
+  --ck-border-width: 0.25rem;
+  --ck-radius: 0;
+  --ck-radius-sm: 0;
+  --ck-shadow: 0.5rem 0.5rem 0 0 rgba(0, 0, 0, 0.6);
+
+  --ck-overlay-bg: #1b1730;
+
+  --ck-head-bg: #2d2650;
+  --ck-head-fg: #ffe9a8;
+  --ck-head-blend: normal;
+  --ck-body-bg: #0a0d20;
+  --ck-body-fg: #eaf6ff;
+  --ck-name-fg: #ffd86e;
+
+  --ck-platform-bg: #ffd86e;
+  --ck-platform-fg: #24123a;
+  --ck-badge-bg: #ffd86e;
+  --ck-badge-fg: #24123a;
+  --ck-badge-panel-bg: #161129;
+  --ck-rank-bg: #6c5ce7;
+  --ck-rank-fg: #ffffff;
+  --ck-rank-font: 'Press Start 2P', var(--ck-font-fallback, monospace);
+  --ck-donation-bg: #ffb86b;
+  --ck-donation-fg: #24123a;
+  --ck-command-bg: #14102a;
+  --ck-command-fg: #8be9a8;
+  --ck-flag-key: #ffd86e;
+
+  --ck-avatar-radius: 0;
+  --ck-texture: none;
+
+  --pv-edge: #0b0817;
+  --pv-dither: rgba(255, 255, 255, 0.14);
+  --pv-shadow: rgba(0, 0, 0, 0.6);
+  --pv-check: rgba(255, 216, 110, 0.12);
+  --pv-grid: rgba(236, 231, 255, 0.07);
+  --pv-scanline: rgba(0, 0, 0, 0.3);
+  --pv-bevel: rgba(139, 233, 168, 0.22);
+  --pv-screen-bar: #ffd86e;
+  --pv-screen-bar-2: #ff5b6e;
+  --pv-screen-bar-3: #5ce1e6;
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'VT323', var(--ck-font-fallback, monospace);
+  --ck-font-mono: 'VT323', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: monospace;
+
+  --ck-fg: #2a2140;
+  --ck-muted: #6a5f86;
+  --ck-accent: #2e8b57;
+  --ck-accent-2: #c0392b;
+
+  --ck-border: #2a2140;
+  --ck-border-width: 0.25rem;
+  --ck-radius: 0;
+  --ck-radius-sm: 0;
+  --ck-shadow: 0.5rem 0.5rem 0 0 rgba(42, 33, 64, 0.22);
+
+  --ck-overlay-bg: #f6efd8;
+
+  --ck-head-bg: #ffe9a8;
+  --ck-head-fg: #4a2e00;
+  --ck-head-blend: normal;
+  --ck-body-bg: #101a36;
+  --ck-body-fg: #eef5ff;
+  --ck-name-fg: #7a3d00;
+
+  --ck-platform-bg: #2a2140;
+  --ck-platform-fg: #ffe9a8;
+  --ck-badge-bg: #2a2140;
+  --ck-badge-fg: #ffe9a8;
+  --ck-badge-panel-bg: #efe4c6;
+  --ck-rank-bg: #6c5ce7;
+  --ck-rank-fg: #ffffff;
+  --ck-rank-font: 'Press Start 2P', var(--ck-font-fallback, monospace);
+  --ck-donation-bg: #ffb86b;
+  --ck-donation-fg: #3a2a14;
+  --ck-command-bg: #2a2140;
+  --ck-command-fg: #8be9a8;
+  --ck-flag-key: #b25b00;
+
+  --ck-avatar-radius: 0;
+  --ck-texture: none;
+
+  --pv-edge: #2a2140;
+  --pv-dither: rgba(42, 33, 64, 0.16);
+  --pv-shadow: rgba(42, 33, 64, 0.28);
+  --pv-check: rgba(42, 33, 64, 0.12);
+  --pv-grid: rgba(42, 33, 64, 0.07);
+  --pv-scanline: rgba(0, 0, 0, 0.16);
+  --pv-bevel: rgba(255, 255, 255, 0.18);
+  --pv-screen-bar: #ffd86e;
+  --pv-screen-bar-2: #ff5b6e;
+  --pv-screen-bar-3: #5ce1e6;
+}
+
+/* ── body + panels ──────────────────────────────────────────────────── */
+chat-message {
+  padding: 0.75rem 1rem;
+}
+
+message-head,
+message-body {
+  border-style: solid;
+  border-radius: 0;
+  image-rendering: pixelated;
+}
+
+message-head {
+  position: relative;
+  box-shadow:
+    inset 0 -0.25rem 0 0 var(--pv-shadow),
+    0.5rem 0.5rem 0 0 var(--pv-shadow);
+  /* Blocky pixelated user-info texture: checker + pixel grid, seeded slightly. */
+  background-image:
+    linear-gradient(90deg, hsl(var(--ck-hue, 220) 75% 60% / 0.32), transparent 40%),
+    conic-gradient(
+      var(--pv-check) 25%,
+      transparent 0 50%,
+      var(--pv-check) 0 75%,
+      transparent 0
+    ),
+    repeating-linear-gradient(
+      0deg,
+      var(--pv-grid) 0 0.0625rem,
+      transparent 0.0625rem 0.5rem
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--pv-grid) 0 0.0625rem,
+      transparent 0.0625rem 0.5rem
+    );
+  background-size: 100% 100%, 1rem 1rem, 0.5rem 0.5rem, 0.5rem 0.5rem;
+  background-position:
+    0 0,
+    calc(var(--ck-noise, 0.5) * 1rem) calc(var(--ck-noise, 0.5) * 1rem),
+    0 0,
+    0 0;
+  image-rendering: pixelated;
+}
+
+message-head::before {
+  content: "";
+  position: absolute;
+  top: -0.25rem;
+  left: -0.25rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: hsl(var(--ck-hue, 220) 80% 62%);
+  box-shadow:
+    0.25rem 0 0 hsl(var(--ck-hue, 220) 80% 45%),
+    0 0.25rem 0 hsl(var(--ck-hue, 220) 80% 45%);
+  animation: pv-blink var(--ck-speed, 4s) steps(1, end) var(--ck-delay, 0s) infinite;
+}
+
+/* Retro 8-bit arcade cabinet: dark CRT screen, chunky stepped bevels,
+ * pixel dither, scanlines and a hard offset shadow. */
+message-body {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 0.25rem solid var(--pv-edge);
+  background-color: var(--ck-body-bg);
+  color: var(--ck-body-fg);
+  box-shadow:
+    0 0 0 0.25rem var(--pv-bezel, var(--pv-edge)),
+    inset 0 0.25rem 0 0 var(--pv-bevel),
+    inset 0 -0.35rem 0 0 var(--pv-shadow),
+    inset 0.25rem 0 0 0 rgba(255, 255, 255, 0.05),
+    inset -0.25rem 0 0 0 rgba(0, 0, 0, 0.3),
+    0.55rem 0.55rem 0 0 var(--pv-shadow);
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 35%),
+    repeating-linear-gradient(
+      0deg,
+      var(--pv-scanline) 0 0.0625rem,
+      transparent 0.0625rem 0.25rem
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--pv-grid) 0 0.0625rem,
+      transparent 0.0625rem 0.5rem
+    ),
+    radial-gradient(var(--pv-dither) 0.0625rem, transparent 0.0625rem);
+  background-size: 100% 100%, 100% 0.25rem, 0.5rem 0.5rem, 0.5rem 0.5rem;
+  background-position:
+    0 0,
+    0 calc(var(--ck-pattern, 0) * 0.125rem),
+    0 0,
+    calc(var(--ck-pattern, 0) * 0.125rem) 0;
+  font-size: 1.55rem;
+  line-height: 1.15;
+  image-rendering: pixelated;
+}
+
+/* Arcade marquee stripe along the top of the screen. */
+message-body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.35rem;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--pv-screen-bar) 0 0.5rem,
+    var(--pv-screen-bar-2) 0.5rem 1rem,
+    var(--pv-screen-bar-3) 1rem 1.5rem
+  );
+  opacity: 0.9;
+}
+
+/* Subtle CRT glass sheen. */
+message-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    115deg,
+    transparent 0 62%,
+    rgba(255, 255, 255, 0.045) 62% 66%,
+    transparent 66%
+  );
+}
+
+/* ── pixel type ─────────────────────────────────────────────────────── */
+username {
+  font-family: 'Press Start 2P', var(--ck-font-fallback, monospace);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  letter-spacing: 0.02rem;
+  text-transform: uppercase;
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container,
+#status,
+#theme-bar,
+.ck-dropdown {
+  font-family: 'Press Start 2P', var(--ck-font-fallback, monospace);
+  letter-spacing: 0.02rem;
+  text-transform: uppercase;
+}
+
+/* ── stepped chips ──────────────────────────────────────────────────── */
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  border: 0.125rem solid var(--pv-edge);
+  border-radius: 0;
+  box-shadow: 0.1875rem 0.1875rem 0 0 var(--pv-shadow);
+}
+
+user-perms {
+  font-size: 0.6rem;
+}
+
+platform-info,
+user-rank-container,
+donation-container {
+  font-size: 0.7rem;
+}
+
+badge-container {
+  border: 0.125rem solid var(--pv-edge);
+  border-radius: 0;
+  box-shadow: 0.1875rem 0.1875rem 0 0 var(--pv-shadow);
+}
+
+command {
+  border: 0.125rem solid var(--pv-edge);
+  border-radius: 0;
+  box-shadow: 0.1875rem 0.1875rem 0 0 var(--pv-shadow);
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.06) 0 0.0625rem,
+    transparent 0.0625rem 0.25rem
+  );
+  font-family: 'VT323', var(--ck-font-fallback, monospace);
+  font-size: 1.2rem;
+}
+
+icon-container {
+  border: 0.125rem solid var(--pv-edge);
+  image-rendering: pixelated;
+}
+
+/* ── overlay chrome ─────────────────────────────────────────────────── */
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.125rem solid var(--pv-edge);
+  border-radius: 0;
+  box-shadow: 0.25rem 0.25rem 0 0 var(--pv-shadow);
+}
+
+@keyframes pv-blink {
+  0%, 65%, 100% { opacity: 1; }
+  66%, 92% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  message-head::before {
+    animation: none !important;
+  }
+  message-container,
+  chat-message {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 1.5s;
+  --ck-aged-transform: translateY(-0.3rem) scale(0.8);
+  --ck-aged-filter: blur(0.02rem) contrast(1.2);
+}
+
+message-head {
+  border-left: 0.25rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ck-accent));
+}
+tail-container {
+  background-color: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 45%, var(--ck-mix-bg));
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ck-accent));
+  outline-offset: -0.125rem;
+}

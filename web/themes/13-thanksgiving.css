@@ -1,0 +1,334 @@
+/* 13-thanksgiving — Autumn harvest table.
+ * Burnt orange, pumpkin, golden wheat, cranberry and cream, plaid/linen
+ * texture, harvest trim and falling leaves. Dark = candlelit harvest table;
+ * light = warm parchment autumn. */
+
+/* ── Dark (fallback + explicit dark) ─────────────────────────────────── */
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'EB Garamond', var(--ck-font-fallback, serif);
+  --ck-font-mono: 'Patrick Hand', var(--ck-font-fallback, cursive);
+  --ck-font-fallback: serif;
+
+  --ck-fg: #f7e8c8;
+  --ck-muted: rgba(247, 232, 200, 0.62);
+  --ck-accent: #e8a33d;
+  --ck-accent-2: #c24b2c;
+
+  --ck-border: rgba(240, 190, 120, 0.3);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.75rem;
+  --ck-radius-sm: 0.35rem;
+  --ck-shadow: 0 0.25rem 0.6rem rgba(12, 6, 2, 0.5);
+
+  --ck-overlay-bg: rgba(38, 22, 12, 0.9);
+
+  --ck-head-bg: #4a2a14;
+  --ck-head-fg: #ffeccb;
+  --ck-head-blend: normal;
+  --ck-body-bg: #382110;
+  --ck-body-fg: #f6e6c6;
+  --ck-name-fg: #ffd58a;
+
+  --ck-platform-bg: #f6e3bd;
+  --ck-platform-fg: #8a3a1e;
+  --ck-badge-bg: #5a3418;
+  --ck-badge-fg: #ffe9c4;
+  --ck-badge-panel-bg: rgba(230, 170, 90, 0.12);
+  --ck-rank-bg: #a85a1e;
+  --ck-rank-fg: #fff1d6;
+  --ck-rank-font: 'Cinzel', var(--ck-font-fallback, serif);
+  --ck-donation-bg: #d9782a;
+  --ck-donation-fg: #2a160a;
+  --ck-command-bg: #211208;
+  --ck-command-fg: #f3d9a8;
+  --ck-flag-key: #f0b85a;
+
+  --ck-avatar-radius: 0.6rem;
+  --ck-texture: none;
+  --ck-grain: none;
+  --ck-mix-bg: #000000;
+  --ck-mix-fg: #ffffff;
+
+  --tg-wheat: #e0b35a;
+  --tg-pumpkin: #e07a2e;
+  --tg-cranberry: #a8283a;
+  --tg-brown: #6b3f20;
+  --tg-plaid: rgba(255, 220, 160, 0.10);
+  --tg-plaid-2: rgba(255, 180, 110, 0.07);
+  --tg-leaf: rgba(224, 122, 46, 0.5);
+  --tg-rule: rgba(255, 220, 170, 0.8);
+  --tg-sheen: rgba(255, 255, 255, 0.05);
+  --tg-seed-tint: 16%;
+}
+
+/* ── Light ───────────────────────────────────────────────────────────── */
+:root[data-mode="light"] {
+  --ck-font: 'EB Garamond', var(--ck-font-fallback, serif);
+  --ck-font-mono: 'Patrick Hand', var(--ck-font-fallback, cursive);
+  --ck-font-fallback: serif;
+
+  --ck-fg: #3a2212;
+  --ck-muted: rgba(58, 34, 18, 0.62);
+  --ck-accent: #9a4a14;
+  --ck-accent-2: #b0312c;
+
+  --ck-border: rgba(154, 74, 20, 0.28);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.75rem;
+  --ck-radius-sm: 0.35rem;
+  --ck-shadow: 0 0.2rem 0.5rem rgba(110, 65, 25, 0.18);
+
+  --ck-overlay-bg: rgba(255, 246, 222, 0.94);
+
+  --ck-head-bg: #f2d2a0;
+  --ck-head-fg: #3a2212;
+  --ck-head-blend: normal;
+  --ck-body-bg: #fff7e3;
+  --ck-body-fg: #38200f;
+  --ck-name-fg: #7a3312;
+
+  --ck-platform-bg: #fff8e8;
+  --ck-platform-fg: #9a4a14;
+  --ck-badge-bg: #f0dcb4;
+  --ck-badge-fg: #3a2212;
+  --ck-badge-panel-bg: #e8cfa0;
+  --ck-rank-bg: #a35a1a;
+  --ck-rank-fg: #fff6e0;
+  --ck-rank-font: 'Cinzel', var(--ck-font-fallback, serif);
+  --ck-donation-bg: #c45a20;
+  --ck-donation-fg: #fff6e0;
+  --ck-command-bg: #f4e3c2;
+  --ck-command-fg: #4a2a12;
+  --ck-flag-key: #9a4a14;
+
+  --ck-avatar-radius: 0.6rem;
+  --ck-texture: none;
+  --ck-grain: none;
+  --ck-mix-bg: #ffffff;
+  --ck-mix-fg: #000000;
+
+  --tg-wheat: #b8862f;
+  --tg-pumpkin: #c9651f;
+  --tg-cranberry: #9a2434;
+  --tg-brown: #7a4a24;
+  --tg-plaid: rgba(120, 70, 30, 0.12);
+  --tg-plaid-2: rgba(170, 95, 35, 0.08);
+  --tg-leaf: rgba(200, 110, 40, 0.42);
+  --tg-rule: rgba(154, 74, 20, 0.75);
+  --tg-sheen: rgba(255, 255, 255, 0.55);
+  --tg-seed-tint: 14%;
+}
+
+/* ── Harvest table card ──────────────────────────────────────────────── */
+chat-message {
+  padding: 0.55rem 0.75rem;
+}
+
+message-container {
+  animation: tg-table-settle var(--ck-speed, 6s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+/* Wood-grain header with a harvest trim under it. */
+message-head {
+  position: relative;
+  border-radius: 0.75rem 0.75rem 0.25rem 0.25rem;
+  border-left: 0.22rem solid var(--tg-pumpkin);
+  background-image:
+    linear-gradient(
+      118deg,
+      color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) var(--tg-seed-tint), transparent),
+      transparent 58%
+    ),
+    repeating-linear-gradient(
+      88deg,
+      transparent 0,
+      transparent 0.5rem,
+      rgba(0, 0, 0, 0.06) 0.5rem,
+      rgba(0, 0, 0, 0.06) 0.56rem
+    ),
+    linear-gradient(180deg, var(--tg-sheen), transparent 55%);
+  box-shadow:
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.14),
+    var(--ck-shadow);
+}
+
+/* Harvest trim: alternating wheat/gold semi-circles along the header bottom. */
+message-head::after {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  right: 0.25rem;
+  bottom: -0.3rem;
+  height: 0.32rem;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 50% 100%, var(--tg-wheat) 0 0.14rem, transparent 0.16rem),
+    radial-gradient(circle at 0 100%, var(--tg-pumpkin) 0 0.1rem, transparent 0.12rem);
+  background-size: 0.55rem 0.32rem, 0.85rem 0.32rem;
+  background-repeat: repeat-x;
+  opacity: 0.7;
+}
+
+/* Checkered tablecloth body with hessian crosshatch. */
+message-body {
+  position: relative;
+  margin-top: 0.32rem;
+  border-radius: 0.25rem 0.75rem 0.75rem 0.75rem;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  background-color: var(--ck-body-bg);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 1.05rem,
+      var(--tg-plaid) 1.05rem,
+      var(--tg-plaid) 1.4rem
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 1.05rem,
+      var(--tg-plaid-2) 1.05rem,
+      var(--tg-plaid-2) 1.4rem
+    ),
+    linear-gradient(160deg, var(--tg-sheen), transparent 45%);
+  box-shadow:
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.15),
+    inset 0 -0.08rem 0 rgba(0, 0, 0, 0.16),
+    var(--ck-shadow);
+  padding-top: 1rem;
+}
+
+/* Autumn leaf corner motif. */
+message-body::before {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  right: 0.6rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  background-color: var(--ck-user-color, var(--tg-leaf));
+  clip-path: polygon(
+    50% 0, 66% 22%, 96% 30%, 76% 54%, 82% 86%, 52% 70%,
+    50% 100%, 48% 70%, 18% 86%, 24% 54%, 4% 30%, 34% 22%
+  );
+  opacity: 0.55;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+}
+
+/* Falling leaf: loops seamlessly from top to bottom of a tiny local track. */
+message-body::after {
+  content: "";
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.45rem;
+  width: 0.42rem;
+  height: 0.42rem;
+  background-color: var(--tg-pumpkin);
+  clip-path: polygon(
+    50% 0, 72% 26%, 100% 36%, 76% 58%, 82% 92%, 52% 74%,
+    50% 100%, 48% 74%, 18% 92%, 24% 58%, 0 36%, 28% 26%
+  );
+  pointer-events: none;
+  opacity: 0;
+  animation: tg-leaf-fall var(--ck-speed, 6s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+username {
+  font-family: 'Cinzel', var(--ck-font-fallback, serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.02rem;
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-radius-sm);
+}
+
+badge-container {
+  background-color: var(--ck-badge-panel-bg);
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-radius-sm);
+}
+
+command {
+  border-left: 0.2rem solid var(--tg-cranberry);
+  border-radius: var(--ck-radius-sm);
+  font-family: 'Patrick Hand', var(--ck-font-fallback, cursive);
+  font-size: 1.05rem;
+}
+
+icon-container {
+  border: 0.125rem solid var(--ck-border);
+  box-shadow: inset 0 0 0 0.125rem rgba(232, 163, 61, 0.18);
+}
+
+user-score-container,
+merit-container {
+  color: var(--ck-head-fg);
+}
+
+tail-container {
+  opacity: 0.75;
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-radius);
+  box-shadow: var(--ck-shadow);
+}
+
+/* ── Seamless warm breathing + falling leaf ──────────────────────────── */
+@keyframes tg-table-settle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-0.06rem) rotate(0.15deg); }
+}
+
+@keyframes tg-leaf-fall {
+  0% { transform: translate(0, -0.5rem) rotate(0deg); opacity: 0; }
+  14% { opacity: 0.6; }
+  50% { transform: translate(-0.25rem, 0.15rem) rotate(35deg); opacity: 0.65; }
+  86% { opacity: 0.55; }
+  100% { transform: translate(0.1rem, 0.55rem) rotate(70deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  chat-message,
+  message-container,
+  message-body::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  chat-message {
+    transform: none !important;
+  }
+  message-body::after {
+    opacity: 0.3;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 2.4s;
+  --ck-aged-transform: translateY(-0.5rem) rotate(calc(var(--ck-rot, 0deg) * 2)) scale(0.95);
+  --ck-aged-filter: blur(0.1rem);
+}
+
+message-head {
+  border-left-color: color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--tg-pumpkin));
+}
+username {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 70%, var(--tg-cranberry));
+  text-decoration-thickness: 0.09rem;
+  text-underline-offset: 0.18rem;
+}

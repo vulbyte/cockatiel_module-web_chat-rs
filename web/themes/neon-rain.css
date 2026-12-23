@@ -1,0 +1,295 @@
+/* neon-rain — Blade Runner rainy noir.
+ * Deep blue-black night with magenta/cyan neon reflections, vertical rain
+ * streaks, wet-glass highlights and drifting fog. Dark = rainy night; light =
+ * misty grey dawn with muted neon. */
+
+/* ── Dark (fallback + explicit dark) ──────────────────────────────────── */
+:root, :root[data-mode="dark"] {
+  --ck-font: 'Orbitron', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Share Tech Mono', var(--ck-font-fallback, monospace);
+
+  --ck-fg: #d7ebff;
+  --ck-muted: rgba(126, 196, 255, 0.6);
+  --ck-accent: #2fe6ff;
+  --ck-accent-2: #ff3fb4;
+
+  --ck-border: rgba(47, 230, 255, 0.32);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.4rem;
+  --ck-radius-sm: 0.2rem;
+  --ck-shadow: 0 0.25rem 0.9rem rgba(0, 0, 0, 0.55);
+
+  --ck-overlay-bg: rgba(6, 10, 24, 0.86);
+
+  --ck-head-bg: rgba(7, 12, 28, 0.82);
+  --ck-head-fg: #e9f6ff;
+  --ck-head-blend: screen;
+  --ck-body-bg: rgba(4, 8, 20, 0.88);
+  --ck-body-fg: #d7ebff;
+  --ck-name-fg: #ffd9f4;
+
+  --ck-platform-bg: rgba(255, 63, 180, 0.16);
+  --ck-platform-fg: #ff9bdd;
+  --ck-badge-bg: rgba(47, 230, 255, 0.16);
+  --ck-badge-fg: #bdf4ff;
+  --ck-badge-panel-bg: rgba(3, 6, 16, 0.9);
+  --ck-rank-bg: rgba(47, 230, 255, 0.18);
+  --ck-rank-fg: #9ff1ff;
+  --ck-rank-font: 'Share Tech Mono', var(--ck-font-fallback, monospace);
+  --ck-donation-bg: rgba(255, 63, 180, 0.24);
+  --ck-donation-fg: #ffe3f6;
+  --ck-command-bg: rgba(8, 16, 38, 0.92);
+  --ck-command-fg: #a9ecff;
+  --ck-flag-key: #ff5cbe;
+
+  --ck-avatar-radius: 0.35rem;
+  --ck-texture: none;
+}
+
+/* ── Light: misty grey dawn ───────────────────────────────────────────── */
+:root[data-mode="light"] {
+  --ck-font: 'Orbitron', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Share Tech Mono', var(--ck-font-fallback, monospace);
+
+  --ck-fg: #223243;
+  --ck-muted: rgba(34, 50, 67, 0.62);
+  --ck-accent: #0f8fa6;
+  --ck-accent-2: #b02984;
+
+  --ck-border: rgba(15, 143, 166, 0.28);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.4rem;
+  --ck-radius-sm: 0.2rem;
+  --ck-shadow: 0 0.25rem 1rem rgba(40, 70, 90, 0.18);
+
+  --ck-overlay-bg: rgba(226, 236, 244, 0.9);
+
+  --ck-head-bg: rgba(198, 214, 228, 0.82);
+  --ck-head-fg: #1b2a3a;
+  --ck-head-blend: multiply;
+  --ck-body-bg: rgba(234, 242, 248, 0.94);
+  --ck-body-fg: #223243;
+  --ck-name-fg: #8a1f6b;
+
+  --ck-platform-bg: rgba(176, 41, 132, 0.14);
+  --ck-platform-fg: #8a1f6b;
+  --ck-badge-bg: rgba(15, 143, 166, 0.14);
+  --ck-badge-fg: #0c5e6d;
+  --ck-badge-panel-bg: rgba(214, 228, 238, 0.9);
+  --ck-rank-bg: rgba(15, 143, 166, 0.16);
+  --ck-rank-fg: #0c5e6d;
+  --ck-rank-font: 'Share Tech Mono', var(--ck-font-fallback, monospace);
+  --ck-donation-bg: rgba(176, 41, 132, 0.18);
+  --ck-donation-fg: #6e1754;
+  --ck-command-bg: rgba(210, 226, 236, 0.92);
+  --ck-command-fg: #0d3d48;
+  --ck-flag-key: #a12a7c;
+
+  --ck-avatar-radius: 0.35rem;
+  --ck-texture: none;
+}
+
+/* Backgrounds are confined to the message panels (no feed/row washes). */
+chat-message {
+  rotate: var(--ck-rot, 0deg);
+  --ck-border: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 60%, var(--ck-mix-fg));
+  --nr-user-bg: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 28%, var(--ck-mix-bg));
+}
+
+message-container {
+  translate: var(--ck-ox, 0rem) var(--ck-oy, 0rem);
+}
+
+/* Rainy header: neon hairlines only; no static wet-glass sheen. */
+message-head {
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 0.0625rem 0 color-mix(in oklab, var(--ck-border) 45%, transparent),
+    inset 0 -0.0625rem 0 color-mix(in oklab, var(--ck-border) 30%, transparent),
+    var(--ck-shadow);
+}
+
+/* Body: user-tinted panel + drifting rain streaks + fog. */
+message-body {
+  position: relative;
+  overflow: hidden;
+  transform: skewX(var(--ck-skew, 0deg));
+  border-top: 0.0625rem solid var(--ck-border);
+  background-color: var(--nr-user-bg);
+  background-image:
+    var(--ck-grain, none),
+    repeating-linear-gradient(90deg,
+      transparent 0, transparent 1.4rem,
+      rgba(47, 230, 255, 0.04) 1.4rem, rgba(47, 230, 255, 0.04) 1.46rem,
+      transparent 1.46rem, transparent 2.8rem);
+  background-blend-mode: overlay, normal;
+}
+
+/* Drifting rain streaks: one 2.8rem pattern period per cycle, so it loops
+   seamlessly. Seeded speed/delay keeps messages out of lockstep. */
+message-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0, transparent 1.4rem,
+    rgba(47, 230, 255, 0.05) 1.4rem, rgba(47, 230, 255, 0.05) 1.46rem,
+    transparent 1.46rem, transparent 2.8rem
+  );
+  animation: ck-rain-streaks calc(var(--ck-speed, 3s) * 4) linear var(--ck-delay, 0s) infinite;
+}
+
+message-body::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background: radial-gradient(40% 50% at 30% 80%, rgba(47, 230, 255, 0.06), transparent 70%);
+  animation: ck-rain-fog calc(var(--ck-speed, 3s) * 2) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+/* Neon signs. */
+username {
+  color: color-mix(in oklab, var(--ck-head-fg) 86%, var(--ck-accent));
+  text-shadow: 0 0 0.35rem rgba(47, 230, 255, 0.45), 0 0 0.9rem rgba(47, 230, 255, 0.3);
+  animation: ck-rain-flicker 6s steps(1) var(--ck-delay, 0s) infinite;
+}
+
+icon-container {
+  box-shadow: 0 0 0 0.0625rem rgba(47, 230, 255, 0.5);
+}
+
+platform-info,
+user-rank-container,
+donation-container {
+  box-shadow: inset 0 0 0.5rem rgba(47, 230, 255, 0.16);
+  text-shadow: 0 0 0.4rem rgba(47, 230, 255, 0.4);
+}
+
+badge-container {
+  box-shadow: inset 0 0 0.7rem rgba(255, 63, 180, 0.18);
+}
+
+command {
+  border-left: 0.125rem solid rgba(255, 63, 180, 0.55);
+}
+
+#status {
+  text-shadow: 0 0 0.4rem rgba(47, 230, 255, 0.55);
+}
+
+#theme-bar,
+.ck-dropdown {
+  box-shadow: var(--ck-shadow);
+}
+
+/* ── Light overrides ──────────────────────────────────────────────────── */
+:root[data-mode="light"] message-head {
+  box-shadow:
+    inset 0 0.0625rem 0 color-mix(in oklab, var(--ck-border) 45%, transparent),
+    var(--ck-shadow);
+}
+
+:root[data-mode="light"] message-body {
+  border-top-color: var(--ck-border);
+  background-color: var(--nr-user-bg);
+  background-image:
+    var(--ck-grain, none),
+    repeating-linear-gradient(90deg,
+      transparent 0, transparent 1.4rem,
+      rgba(15, 143, 166, 0.04) 1.4rem, rgba(15, 143, 166, 0.04) 1.46rem,
+      transparent 1.46rem, transparent 2.8rem);
+  background-blend-mode: overlay, normal;
+}
+
+:root[data-mode="light"] message-body::before {
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0, transparent 1.4rem,
+    rgba(15, 143, 166, 0.05) 1.4rem, rgba(15, 143, 166, 0.05) 1.46rem,
+    transparent 1.46rem, transparent 2.8rem
+  );
+}
+
+:root[data-mode="light"] message-body::after {
+  background: radial-gradient(40% 50% at 30% 80%, rgba(15, 143, 166, 0.05), transparent 70%);
+}
+
+:root[data-mode="light"] username {
+  color: color-mix(in oklab, var(--ck-head-fg) 86%, var(--ck-accent));
+  text-shadow: 0 0 0.3rem rgba(15, 143, 166, 0.25);
+  animation: none;
+}
+
+:root[data-mode="light"] icon-container {
+  box-shadow: 0 0 0 0.0625rem rgba(15, 143, 166, 0.4);
+}
+
+:root[data-mode="light"] platform-info,
+:root[data-mode="light"] user-rank-container,
+:root[data-mode="light"] donation-container {
+  box-shadow: none;
+  text-shadow: none;
+}
+
+:root[data-mode="light"] badge-container,
+:root[data-mode="light"] #status {
+  box-shadow: none;
+  text-shadow: none;
+}
+
+:root[data-mode="light"] command {
+  border-left-color: rgba(176, 41, 132, 0.5);
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────── */
+@keyframes ck-rain-fog {
+  0%, 100% { transform: translate(-2%, 1%) scale(1); opacity: 0.6; }
+  50% { transform: translate(3%, -2%) scale(1.08); opacity: 0.9; }
+}
+
+@keyframes ck-rain-streaks {
+  0% { background-position: 0 0; }
+  100% { background-position: 2.8rem 0; }
+}
+
+@keyframes ck-rain-flicker {
+  0%, 92%, 96%, 100% { opacity: 1; }
+  93% { opacity: 0.55; }
+  95% { opacity: 0.82; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  message-body::before,
+  message-body::after,
+  username {
+    animation: none !important;
+  }
+  chat-message {
+    rotate: 0deg !important;
+  }
+  message-body {
+    transform: none !important;
+  }
+  message-container {
+    translate: 0 0 !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 2.4s;
+  --ck-aged-transform: translateY(-0.6rem) skewX(var(--ck-skew, 0deg)) scale(0.98);
+  --ck-aged-filter: blur(0.15rem);
+}
+
+message-head {
+  border-left: 0.22rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, #2fe6ff);
+}
+tail-container {
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, #2fe6ff);
+  outline-offset: -0.125rem;
+}

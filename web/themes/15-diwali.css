@@ -1,0 +1,365 @@
+/* 15-diwali — Diwali, the festival of lights.
+ * Deep indigo night, warm gold/amber diya glows inside the message, rangoli
+ * dot/mandala gradients, marigold, sparkles and a lotus motif. Dark = night
+ * with lit lamps; light = warm cream, marigold and indigo text. */
+
+/* ── Dark (fallback + explicit dark) ─────────────────────────────────── */
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'EB Garamond', var(--ck-font-fallback, serif);
+  --ck-font-mono: 'Orbitron', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: serif;
+
+  --ck-fg: #fdf0d5;
+  --ck-muted: rgba(253, 240, 213, 0.64);
+  --ck-accent: #ffb347;
+  --ck-accent-2: #ff6f61;
+
+  --ck-border: rgba(255, 196, 110, 0.32);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.9rem;
+  --ck-radius-sm: 0.45rem;
+  --ck-shadow: 0 0.25rem 0.6rem rgba(6, 3, 20, 0.5);
+
+  --ck-overlay-bg: rgba(22, 14, 48, 0.9);
+
+  --ck-head-bg: #2a1b52;
+  --ck-head-fg: #fff0cc;
+  --ck-head-blend: normal;
+  --ck-body-bg: #1a1436;
+  --ck-body-fg: #fdf0d5;
+  --ck-name-fg: #ffd98a;
+
+  --ck-platform-bg: #ffe6b0;
+  --ck-platform-fg: #4a2a8a;
+  --ck-badge-bg: #3a2a6e;
+  --ck-badge-fg: #fff0cc;
+  --ck-badge-panel-bg: rgba(255, 190, 100, 0.12);
+  --ck-rank-bg: #b8742a;
+  --ck-rank-fg: #fff4d8;
+  --ck-rank-font: 'Cinzel', var(--ck-font-fallback, serif);
+  --ck-donation-bg: #ffb347;
+  --ck-donation-fg: #2a1600;
+  --ck-command-bg: #120e2b;
+  --ck-command-fg: #ffdca0;
+  --ck-flag-key: #ffcf7a;
+
+  --ck-avatar-radius: 0.7rem;
+  --ck-texture: none;
+  --ck-grain: none;
+  --ck-mix-bg: #000000;
+  --ck-mix-fg: #ffffff;
+
+  --dw-gold: #ffcf6a;
+  --dw-amber: #ffb347;
+  --dw-marigold: #ff8c1a;
+  --dw-indigo: #2a1b52;
+  --dw-mandala: rgba(255, 205, 120, 0.20);
+  --dw-dot: rgba(255, 215, 140, 0.22);
+  --dw-lamp: rgba(255, 186, 88, 0.32);
+  --dw-lamp-core: rgba(255, 236, 170, 0.9);
+  --dw-spark: #fff3c4;
+  --dw-sheen: rgba(255, 255, 255, 0.06);
+  --dw-seed-tint: 16%;
+}
+
+/* ── Light ───────────────────────────────────────────────────────────── */
+:root[data-mode="light"] {
+  --ck-font: 'EB Garamond', var(--ck-font-fallback, serif);
+  --ck-font-mono: 'Orbitron', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: serif;
+
+  --ck-fg: #2a1d4a;
+  --ck-muted: rgba(42, 29, 74, 0.62);
+  --ck-accent: #a85a12;
+  --ck-accent-2: #c0402e;
+
+  --ck-border: rgba(168, 90, 18, 0.26);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.9rem;
+  --ck-radius-sm: 0.45rem;
+  --ck-shadow: 0 0.2rem 0.5rem rgba(110, 70, 20, 0.18);
+
+  --ck-overlay-bg: rgba(255, 247, 232, 0.94);
+
+  --ck-head-bg: #f7d9a0;
+  --ck-head-fg: #2a1d4a;
+  --ck-head-blend: normal;
+  --ck-body-bg: #fff8ec;
+  --ck-body-fg: #2a1d4a;
+  --ck-name-fg: #3a2a8a;
+
+  --ck-platform-bg: #fffdf6;
+  --ck-platform-fg: #a85a12;
+  --ck-badge-bg: #f3dfb8;
+  --ck-badge-fg: #2a1d4a;
+  --ck-badge-panel-bg: #efd6a8;
+  --ck-rank-bg: #a85a12;
+  --ck-rank-fg: #fff7e4;
+  --ck-rank-font: 'Cinzel', var(--ck-font-fallback, serif);
+  --ck-donation-bg: #e08a1e;
+  --ck-donation-fg: #2a1600;
+  --ck-command-bg: #f3e3c4;
+  --ck-command-fg: #3d2a5a;
+  --ck-flag-key: #a85a12;
+
+  --ck-avatar-radius: 0.7rem;
+  --ck-texture: none;
+  --ck-grain: none;
+  --ck-mix-bg: #ffffff;
+  --ck-mix-fg: #000000;
+
+  --dw-gold: #b8791a;
+  --dw-amber: #d9821e;
+  --dw-marigold: #d97414;
+  --dw-indigo: #3a2a8a;
+  --dw-mandala: rgba(160, 90, 30, 0.16);
+  --dw-dot: rgba(168, 90, 18, 0.18);
+  --dw-lamp: rgba(230, 140, 40, 0.24);
+  --dw-lamp-core: rgba(255, 214, 130, 0.85);
+  --dw-spark: #b8791a;
+  --dw-sheen: rgba(255, 255, 255, 0.55);
+  --dw-seed-tint: 14%;
+}
+
+/* ── Illuminated card ────────────────────────────────────────────────── */
+chat-message {
+  padding: 0.55rem 0.75rem;
+}
+
+message-container {
+  animation: dw-flicker-breathe var(--ck-speed, 6s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+/* Indigo header: rangoli dots, seeded warm sparkles, confined inset glow. */
+message-head {
+  position: relative;
+  border-radius: 0.9rem 0.9rem 0.3rem 0.3rem;
+  border-left: 0.22rem solid var(--dw-marigold);
+  background-color: var(--ck-head-bg);
+  background-image:
+    linear-gradient(
+      118deg,
+      color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) var(--dw-seed-tint), transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      circle at calc(12% + var(--ck-noise, 0.5) * 16%) 38%,
+      var(--dw-lamp) 0,
+      transparent 26%
+    ),
+    radial-gradient(circle at 76% 28%, var(--dw-spark) 0 0.05rem, transparent 0.07rem),
+    radial-gradient(circle at 88% 58%, var(--dw-spark) 0 0.04rem, transparent 0.06rem),
+    radial-gradient(circle at 64% 74%, var(--dw-spark) 0 0.04rem, transparent 0.06rem),
+    radial-gradient(circle, var(--dw-dot) 0 0.045rem, transparent 0.06rem),
+    linear-gradient(180deg, var(--dw-sheen), transparent 55%);
+  background-size: auto, auto, auto, auto, auto, 0.7rem 0.7rem, auto;
+  background-position:
+    0 0, 0 0, calc(var(--ck-noise, 0.5) * 1rem) 0, 0 0, 0 0,
+    0.35rem 0.35rem, 0 0;
+  box-shadow:
+    inset 0 0 1rem var(--dw-lamp),
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.16),
+    var(--ck-shadow);
+}
+
+/* Little diya flame flickering at the header's right edge. */
+message-head::after {
+  content: "";
+  position: absolute;
+  top: 0.45rem;
+  right: 0.7rem;
+  width: 0.38rem;
+  height: 0.55rem;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 68%, var(--dw-lamp-core) 0 34%, transparent 40%),
+    radial-gradient(ellipse at 50% 42%, var(--dw-marigold) 0 42%, transparent 50%);
+  border-radius: 60% 60% 50% 50% / 80% 80% 40% 40%;
+  opacity: 0.9;
+  animation: dw-diya-flicker var(--ck-speed, 6s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+/* Body: deep night panel, rangoli corner, lotus and warm inset lamp glow. */
+message-body {
+  position: relative;
+  margin-top: 0.3rem;
+  border-radius: 0.3rem 0.9rem 0.9rem 0.9rem;
+  font-size: 1.15rem;
+  line-height: 1.42;
+  background-color: var(--ck-body-bg);
+  background-image:
+    radial-gradient(
+      ellipse at 12% 8%,
+      var(--dw-lamp) 0,
+      transparent 34%
+    ),
+    repeating-conic-gradient(
+      from 0deg at 94% 6%,
+      transparent 0deg 11deg,
+      var(--dw-mandala) 11deg 13deg,
+      transparent 13deg 24deg
+    ),
+    radial-gradient(circle, var(--dw-dot) 0 0.04rem, transparent 0.055rem),
+    linear-gradient(160deg, var(--dw-sheen), transparent 45%);
+  background-size: auto, 2.6rem 2.6rem, 0.8rem 0.8rem, auto;
+  background-position: 0 0, calc(100% - 0.4rem) 0.4rem, 0.4rem 0.4rem, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
+  box-shadow:
+    inset 0 0 1.1rem var(--dw-lamp),
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.16),
+    inset 0 -0.08rem 0 rgba(0, 0, 0, 0.18),
+    var(--ck-shadow);
+  padding-top: 1rem;
+}
+
+/* Lotus motif, seeded tinted and gently twinkling. */
+message-body::before {
+  content: "";
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.45rem;
+  width: 0.8rem;
+  height: 0.7rem;
+  pointer-events: none;
+  background-color: var(--ck-user-color, var(--dw-marigold));
+  clip-path: polygon(
+    50% 100%, 6% 58%, 20% 36%, 35% 60%, 30% 18%, 50% 0,
+    70% 18%, 65% 60%, 80% 36%, 94% 58%
+  );
+  opacity: 0.5;
+  animation: dw-lotus-twinkle var(--ck-speed, 6s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+/* Friendly sparkle corner along the lower edge. */
+message-body::after {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  bottom: 0.4rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, var(--dw-spark) 0 0.05rem, transparent 0.07rem),
+    conic-gradient(
+      from 0deg at 50% 50%,
+      transparent 0deg 14deg,
+      var(--dw-gold) 14deg 18deg,
+      transparent 18deg 44deg,
+      transparent 44deg 58deg,
+      var(--dw-gold) 58deg 62deg,
+      transparent 62deg 90deg
+    );
+  opacity: 0.55;
+  animation: dw-sparkle-twinkle var(--ck-speed, 6s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+username {
+  font-family: 'Cinzel', var(--ck-font-fallback, serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.03rem;
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: 0.45rem;
+}
+
+user-rank-container {
+  letter-spacing: 0.03rem;
+}
+
+badge-container {
+  background-color: var(--ck-badge-panel-bg);
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: 0.45rem;
+}
+
+command {
+  border-left: 0.22rem solid var(--dw-amber);
+  border-radius: 0.45rem;
+  font-family: 'Orbitron', var(--ck-font-fallback, monospace);
+  font-size: 0.82rem;
+  letter-spacing: 0.04rem;
+  text-transform: uppercase;
+}
+
+icon-container {
+  border: 0.125rem solid color-mix(in oklab, var(--ck-user-color, var(--dw-gold)) 45%, var(--ck-mix-bg));
+  box-shadow: inset 0 0 0.4rem var(--dw-lamp);
+}
+
+user-score-container,
+merit-container {
+  color: var(--ck-head-fg);
+}
+
+tail-container {
+  opacity: 0.78;
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-radius);
+  box-shadow: var(--ck-shadow);
+}
+
+/* ── Seamless diya flicker / sparkle ─────────────────────────────────── */
+@keyframes dw-flicker-breathe {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-0.05rem) rotate(0.15deg); }
+}
+
+@keyframes dw-diya-flicker {
+  0%, 100% { transform: scale(1) translateY(0); opacity: 0.9; }
+  30% { transform: scale(1.08, 0.94) translateY(0.03rem); opacity: 0.72; }
+  65% { transform: scale(0.95, 1.07) translateY(-0.03rem); opacity: 1; }
+}
+
+@keyframes dw-lotus-twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50% { opacity: 0.72; transform: scale(1.06); }
+}
+
+@keyframes dw-sparkle-twinkle {
+  0%, 100% { opacity: 0.4; transform: rotate(0deg) scale(1); }
+  50% { opacity: 0.85; transform: rotate(18deg) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  chat-message,
+  message-container,
+  message-head::after,
+  message-body::before,
+  message-body::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  chat-message {
+    transform: none !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 2.4s;
+  --ck-aged-transform: translateY(-0.5rem) rotate(calc(var(--ck-rot, 0deg) * 2)) scale(0.95);
+  --ck-aged-filter: blur(0.1rem);
+}
+
+message-head {
+  border-left-color: color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 60%, var(--dw-marigold));
+}
+username {
+  text-decoration: underline;
+  text-decoration-color: var(--ck-user-accent, var(--ck-user-color-comp));
+  text-decoration-thickness: 0.1rem;
+  text-underline-offset: 0.18rem;
+}

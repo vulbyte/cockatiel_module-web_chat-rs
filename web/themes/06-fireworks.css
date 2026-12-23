@@ -1,0 +1,483 @@
+/* 06-fireworks — celebration fireworks over a night sky.
+ * Procedural radial bursts seeded per message from msg-hue/noise/shape,
+ * confetti sparks and a seamless twinkle. Dark = navy night sky;
+ * light = pale festival sky with brighter bursts and dark ink. */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Share Tech Mono', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-mix-bg: #000000;
+  --ck-mix-fg: #ffffff;
+
+  --ck-fg: #f4f6ff;
+  --ck-muted: rgba(214, 223, 255, 0.62);
+  --ck-accent: #ffd166;
+  --ck-accent-2: #ff5d9e;
+
+  --ck-border: rgba(140, 170, 255, 0.28);
+  --ck-border-width: 0.125rem;
+  --ck-radius: 0.9rem;
+  --ck-radius-sm: 0.55rem;
+  --ck-shadow: 0 0.3rem 0.9rem rgba(2, 6, 24, 0.55);
+
+  --ck-overlay-bg: rgba(4, 7, 24, 0.93);
+
+  --ck-head-bg: #0b1030;
+  --ck-head-fg: #f4f6ff;
+  --ck-head-blend: normal;
+  --ck-body-bg: #060a20;
+  --ck-body-fg: #f4f6ff;
+  --ck-name-fg: #ffd166;
+
+  --ck-platform-bg: #121a4a;
+  --ck-platform-fg: #cfe0ff;
+  --ck-badge-bg: #182158;
+  --ck-badge-fg: #f4f6ff;
+  --ck-badge-panel-bg: #090e30;
+  --ck-rank-bg: #ffd166;
+  --ck-rank-fg: #080d28;
+  --ck-rank-font: 'Bebas Neue', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #ff5d9e;
+  --ck-donation-fg: #160a1a;
+  --ck-command-bg: #03061a;
+  --ck-command-fg: #a9c4ff;
+  --ck-flag-key: #ffd166;
+
+  --ck-avatar-radius: 0.8rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+  --ck-texture: none;
+  --ck-grain: none;
+
+  --fw-sat: 95%;
+  --fw-light: 68%;
+  --fw-spark-a: #ffd166;
+  --fw-spark-b: #ff5d9e;
+  --fw-spark-c: #6ee7ff;
+  --fw-glow-a: rgba(255, 209, 102, 0.3);
+  --fw-glow-b: rgba(255, 93, 158, 0.28);
+  --fw-line: rgba(160, 185, 255, 0.2);
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Share Tech Mono', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-mix-bg: #ffffff;
+  --ck-mix-fg: #000000;
+
+  --ck-fg: #131a3a;
+  --ck-muted: rgba(19, 26, 58, 0.62);
+  --ck-accent: #b5179e;
+  --ck-accent-2: #1d4ed8;
+
+  --ck-border: rgba(45, 70, 140, 0.26);
+  --ck-border-width: 0.125rem;
+  --ck-radius: 0.9rem;
+  --ck-radius-sm: 0.55rem;
+  --ck-shadow: 0 0.18rem 0.55rem rgba(30, 50, 110, 0.16);
+
+  --ck-overlay-bg: rgba(247, 250, 255, 0.93);
+
+  --ck-head-bg: #d7e3ff;
+  --ck-head-fg: #131a3a;
+  --ck-head-blend: normal;
+  --ck-body-bg: #f7faff;
+  --ck-body-fg: #131a3a;
+  --ck-name-fg: #1d4ed8;
+
+  --ck-platform-bg: #e6efff;
+  --ck-platform-fg: #1d4ed8;
+  --ck-badge-bg: #dbe6ff;
+  --ck-badge-fg: #131a3a;
+  --ck-badge-panel-bg: #c5d5f5;
+  --ck-rank-bg: #9a3412;
+  --ck-rank-fg: #fff8ec;
+  --ck-rank-font: 'Bebas Neue', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #9d174d;
+  --ck-donation-fg: #fff5fa;
+  --ck-command-bg: #18224e;
+  --ck-command-fg: #dbe7ff;
+  --ck-flag-key: #9d174d;
+
+  --ck-avatar-radius: 0.8rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+  --ck-texture: none;
+  --ck-grain: none;
+
+  --fw-sat: 92%;
+  --fw-light: 40%;
+  --fw-spark-a: #d97706;
+  --fw-spark-b: #c2185b;
+  --fw-spark-c: #0e7490;
+  --fw-glow-a: rgba(217, 119, 6, 0.2);
+  --fw-glow-b: rgba(194, 24, 91, 0.18);
+  --fw-line: rgba(45, 70, 140, 0.16);
+}
+
+/* ── Seeded burst placement (fallback uses noise + hue) ─────────────── */
+chat-message {
+  --fw-burst-x: calc(18% + var(--ck-noise, 0.5) * 64%);
+  --fw-burst-y: calc(16% + var(--ck-msg-hue, 220) * 0.16%);
+  padding: 0.65rem 0.6rem;
+  transform: rotate(var(--ck-rot, 0deg));
+}
+
+chat-message[data-msg-shape="0"] {
+  --fw-burst-x: 16%;
+  --fw-burst-y: 24%;
+}
+chat-message[data-msg-shape="1"] {
+  --fw-burst-x: 82%;
+  --fw-burst-y: 20%;
+}
+chat-message[data-msg-shape="2"] {
+  --fw-burst-x: 26%;
+  --fw-burst-y: 74%;
+}
+chat-message[data-msg-shape="3"] {
+  --fw-burst-x: 74%;
+  --fw-burst-y: 78%;
+}
+chat-message[data-msg-shape="4"] {
+  --fw-burst-x: 50%;
+  --fw-burst-y: 18%;
+}
+chat-message[data-msg-shape="5"] {
+  --fw-burst-x: 88%;
+  --fw-burst-y: 56%;
+}
+chat-message[data-msg-shape="6"] {
+  --fw-burst-x: 12%;
+  --fw-burst-y: 58%;
+}
+chat-message[data-msg-shape="7"] {
+  --fw-burst-x: 50%;
+  --fw-burst-y: 52%;
+}
+
+message-container {
+  translate: var(--ck-ox, 0rem) var(--ck-oy, 0rem);
+}
+
+/* ── Header: night-sky panel with star dots ─────────────────────────── */
+message-head {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.95rem 0.95rem 0.45rem 0.45rem;
+  background-color: var(--ck-head-bg-actual, var(--ck-head-bg));
+  background-image:
+    radial-gradient(circle at 14% 30%, var(--fw-spark-a) 0 0.055rem, transparent 0.065rem),
+    radial-gradient(circle at 38% 62%, var(--fw-spark-c) 0 0.05rem, transparent 0.06rem),
+    radial-gradient(circle at 63% 26%, var(--fw-spark-b) 0 0.05rem, transparent 0.06rem),
+    radial-gradient(circle at 83% 70%, var(--fw-spark-a) 0 0.045rem, transparent 0.055rem),
+    linear-gradient(180deg, var(--fw-glow-a), transparent 62%),
+    var(--ck-grain, none);
+  background-size: 3.4rem 3rem, 4.1rem 3.6rem, 3.7rem 3.2rem, 4.7rem 4rem, 100% 100%, auto;
+  background-repeat: repeat, repeat, repeat, repeat, no-repeat, repeat;
+  background-blend-mode: normal, normal, normal, normal, normal, normal;
+  box-shadow:
+    inset 0 0 0 0.0625rem var(--ck-border),
+    inset 0 0 1.4rem var(--fw-glow-a);
+}
+
+/* ── Body: night-sky panel + seeded firework burst ──────────────────── */
+message-body {
+  position: relative;
+  overflow: hidden;
+  border: var(--ck-border-width) solid var(--ck-border);
+  border-radius: 0.45rem 1rem 1rem 0.9rem;
+  background-color: var(--ck-body-bg);
+  background-image:
+    radial-gradient(ellipse 60% 45% at 50% 0%, var(--fw-glow-a) 0, transparent 68%),
+    radial-gradient(ellipse 55% 45% at 100% 100%, var(--fw-glow-b) 0, transparent 70%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 2.6rem,
+      var(--fw-line) 2.6rem 2.64rem
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 2.6rem,
+      var(--fw-line) 2.6rem 2.64rem
+    ),
+    var(--ck-grain, none);
+  box-shadow:
+    inset 0 0 1.5rem rgba(70, 110, 255, 0.14),
+    inset 0 0 0.5rem var(--fw-glow-b),
+    var(--ck-shadow);
+  color: var(--ck-body-fg);
+}
+
+message-body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Multi-colour spark dots twinkling across the message. */
+message-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(
+      circle at 12% 24%,
+      hsl(
+        calc(var(--ck-msg-hue, 220) * 1deg) var(--fw-sat) var(--fw-light) / 0.7
+      )
+        0 0.07rem,
+      transparent 0.08rem
+    ),
+    radial-gradient(
+      circle at 78% 16%,
+      var(--ck-user-color-triad-a, var(--fw-spark-a)) 0 0.06rem,
+      transparent 0.07rem
+    ),
+    radial-gradient(
+      circle at 92% 68%,
+      var(--ck-user-color-triad-b, var(--fw-spark-b)) 0 0.06rem,
+      transparent 0.07rem
+    ),
+    radial-gradient(circle at 34% 82%, var(--fw-spark-c) 0 0.055rem, transparent 0.065rem),
+    radial-gradient(circle at 56% 46%, var(--fw-spark-a) 0 0.045rem, transparent 0.055rem);
+  background-size: 3.2rem 2.9rem, 4.3rem 3.7rem, 3.8rem 3.3rem, 4.8rem 4.1rem, 3.6rem 3.9rem;
+  background-position:
+    calc(var(--ck-noise, 0.5) * 2.2rem) calc(var(--ck-noise, 0.5) * 1.8rem),
+    0.4rem 0.7rem,
+    0.9rem 0.2rem,
+    0.3rem 0.5rem,
+    0.6rem 0.9rem;
+  background-repeat: repeat;
+  opacity: 0.85;
+  animation: ck-fw-twinkle calc(2.2s + var(--ck-noise, 0.5) * 2.4s) ease-in-out
+    var(--ck-delay, 0s) infinite;
+}
+
+/* Radial firework burst, masked to a halo around the seeded point. */
+message-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image:
+    repeating-conic-gradient(
+      from calc(var(--ck-spin, 0deg) + var(--ck-noise, 0.5) * 36deg)
+        at var(--fw-burst-x) var(--fw-burst-y),
+      transparent 0deg 9deg,
+      hsl(
+        calc(var(--ck-msg-hue, 220) * 1deg) var(--fw-sat) var(--fw-light) / 0.62
+      )
+        9deg 11deg,
+      transparent 11deg 22deg,
+      var(--ck-user-color-comp, var(--fw-spark-b)) 13deg 14deg,
+      transparent 14deg 24deg
+    ),
+    radial-gradient(
+      circle at var(--fw-burst-x) var(--fw-burst-y),
+      hsl(
+        calc(var(--ck-msg-hue, 220) * 1deg) var(--fw-sat) var(--fw-light) / 0.55
+      )
+        0 0.18rem,
+      transparent 0.2rem
+    ),
+    radial-gradient(
+      circle at var(--fw-burst-x) var(--fw-burst-y),
+      transparent 0 0.32rem,
+      var(--ck-user-color-triad-a, var(--fw-spark-a)) 0.34rem 0.36rem,
+      transparent 0.38rem
+    );
+  -webkit-mask-image: radial-gradient(
+    circle at var(--fw-burst-x) var(--fw-burst-y),
+    #000 0,
+    #000 1.15rem,
+    transparent 2.5rem
+  );
+  mask-image: radial-gradient(
+    circle at var(--fw-burst-x) var(--fw-burst-y),
+    #000 0,
+    #000 1.15rem,
+    transparent 2.5rem
+  );
+  opacity: 0.8;
+  animation: ck-fw-pop calc(3.2s + var(--ck-noise, 0.5) * 2s) ease-in-out
+    var(--ck-delay, 0s) infinite;
+}
+
+/* ── Text / pills ───────────────────────────────────────────────────── */
+username {
+  font-family: 'Bebas Neue', var(--ck-font-fallback, sans-serif);
+  font-weight: 400;
+  font-size: 1.55rem;
+  letter-spacing: 0.05rem;
+  color: color-mix(
+    in oklab,
+    var(--ck-user-color, var(--ck-accent)) 36%,
+    var(--ck-mix-fg)
+  );
+  text-shadow:
+    0 0.05rem 0 rgba(0, 0, 0, 0.32),
+    0 0 0.55rem var(--fw-glow-a);
+}
+
+platform-info {
+  border: 0.0625rem solid var(--ck-border);
+  font-family: 'Share Tech Mono', var(--ck-font-fallback, monospace);
+  font-size: 0.85rem;
+}
+
+user-perms {
+  background-color: color-mix(
+    in oklab,
+    var(--ck-perm-color, var(--ck-badge-bg)) 45%,
+    var(--ck-mix-bg)
+  );
+  color: color-mix(
+    in oklab,
+    var(--ck-perm-color, var(--ck-badge-fg)) 50%,
+    var(--ck-mix-fg)
+  );
+  box-shadow: inset 0 0 0 0.0625rem rgba(140, 170, 255, 0.25);
+}
+
+user-rank-container {
+  font-family: var(--ck-rank-font);
+  letter-spacing: 0.04rem;
+  background-color: color-mix(
+    in oklab,
+    var(--ck-rank-color, var(--ck-rank-bg)) 45%,
+    var(--ck-mix-bg)
+  );
+  color: color-mix(
+    in oklab,
+    var(--ck-rank-color, var(--ck-rank-fg)) 52%,
+    var(--ck-mix-fg)
+  );
+  box-shadow:
+    inset 0 0 0 0.0625rem rgba(255, 220, 140, 0.28),
+    inset 0 0 0.55rem var(--fw-glow-a);
+}
+
+user-score-container,
+merit-container {
+  color: var(--ck-head-fg);
+}
+
+user-score-label,
+merit-label {
+  color: var(--ck-head-fg);
+  opacity: 0.78;
+}
+
+user-score-value,
+merit-display {
+  color: color-mix(in oklab, var(--ck-accent) 52%, var(--ck-mix-fg));
+  font-weight: 800;
+  text-shadow: 0 0.04rem 0 rgba(0, 0, 0, 0.25);
+}
+
+donation-container {
+  letter-spacing: 0.03rem;
+  box-shadow: inset 0 0 0.45rem rgba(255, 240, 220, 0.3);
+}
+
+badge-container {
+  box-shadow: inset 0 0 0.5rem var(--fw-glow-a);
+}
+
+icon-container {
+  background-color: var(--ck-user-bg);
+  box-shadow:
+    inset 0 0 0 0.0625rem rgba(160, 190, 255, 0.35),
+    0 0.12rem 0.3rem rgba(0, 0, 0, 0.35);
+}
+
+icon-container > .avatar-initial {
+  color: var(--ck-user-fg);
+}
+
+tail-container {
+  background-color: var(--ck-user-bg);
+}
+
+command {
+  border-left: 0.2rem solid var(--ck-accent);
+  border-radius: 0.2rem 0.55rem 0.55rem 0.55rem;
+  box-shadow: inset 0 0 0.5rem var(--fw-glow-a);
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-radius);
+  box-shadow: var(--ck-shadow);
+}
+
+/* ── Motion (seamless twinkle/pop) ──────────────────────────────────── */
+@keyframes ck-fw-twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes ck-fw-pop {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  chat-message,
+  message-container,
+  message-head,
+  message-body,
+  message-body::before,
+  message-body::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  chat-message {
+    transform: none !important;
+  }
+  message-container {
+    translate: 0 0 !important;
+  }
+  message-body::after {
+    transform: none !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 3s;
+  --ck-aged-transform: translateY(-0.35rem) rotate(calc(var(--ck-rot, 0deg) * 1.5)) scale(0.97);
+  --ck-aged-filter: blur(0.25rem);
+}
+
+message-head {
+  border-left: 0.2rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 60%, var(--fw-spark-a));
+}
+username {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 70%, var(--ck-mix-fg));
+  text-decoration-thickness: 0.1rem;
+  text-underline-offset: 0.2rem;
+}

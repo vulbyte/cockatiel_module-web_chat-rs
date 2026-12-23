@@ -1,0 +1,426 @@
+/* 09-chinese-new-year — Lunar New Year deep red + gold.
+ * Procedural hanging lanterns with a seamless sway, geometric fret / coin /
+ * cloud pattern, layered paper-cut borders. Dark = festival night red/gold;
+ * light = warm cream/red/gold with dark red text. */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'EB Garamond', var(--ck-font-fallback, serif);
+  --ck-font-mono: 'EB Garamond', var(--ck-font-fallback, serif);
+  --ck-font-fallback: serif;
+
+  --ck-mix-bg: #000000;
+  --ck-mix-fg: #ffffff;
+
+  --ck-fg: #fff5d6;
+  --ck-muted: rgba(255, 236, 180, 0.74);
+  --ck-accent: #ffd21f;
+  --ck-accent-2: #ff2d2d;
+
+  --ck-border: rgba(255, 205, 40, 0.5);
+  --ck-border-width: 0.125rem;
+  --ck-radius: 0.7rem;
+  --ck-radius-sm: 0.4rem;
+  --ck-shadow: 0 0.25rem 0.75rem rgba(24, 0, 0, 0.6);
+
+  --ck-overlay-bg: rgba(64, 0, 0, 0.94);
+
+  --ck-head-bg: #c00000;
+  --ck-head-fg: #ffe680;
+  --ck-head-blend: normal;
+  --ck-body-bg: #8c0000;
+  --ck-body-fg: #fff5d6;
+  --ck-name-fg: #ffd21f;
+
+  --ck-platform-bg: #ad0000;
+  --ck-platform-fg: #ffe066;
+  --ck-badge-bg: #c70000;
+  --ck-badge-fg: #fff4cc;
+  --ck-badge-panel-bg: #500000;
+  --ck-rank-bg: #ffd21f;
+  --ck-rank-fg: #4a0000;
+  --ck-rank-font: 'Bebas Neue', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #ff2d2d;
+  --ck-donation-fg: #fff8e7;
+  --ck-command-bg: #3a0000;
+  --ck-command-fg: #ffd21f;
+  --ck-flag-key: #ffd21f;
+
+  --ck-avatar-radius: 0.55rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+  --ck-texture: none;
+  --ck-grain: none;
+
+  --cny-gold: #ffd21f;
+  --cny-gold-deep: #f0a800;
+  --cny-gold-glow: rgba(255, 200, 40, 0.3);
+  --cny-lantern: #ff1a1a;
+  --cny-lantern-dark: #a80000;
+  --cny-lantern-hi: #ffe45c;
+  --cny-fret: rgba(255, 200, 40, 0.26);
+  --cny-paper-line: rgba(255, 200, 40, 0.85);
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'EB Garamond', var(--ck-font-fallback, serif);
+  --ck-font-mono: 'EB Garamond', var(--ck-font-fallback, serif);
+  --ck-font-fallback: serif;
+
+  --ck-mix-bg: #ffffff;
+  --ck-mix-fg: #000000;
+
+  --ck-fg: #4a0d0d;
+  --ck-muted: rgba(74, 13, 13, 0.64);
+  --ck-accent: #b71c1c;
+  --ck-accent-2: #9a6700;
+
+  --ck-border: rgba(154, 103, 0, 0.36);
+  --ck-border-width: 0.125rem;
+  --ck-radius: 0.7rem;
+  --ck-radius-sm: 0.4rem;
+  --ck-shadow: 0 0.2rem 0.6rem rgba(90, 20, 10, 0.16);
+
+  --ck-overlay-bg: rgba(255, 248, 231, 0.93);
+
+  --ck-head-bg: #f9d9a8;
+  --ck-head-fg: #4a0d0d;
+  --ck-head-blend: normal;
+  --ck-body-bg: #fff8e7;
+  --ck-body-fg: #4a0d0d;
+  --ck-name-fg: #8a1010;
+
+  --ck-platform-bg: #f6d7a3;
+  --ck-platform-fg: #8a1010;
+  --ck-badge-bg: #f3cc92;
+  --ck-badge-fg: #4a0d0d;
+  --ck-badge-panel-bg: #e9bd7d;
+  --ck-rank-bg: #a16207;
+  --ck-rank-fg: #fff8e7;
+  --ck-rank-font: 'Bebas Neue', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #b71c1c;
+  --ck-donation-fg: #fff8e7;
+  --ck-command-bg: #4a0d0d;
+  --ck-command-fg: #ffd166;
+  --ck-flag-key: #8a1010;
+
+  --ck-avatar-radius: 0.55rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+  --ck-texture: none;
+  --ck-grain: none;
+
+  --cny-gold: #a16207;
+  --cny-gold-deep: #7c4a03;
+  --cny-gold-glow: rgba(161, 98, 7, 0.14);
+  --cny-lantern: #c62828;
+  --cny-lantern-dark: #7f0d0d;
+  --cny-lantern-hi: #ffd166;
+  --cny-fret: rgba(161, 98, 7, 0.16);
+  --cny-paper-line: rgba(161, 98, 7, 0.6);
+}
+
+/* ── Message shape ──────────────────────────────────────────────────── */
+chat-message {
+  padding: 0.65rem 0.6rem;
+  transform: rotate(var(--ck-rot, 0deg));
+}
+
+message-container {
+  translate: var(--ck-ox, 0rem) var(--ck-oy, 0rem);
+}
+
+message-head {
+  position: relative;
+  overflow: hidden;
+  border: var(--ck-border-width) solid var(--ck-border);
+  border-radius: 0.85rem 0.85rem 0.45rem 0.45rem;
+  padding-left: 1.5rem;
+  background-color: var(--ck-head-bg-actual, var(--ck-head-bg));
+  background-image:
+    radial-gradient(
+      circle at 50% 50%,
+      transparent 0 0.15rem,
+      var(--cny-fret) 0.16rem 0.2rem,
+      transparent 0.21rem
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 0.44rem,
+      var(--cny-fret) 0.44rem 0.48rem,
+      transparent 0.48rem 0.92rem
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 0.44rem,
+      var(--cny-fret) 0.44rem 0.48rem,
+      transparent 0.48rem 0.92rem
+    ),
+    linear-gradient(180deg, rgba(255, 209, 102, 0.16), transparent 62%),
+    var(--ck-grain, none);
+  background-size: 1.8rem 1.8rem, 100% 100%, 100% 100%, 100% 100%, auto;
+  background-repeat: repeat, repeat, repeat, no-repeat, repeat;
+  box-shadow:
+    inset 0 0 0 0.0625rem rgba(255, 209, 102, 0.32),
+    inset 0 0 1.1rem var(--cny-gold-glow);
+}
+
+/* Procedural hanging lantern: string, gold caps, red body, tassel. */
+message-head::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0.38rem;
+  width: 0.78rem;
+  height: 1.5rem;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--cny-gold), var(--cny-gold)),
+    linear-gradient(var(--cny-gold), var(--cny-gold)),
+    linear-gradient(var(--cny-gold), var(--cny-gold)),
+    linear-gradient(var(--cny-gold), var(--cny-gold)),
+    radial-gradient(
+      ellipse 55% 50% at 42% 35%,
+      var(--cny-lantern-hi) 0,
+      var(--cny-lantern) 46%,
+      var(--cny-lantern-dark) 100%
+    );
+  background-size:
+    0.06rem 0.3rem,
+    0.46rem 0.07rem,
+    0.46rem 0.07rem,
+    0.1rem 0.32rem,
+    100% 0.8rem;
+  background-position:
+    50% 0,
+    50% 0.3rem,
+    50% 1.03rem,
+    50% 1.1rem,
+    50% 0.3rem;
+  background-repeat: no-repeat;
+  transform-origin: 50% 0;
+  animation: ck-cny-sway calc(3.4s + var(--ck-noise, 0.5) * 1.8s) ease-in-out
+    var(--ck-delay, 0s) infinite;
+}
+
+message-body {
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.2rem;
+  border: var(--ck-border-width) solid var(--ck-border);
+  border-radius: 0.45rem 0.9rem 0.9rem 0.8rem;
+  background-color: var(--ck-body-bg);
+  background-image:
+    linear-gradient(135deg, rgba(255, 209, 102, 0.08), transparent 42%),
+    radial-gradient(ellipse 50% 36% at 10% 100%, var(--cny-gold-glow) 0, transparent 60%),
+    radial-gradient(ellipse 42% 34% at 94% 0%, var(--cny-gold-glow) 0, transparent 58%),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 0.6rem,
+      var(--cny-fret) 0.6rem 0.64rem,
+      transparent 0.64rem 1.24rem
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 0.6rem,
+      var(--cny-fret) 0.6rem 0.64rem,
+      transparent 0.64rem 1.24rem
+    ),
+    var(--ck-grain, none);
+  box-shadow:
+    inset 0 0 0 0.0625rem var(--cny-paper-line),
+    inset 0 0 0 0.2rem var(--ck-body-bg),
+    inset 0 0 0 0.27rem var(--cny-paper-line),
+    inset 0 0 1.3rem var(--cny-gold-glow),
+    var(--ck-shadow);
+  color: var(--ck-body-fg);
+}
+
+message-body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Gold coin / knot rosette, seeded rotation, behind message content. */
+message-body::after {
+  content: "";
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.5rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.34;
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 0 0.28rem, var(--cny-gold) 0.29rem 0.33rem, transparent 0.34rem),
+    radial-gradient(circle at 50% 50%, transparent 0 0.11rem, var(--cny-gold) 0.12rem 0.16rem, transparent 0.17rem),
+    repeating-conic-gradient(
+      from calc(var(--ck-spin, 0deg))
+        at 50% 50%,
+      transparent 0deg 14deg,
+      var(--cny-gold) 14deg 17deg,
+      transparent 17deg 30deg
+    );
+  background-size: 100% 100%;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0 0.62rem, transparent 0.66rem);
+  mask-image: radial-gradient(circle at 50% 50%, #000 0 0.62rem, transparent 0.66rem);
+}
+
+/* ── Text / pills ───────────────────────────────────────────────────── */
+username {
+  font-family: 'Cinzel', var(--ck-font-fallback, serif);
+  font-weight: 700;
+  letter-spacing: 0.03rem;
+  color: color-mix(
+    in oklab,
+    var(--ck-user-color, var(--cny-gold)) 36%,
+    var(--ck-mix-fg)
+  );
+  text-decoration: underline 0.075rem solid
+    var(--ck-user-color-comp, var(--cny-gold-deep));
+  text-underline-offset: 0.14rem;
+  text-shadow:
+    0 0.05rem 0 rgba(0, 0, 0, 0.32),
+    0 0 0.5rem rgba(255, 209, 102, 0.22);
+}
+
+platform-info {
+  box-shadow: inset 0 0 0.4rem rgba(255, 209, 102, 0.2);
+  font-family: 'EB Garamond', var(--ck-font-fallback, serif);
+}
+
+user-perms {
+  background-color: color-mix(
+    in oklab,
+    var(--ck-perm-color, var(--ck-badge-bg)) 45%,
+    var(--ck-mix-bg)
+  );
+  color: color-mix(
+    in oklab,
+    var(--ck-perm-color, var(--ck-badge-fg)) 50%,
+    var(--ck-mix-fg)
+  );
+  box-shadow: inset 0 0 0 0.0625rem rgba(255, 209, 102, 0.28);
+}
+
+user-rank-container {
+  font-family: var(--ck-rank-font);
+  letter-spacing: 0.04rem;
+  background-color: color-mix(
+    in oklab,
+    var(--ck-rank-color, var(--ck-rank-bg)) 45%,
+    var(--ck-mix-bg)
+  );
+  color: color-mix(
+    in oklab,
+    var(--ck-rank-color, var(--ck-rank-fg)) 52%,
+    var(--ck-mix-fg)
+  );
+  box-shadow:
+    inset 0 0 0 0.0625rem rgba(255, 224, 150, 0.32),
+    inset 0 0 0.55rem rgba(255, 209, 102, 0.22);
+}
+
+user-score-container,
+merit-container {
+  color: var(--ck-head-fg);
+}
+
+user-score-label,
+merit-label {
+  color: var(--ck-head-fg);
+  opacity: 0.78;
+}
+
+user-score-value,
+merit-display {
+  color: color-mix(in oklab, var(--ck-accent) 54%, var(--ck-mix-fg));
+  font-weight: 800;
+  text-shadow: 0 0.04rem 0 rgba(0, 0, 0, 0.25);
+}
+
+donation-container {
+  font-family: 'Bebas Neue', var(--ck-font-fallback, sans-serif);
+  letter-spacing: 0.04rem;
+  box-shadow: inset 0 0 0.45rem rgba(255, 240, 220, 0.3);
+}
+
+badge-container {
+  box-shadow: inset 0 0 0.5rem rgba(255, 209, 102, 0.18);
+}
+
+icon-container {
+  background-color: var(--ck-user-bg);
+  box-shadow:
+    inset 0 0 0 0.0625rem rgba(255, 215, 130, 0.45),
+    0 0.12rem 0.3rem rgba(0, 0, 0, 0.35);
+}
+
+icon-container > .avatar-initial {
+  color: var(--ck-user-fg);
+}
+
+tail-container {
+  background-color: var(--ck-user-bg);
+}
+
+command {
+  border-left: 0.2rem solid var(--cny-gold);
+  border-radius: 0.15rem 0.55rem 0.55rem 0.55rem;
+  box-shadow: inset 0 0 0.5rem rgba(255, 209, 102, 0.16);
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-radius);
+  box-shadow: var(--ck-shadow);
+}
+
+/* ── Motion (seamless lantern sway) ─────────────────────────────────── */
+@keyframes ck-cny-sway {
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+  50% {
+    transform: rotate(2.2deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  chat-message,
+  message-container,
+  message-head,
+  message-head::before,
+  message-body {
+    animation: none !important;
+    transition: none !important;
+  }
+  chat-message {
+    transform: none !important;
+  }
+  message-container {
+    translate: 0 0 !important;
+  }
+  message-head::before {
+    transform: none !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 3s;
+  --ck-aged-transform: translateY(-0.35rem) rotate(calc(var(--ck-rot, 0deg) * 1.5)) scale(0.97);
+  --ck-aged-filter: blur(0.25rem);
+}
+
+message-head {
+  border-left: 0.28rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 60%, var(--cny-gold));
+}
+username {
+  text-decoration: underline;
+  text-decoration-color: var(--ck-user-accent, var(--ck-user-color-comp));
+  text-decoration-thickness: 0.1rem;
+  text-underline-offset: 0.18rem;
+}

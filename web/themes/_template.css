@@ -1,0 +1,277 @@
+/* ==========================================================================
+ * Cockatiel theme template
+ * ==========================================================================
+ *
+ * Copy this file to `themes/<your-slug>.css` (slug: A-Z a-z 0-9 _ -). The
+ * overlay loads `themes/<slug>.css` AFTER `../style.css`, so anything here wins
+ * by cascade order at equal specificity. `default.css` is intentionally empty:
+ * the baseline look lives in `../style.css`.
+ *
+ * HOW IT WORKS
+ * ------------
+ * The overlay exposes a contract of CSS custom properties (`--ck-*`) on the
+ * root element. You can either:
+ *   1. Override those tokens (recommended: keeps every surface consistent), or
+ *   2. Target the custom tags directly (see the list below) for one-off looks.
+ *
+ * MODES
+ * -----
+ * The root element gets `data-mode="dark"` or `data-mode="light"`. Define your
+ * colours twice: once under `:root[data-mode="dark"]` and once under
+ * `:root[data-mode="light"]`. A bare `:root` block is the DARK fallback and is
+ * used when no mode attribute is present (e.g. the very first paint), so always
+ * ship dark values there too.
+ *
+ * RULE: REM ONLY
+ * --------------
+ * Use `rem` for every length (or unitless where a unitless value belongs, e.g.
+ * line-height). No `px`, `em`, `pt`. The root font-size is a percentage and is
+ * scaled by the user's `font_scale`, so rem keeps everything proportional.
+ * `vh`/`vw` are acceptable for full-screen positioning, but prefer rem.
+ *
+ * ========================================================================== */
+
+/* ── Dark (fallback + explicit dark mode) ─────────────────────────────── */
+
+:root {
+  /* -- fallback for the first paint (mirror your dark values) ------------- */
+  --ck-font: "Your Family", var(--ck-font-fallback, sans-serif);
+  --ck-fg: #fff;
+}
+
+:root[data-mode="dark"] {
+  /* ── FONTS ────────────────────────────────────────────────────────────
+   * Reference families declared in ../assets/fonts/fonts.css by name. Always
+   * keep a generic fallback via --ck-font-fallback. */
+  --ck-font: "Your Family", var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: "Your Mono Family", monospace;
+
+  /* ── TEXT ──────────────────────────────────────────────────────────── */
+  --ck-fg: #f5f5f5;            /* default foreground                       */
+  --ck-muted: rgba(255, 255, 255, 0.6); /* secondary/status text          */
+  --ck-accent: #7cf0b0;        /* highlight / connected                    */
+  --ck-accent-2: #ff7a7a;      /* secondary / disconnected / danger        */
+
+  /* ── BORDERS / SHAPE ───────────────────────────────────────────────── */
+  --ck-border: rgba(255, 255, 255, 0.14);
+  --ck-border-width: 0;        /* set >0 (rem) to draw borders everywhere  */
+  --ck-radius: 1rem;           /* large radius (message corners, pills)    */
+  --ck-radius-sm: 0.5rem;      /* small radius (chips, command, images)    */
+  --ck-shadow: none;           /* e.g. 0 0.5rem 1.5rem rgba(0,0,0,0.5)     */
+
+  /* ── OVERLAY CHROME (hover bar, status pill, dropdowns) ────────────── */
+  --ck-overlay-bg: rgba(20, 20, 24, 0.72);
+
+  /* ── MESSAGE SURFACES ──────────────────────────────────────────────── */
+  --ck-head-bg: rgba(0, 0, 0, 0.55);   /* header strip                    */
+  --ck-head-fg: #fff;                  /* default header text             */
+  --ck-head-blend: normal;             /* background-blend-mode for head  */
+  --ck-body-bg: #fff;                  /* message body panel              */
+  --ck-body-fg: #000;                  /* message body text               */
+  --ck-name-fg: #fff;                  /* username (unless user-coloured) */
+
+  /* ── SUB-ELEMENTS ──────────────────────────────────────────────────── */
+  --ck-platform-bg: #fff;      /* platform badge background                */
+  --ck-platform-fg: #9146ff;   /* platform badge text/icon                 */
+  --ck-badge-bg: #fff;         /* role badge background                    */
+  --ck-badge-fg: #000;         /* role badge text                          */
+  --ck-badge-panel-bg: #000;   /* the badge dock panel in the header        */
+  --ck-rank-bg: hsl(160, 80%, 40%);
+  --ck-rank-fg: #fff;
+  --ck-rank-font: "Brush Script MT", cursive;
+  --ck-donation-bg: hsl(45, 90%, 55%);
+  --ck-donation-fg: #000;
+  --ck-command-bg: hsl(24, 100%, 5%);
+  --ck-command-fg: #fff;
+  --ck-flag-key: hsl(24, 100%, 70%);
+
+  /* ── AVATAR + TAIL ─────────────────────────────────────────────────── */
+  --ck-avatar-radius: 100%;    /* circle; try 0.5rem for rounded squares    */
+  --ck-tail-mask: url('../assets/0001-0012.gif'); /* keep the GIF mask URL  */
+
+  /* ── SAFE COLOR FRAMEWORK (provided per message by style.css) ─────── */
+  /* Do not redefine these on :root; consume them on message elements:
+   *   --ck-user-color       raw user colour
+   *   --ck-user-accent      raw user accent colour, or the complementary colour
+   *                         when the user has no accent set; consume as
+   *                         var(--ck-user-accent, var(--ck-user-color-comp))
+   *   --ck-user-color-comp  complementary colour (fallback for accent bars)
+   *   --ck-user-bg          OKLab blend: user colour + black (dark) / white (light)
+   *   --ck-user-fg          OKLab blend: user colour + white (dark) / black (light)
+   *   --ck-head-color       raw user header colour (when present)
+   *   --ck-head-bg-actual   actual header background (safe user mix or theme bg)
+   *   --ck-name-color / --ck-rank-color / --ck-perm-color  raw semantic colours
+   *   --ck-mix-bg / --ck-mix-fg  mode mix targets for your own color-mix()
+   *   --ck-user-color-triad-a / --ck-user-color-triad-b  hue-rotated triad colours
+   *   --ck-spin (user-seeded deg), --ck-noise (0..1 per message),
+   *   --ck-msg-hue (0..359 per message), --ck-tilt (uuid7-seeded deg),
+   *   data-user-shape (0..7),
+   *   data-msg-shape (0..39), data-color-band
+   *   (red|orange|yellow|lime|green|teal|cyan|azure|blue|violet|magenta|rose|gray)
+   * Base style.css already mixes username, rank and permission backgrounds safely. */
+
+  /* ── TEXTURE / GRAIN ───────────────────────────────────────────────── */
+  /* --ck-texture: background-image applied ONLY to message-container (never
+   * the feed/rows). Keep it `none` for transparent messages; backgrounds must
+   * stay inside message elements. */
+  --ck-texture: none;
+
+  /* ── AGED-MESSAGE FADE ─────────────────────────────────────────────── */
+  /* Optional: tune the fade-out used when the streamer enables aged-message
+   * fade. Override these from `chat-message.ck-aged { ... }` (or here). The
+   * generic fallback fades opacity and applies --ck-aged-transform/filter. */
+  --ck-aged-duration: 2.5s;
+  --ck-aged-transform: translateY(-0.45rem) rotate(var(--ck-rot, 0deg)) skewX(var(--ck-skew, 0deg)) scale(0.96);
+  --ck-aged-filter: blur(0.12rem);
+
+  /* --ck-grain: JS sets this PER MESSAGE to a cached SVG grain data-URI (one
+   * of 32 deterministic variants, seed-based). Your rule consumes it, e.g.
+   *   message-body { background-image: var(--ck-grain); }
+   * It is `none` at the root until a message sets it. Do not animate it. */
+  --ck-grain: none;
+}
+
+/* ── Light mode ───────────────────────────────────────────────────────── */
+
+:root[data-mode="light"] {
+  --ck-font: "Your Family", var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: "Your Mono Family", monospace;
+
+  --ck-fg: #111;
+  --ck-muted: rgba(0, 0, 0, 0.6);
+  --ck-accent: #159a4a;
+  --ck-accent-2: #d23b3b;
+
+  --ck-border: rgba(0, 0, 0, 0.12);
+  --ck-border-width: 0;
+  --ck-radius: 1rem;
+  --ck-radius-sm: 0.5rem;
+  --ck-shadow: none;
+
+  --ck-overlay-bg: rgba(255, 255, 255, 0.9);
+
+  --ck-head-bg: rgba(0, 0, 0, 0.08);
+  --ck-head-fg: #111;
+  --ck-head-blend: normal;
+  --ck-body-bg: #fff;
+  --ck-body-fg: #111;
+  --ck-name-fg: #111;
+
+  --ck-platform-bg: #f1f1f1;
+  --ck-platform-fg: #9146ff;
+  --ck-badge-bg: #e5e5e5;
+  --ck-badge-fg: #111;
+  --ck-badge-panel-bg: #ddd;
+  --ck-rank-bg: hsl(160, 55%, 40%);
+  --ck-rank-fg: #fff;
+  --ck-donation-bg: hsl(45, 90%, 55%);
+  --ck-donation-fg: #000;
+  --ck-command-bg: hsl(24, 40%, 92%);
+  --ck-command-fg: #3a1a00;
+  --ck-flag-key: hsl(24, 80%, 40%);
+
+  --ck-avatar-radius: 100%;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+  --ck-texture: none;
+  --ck-grain: none;
+}
+
+/* ==========================================================================
+ * SEEDED PER-MESSAGE VARIABLES
+ * --------------------------------------------------------------------------
+ * Every `chat-message` element gets deterministic inline custom properties
+ * derived from the user's UUID7 (FNV-1a hash). Set ONCE at build time; the JS
+ * never animates them. Two messages from the same user share the same values.
+ *
+ *   --ck-seed      uint32 hash          (raw number)
+ *   --ck-hue       0..360               (unitless degrees)
+ *   --ck-rot       -2..2  deg           (includes "deg")
+ *   --ck-skew      -3..3  deg           (includes "deg")
+ *   --ck-ox         -0.12..0.12 rem     (includes "rem")
+ *   --ck-oy         -0.12..0.12 rem     (includes "rem")
+ *   --ck-speed     2..7  s              (includes "s")
+ *   --ck-delay     0..2  s              (includes "s")
+ *   --ck-pattern   0..7                 (integer)
+ *   --ck-grain     url("data:image/svg+xml,...")  (SVG grain data-URI)
+ *
+ * Examples: */
+/*
+chat-message {
+  transform: rotate(var(--ck-rot)) skewX(var(--ck-skew));
+}
+message-container {
+  animation: my-wobble var(--ck-speed) ease-in-out var(--ck-delay) infinite;
+  filter: hue-rotate(var(--ck-hue));
+}
+message-body {
+  background-image: var(--ck-grain);
+  background-color: var(--ck-body-bg);
+  background-blend-mode: overlay;
+  translate: var(--ck-ox) var(--ck-oy);
+}
+*/
+/* For --ck-pattern, branch on the integer, e.g.:
+ *   message-head[style*="--ck-pattern: 3"] { ... }
+ * or use it to index into a list of backgrounds in your own rules. */
+
+/* ==========================================================================
+ * TARGETABLE SURFACES / CUSTOM TAGS
+ * --------------------------------------------------------------------------
+ * These custom elements are rendered per message. Style them directly with
+ * normal CSS when token overrides are not enough:
+ *
+ *   chat-message        the message root (holds the seed vars)
+ *   tail-container      animated tinted tail/mask beside the avatar
+ *   message-container   column wrapping head + body (idle anims live here)
+ *   message-head        header strip: avatar | user info | badges
+ *   message-body        body panel (command + parsed text + images)
+ *   username            the username text
+ *   icon-container      avatar disc (img or .avatar-initial fallback)
+ *   platform-info       platform badge (and platform-name / platform-icon)
+ *   user-perms          role badges (OWNER/ADMIN/MOD/SUB)
+ *   user-rank-container the rank pill (and user-rank-name)
+ *   user-score-container / merit-container
+ *   donation-container  donation chip
+ *   badge-container     badge dock panel (and badge)
+ *   command             command block inside the body
+ *   message-parsed      parsed message text
+ *   .image-container    media wrapper (canvas inside)
+ *   .ascii-image        ASCII-rendered image output
+ *
+ * Layout helpers present in the baseline: #chat-feed (full-screen, clips at
+ * the top) and #feed-inner (the message column). Theme #feed-inner's texture,
+ * not the OBS canvas.
+ */
+
+/* ── Example: a complete minimal look ─────────────────────────────────── */
+/*
+:root[data-mode="dark"] {
+  --ck-border-width: 0.0625rem;
+  --ck-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.45);
+}
+message-head {
+  backdrop-filter: blur(0.25rem);
+}
+message-body {
+  background-image: var(--ck-grain);
+  background-blend-mode: soft-light;
+}
+*/
+
+/* ==========================================================================
+ * REDUCED MOTION
+ * --------------------------------------------------------------------------
+ * Respect users who ask for less motion. Disable ornamental transforms/loops;
+ * keep functional state changes. */
+/*
+@media (prefers-reduced-motion: reduce) {
+  message-container,
+  chat-message {
+    animation: none !important;
+    transition: none !important;
+  }
+  chat-message {
+    transform: none !important;
+  }
+}
+*/

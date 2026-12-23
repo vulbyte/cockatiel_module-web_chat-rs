@@ -1,0 +1,6 @@
+/* default — intentionally empty.
+ *
+ * The overlay's baseline look lives in ../style.css. Selecting the `default`
+ * theme (or an unknown/missing theme) keeps that untouched baseline. Themes are
+ * loaded after style.css and override the --ck-* contract.
+ */

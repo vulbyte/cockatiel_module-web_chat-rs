@@ -1,0 +1,17 @@
+/target/
+config.json
+.env
+.env.local
+.env.*
+*.db*
+*.log
+*.pem
+*.key
+state.json
+.DS_Store
+avatar_cache/
+profiles/
+dev-web_chat_config.json
+dev-web-chat.json
+web_chat_config.json
+web-chat.json

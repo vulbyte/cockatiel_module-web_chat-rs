@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cockatiel chat overlay</title>
+  <!-- notes:
+    - UA = user_addressable, SA = streamer setting (supersedes UA), AV = automated_value.
+    - custom tags are kept verbatim from the chat-message example and are adapted to
+      classes by a later global CSS. -->
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<link id="ck-theme-link" rel="stylesheet" href="themes/default.css">
+<script src="assets/lottie_light.min.js"></script>
+</head>
+<body>
+  <div id="status" hidden><span id="status-dot"></span><span id="status-text"></span></div>
+  <div id="chat-feed">
+    <div id="feed-inner"></div>
+  </div>
+
+  <div id="profile-modal" class="ck-profile-modal" hidden>
+    <div class="ck-profile-backdrop" data-profile-close></div>
+    <div class="ck-profile-card" role="dialog" aria-modal="true" aria-label="User profile">
+      <button type="button" class="ck-profile-close" aria-label="Close profile" data-profile-close>&times;</button>
+      <div id="profile-content"></div>
+    </div>
+  </div>
+
+  <div id="theme-bar" aria-hidden="true">
+    <button type="button" id="theme-prev" aria-label="Previous theme">&#8249;</button>
+    <button type="button" id="theme-name" aria-haspopup="true">default</button>
+    <button type="button" id="theme-next" aria-label="Next theme">&#8250;</button>
+    <span class="ck-sep" aria-hidden="true"></span>
+    <button type="button" id="theme-mode" aria-label="Toggle light/dark mode">Mode: Dark</button>
+    <button type="button" id="theme-font" aria-haspopup="true">Font</button>
+    <button type="button" id="theme-motion" aria-label="Toggle animations">Motion: On</button>
+    <button type="button" id="theme-fade" aria-label="Toggle aged message fade">Fade: Off</button>
+    <div id="theme-dropdown" class="ck-dropdown" hidden></div>
+    <div id="font-dropdown" class="ck-dropdown" hidden></div>
+  </div>
+
+<script>
+const PORT = 9735;
+const WS_URL = "ws://127.0.0.1:" + PORT + "/";
+
+const ROLE_LABELS = { owner: "OWNER", admin: "ADMIN", moderator: "MOD", sponsor: "SUB" };
+const BADGE_SLOTS = ["badge_1", "badge_2", "badge_3", "badge_4", "badge_5", "badge_6"];
+
+const PLATFORMS = {
+  twitch: {
+    color: "#9146FF",
+    svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 2800" fill="#fff"><path d="M500 0 0 500v1800h600v500l500-500h400l900-900V0H500zm1700 1300-400 400h-400l-350 350v-350H600V200h1600v1100z"/></svg>'
+  },
+  youtube: {
+    color: "#FF0000",
+    svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#fff"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>'
+  },
+  kick: {
+    color: "#53FC18",
+    svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#fff"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>'
+  },
+  discord: {
+    color: "#5865F2",
+    svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#fff"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>'
+  }
+};
+
+const DEFAULTS = {
+  show_username: true,
+  show_platform_name: false,
+  show_platform_icon: false,
+  show_rank: true,
+  show_rank_color: true,
+  show_score: true,
+  show_role_badges: true,
+  show_color: true,
+  show_status_color: true,
+  abbreviate_numbers: true,
+  message_anim_intro: "fade",
+  message_anim_outro: "fade",
+  message_anim_intro_ms: 220,
+  message_anim_outro_ms: 220,
+  message_anim_settle_ms: 0,
+  message_anim_override: false,
+  message_anim_override_type: "drift",
+  user_refresh_secs: 10,
+  play_audio: true,
+  max_audio_seconds: 15,
+  audio_volume: 0.4,
+  max_buffered: 100,
+  image_max_dimension: 256,
+  image_filter: "none",
+  image_max_width: 64,
+  image_max_height: 64,
+  image_monochrome: false,
+  image_ascii: false,
+  theme: "default",
+  theme_mode: "dark",
+  themes: ["default"],
+  fonts: [],
+  font_scale: 1.0,
+  message_fade_enabled: false,
+  message_fade_after_secs: 300
+};
+
+let config = Object.assign({}, DEFAULTS);
+
+const feedInner = document.getElementById("feed-inner");
+const statusEl = document.getElementById("status");
+const statusText = document.getElementById("status-text");
+
+const byId = new Map();
+
+/* ── Theme + font subsystem ────────────────────────────────────────── */
+const THEME_KEY = "cockatiel.web-chat.theme";
+const MODE_KEY = "cockatiel.web-chat.theme_mode";
+const FONT_KEY = "cockatiel.web-chat.font";
+const MOTION_KEY = "cockatiel.web-chat.motion";
+const FADE_KEY = "cockatiel.web-chat.fade";
+const SLUG_RE = /^[A-Za-z0-9_-]+$/;
+
+const themeLink = document.getElementById("ck-theme-link");
+const themeBar = document.getElementById("theme-bar");
+const themeNameBtn = document.getElementById("theme-name");
+const themePrevBtn = document.getElementById("theme-prev");
+const themeNextBtn = document.getElementById("theme-next");
+const themeModeBtn = document.getElementById("theme-mode");
+const themeFontBtn = document.getElementById("theme-font");
+const themeMotionBtn = document.getElementById("theme-motion");
+const themeFadeBtn = document.getElementById("theme-fade");
+const themeDropdown = document.getElementById("theme-dropdown");
+const fontDropdown = document.getElementById("font-dropdown");
+
+let availableThemes = ["default"];
+let availableFonts = [];
+let committedTheme = "default";
+let appliedTheme = "default";
+let currentMode = "dark";
+let fontOverride = "";
+let motionEnabled = true;
+let fadeEnabled = false;
+let barHideTimer = null;
+
+function isValidSlug(slug) {
+  return typeof slug === "string" && SLUG_RE.test(slug);
+}
+
+function normalizeThemes(list) {
+  const out = [];
+  const seen = new Set();
+  (Array.isArray(list) ? list : []).forEach(function (slug) {
+    if (isValidSlug(slug) && !seen.has(slug)) { seen.add(slug); out.push(slug); }
+  });
+  if (!seen.has("default")) out.unshift("default");
+  out.sort();
+  return out;
+}
+
+function readStored(key) {
+  try { return localStorage.getItem(key); } catch (e) { return null; }
+}
+
+function storeValue(key, value) {
+  try { localStorage.setItem(key, value); } catch (e) {}
+}
+
+function removeValue(key) {
+  try { localStorage.removeItem(key); } catch (e) {}
+}
+
+function applyFontScale(scale) {
+  let s = Number(scale);
+  if (!isFinite(s) || s <= 0) s = 1;
+  s = Math.min(3, Math.max(0.5, s));
+  document.documentElement.style.fontSize = (s * 100) + "%";
+}
+
+function applyTheme(slug, opts) {
+  opts = opts || {};
+  const safe = isValidSlug(slug) ? slug : "default";
+  appliedTheme = safe;
+  if (themeLink) themeLink.href = "themes/" + safe + ".css?t=" + Date.now();
+  if (opts.persist !== false) {
+    committedTheme = safe;
+    storeValue(THEME_KEY, safe);
+  }
+  if (opts.send) sendFrame({ type: "set_theme", theme: safe });
+  updateThemeBar();
+}
+
+function selectTheme(slug) {
+  applyTheme(slug, { persist: true, send: true });
+}
+
+function applyMode(mode, opts) {
+  opts = opts || {};
+  const safe = mode === "light" ? "light" : "dark";
+  currentMode = safe;
+  document.documentElement.dataset.mode = safe;
+  if (opts.persist !== false) storeValue(MODE_KEY, safe);
+  if (opts.send) sendFrame({ type: "set_theme_mode", mode: safe });
+  updateThemeBar();
+}
+
+function applyFontOverride(label) {
+  fontOverride = typeof label === "string" ? label : "";
+  if (fontOverride) {
+    const safe = fontOverride.replace(/['"\\]/g, "");
+    document.documentElement.style.setProperty("--ck-font", "'" + safe + "', var(--ck-font-fallback, sans-serif)");
+    storeValue(FONT_KEY, fontOverride);
+  } else {
+    document.documentElement.style.removeProperty("--ck-font");
+    removeValue(FONT_KEY);
+  }
+  updateThemeBar();
+}
+
+function applyMotion(enabled, opts) {
+  opts = opts || {};
+  motionEnabled = enabled !== false;
+  document.documentElement.dataset.motion = motionEnabled ? "on" : "off";
+  if (opts.persist !== false) storeValue(MOTION_KEY, motionEnabled ? "on" : "off");
+  updateThemeBar();
+}
+
+function applyFade(enabled, opts) {
+  opts = opts || {};
+  fadeEnabled = enabled === true;
+  if (opts.persist !== false) storeValue(FADE_KEY, fadeEnabled ? "on" : "off");
+  if (opts.send) sendFrame({ type: "set_message_fade", enabled: fadeEnabled });
+  byId.forEach(function (el) {
+    if (fadeEnabled) scheduleAgedFade(el);
+    else cancelAgedFade(el);
+  });
+  updateThemeBar();
+}
+
+function updateThemeBar() {
+  if (themeNameBtn) themeNameBtn.textContent = appliedTheme;
+  if (themeModeBtn) {
+    themeModeBtn.textContent = currentMode === "light" ? "Mode: Light" : "Mode: Dark";
+    themeModeBtn.setAttribute("aria-label", "Toggle light/dark mode (currently " + currentMode + ")");
+  }
+  if (themeFontBtn) {
+    themeFontBtn.textContent = fontOverride || "Font";
+    themeFontBtn.setAttribute("aria-label", "Choose font" + (fontOverride ? " (currently " + fontOverride + ")" : " (theme default)"));
+  }
+  if (themeMotionBtn) {
+    themeMotionBtn.textContent = motionEnabled ? "Motion: On" : "Motion: Off";
+    themeMotionBtn.setAttribute("aria-label", "Toggle animations (currently " + (motionEnabled ? "on" : "off") + ")");
+  }
+  if (themeFadeBtn) {
+    themeFadeBtn.textContent = fadeEnabled ? "Fade: On" : "Fade: Off";
+    themeFadeBtn.setAttribute("aria-label", "Toggle aged message fade (currently " + (fadeEnabled ? "on" : "off") + ")");
+  }
+}
+
+function cycleTheme(dir) {
+  const list = availableThemes.length ? availableThemes : ["default"];
+  let i = list.indexOf(committedTheme);
+  if (i === -1) i = 0;
+  i = (i + dir + list.length) % list.length;
+  selectTheme(list[i]);
+}
+
+function closeDropdowns() {
+  if (themeDropdown) themeDropdown.hidden = true;
+  if (fontDropdown) fontDropdown.hidden = true;
+}
+
+function revertPreview() {
+  if (appliedTheme !== committedTheme) {
+    applyTheme(committedTheme, { persist: false, send: false });
+  }
+}
+
+function openThemeDropdown() {
+  if (!themeDropdown) return;
+  themeDropdown.textContent = "";
+  const list = availableThemes.length ? availableThemes : ["default"];
+  list.forEach(function (slug) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ck-dropdown-item";
+    b.textContent = slug;
+    b.addEventListener("mouseenter", function () { applyTheme(slug, { persist: false, send: false }); });
+    b.addEventListener("focus", function () { applyTheme(slug, { persist: false, send: false }); });
+    b.addEventListener("click", function () { selectTheme(slug); closeDropdowns(); });
+    themeDropdown.appendChild(b);
+  });
+  themeDropdown.hidden = false;
+}
+
+function openFontDropdown() {
+  if (!fontDropdown) return;
+  fontDropdown.textContent = "";
+  const list = [""].concat(availableFonts);
+  list.forEach(function (label) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "ck-dropdown-item";
+    b.textContent = label ? label : "Theme default";
+    b.addEventListener("click", function () { applyFontOverride(label); closeDropdowns(); });
+    fontDropdown.appendChild(b);
+  });
+  fontDropdown.hidden = false;
+}
+
+function showBar() {
+  if (!themeBar) return;
+  themeBar.classList.add("show");
+  themeBar.setAttribute("aria-hidden", "false");
+  if (barHideTimer) clearTimeout(barHideTimer);
+  barHideTimer = setTimeout(function () {
+    if (!themeBar) return;
+    themeBar.classList.remove("show");
+    themeBar.setAttribute("aria-hidden", "true");
+    closeDropdowns();
+    revertPreview();
+  }, 7000);
+}
+
+if (themePrevBtn) themePrevBtn.addEventListener("click", function () { cycleTheme(-1); });
+if (themeNextBtn) themeNextBtn.addEventListener("click", function () { cycleTheme(1); });
+if (themeNameBtn) themeNameBtn.addEventListener("click", function () {
+  if (!themeDropdown) return;
+  if (themeDropdown.hidden) { closeDropdowns(); openThemeDropdown(); }
+  else { closeDropdowns(); revertPreview(); }
+});
+if (themeModeBtn) themeModeBtn.addEventListener("click", function () {
+  applyMode(currentMode === "light" ? "dark" : "light", { persist: true, send: true });
+});
+if (themeFontBtn) themeFontBtn.addEventListener("click", function () {
+  if (!fontDropdown) return;
+  if (fontDropdown.hidden) { closeDropdowns(); openFontDropdown(); }
+  else { closeDropdowns(); }
+});
+if (themeMotionBtn) themeMotionBtn.addEventListener("click", function () {
+  applyMotion(!motionEnabled, { persist: true });
+});
+if (themeFadeBtn) themeFadeBtn.addEventListener("click", function () {
+  applyFade(!fadeEnabled, { persist: true, send: true });
+});
+if (themeDropdown) themeDropdown.addEventListener("mouseleave", revertPreview);
+
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape") { closeDropdowns(); revertPreview(); }
+});
+
+["mousemove", "mousedown", "wheel", "touchstart"].forEach(function (evt) {
+  window.addEventListener(evt, showBar, { passive: true });
+});
+
+applyMotion(readStored(MOTION_KEY) !== "off", { persist: false });
+applyFade(readStored(FADE_KEY) === "on", { persist: false });
+updateThemeBar();
+applyFontScale(config.font_scale);
+
+function setVisible(el, show) {
+  if (el) el.style.display = show ? "" : "none";
+}
+
+function hasRole(roles) {
+  return !!(roles && (roles.owner || roles.admin || roles.moderator || roles.sponsor));
+}
+
+const IMAGE_FILTERS = {
+  none: "none",
+  grayscale: "grayscale(100%)",
+  "2bit": "grayscale(100%) contrast(20)",
+  blur: "blur(4px)"
+};
+
+function imageFilterValue(name) {
+  return IMAGE_FILTERS[name] || "none";
+}
+
+const ASCII_RAMP = "@%#*+=-:. ";
+
+function buildFilter() {
+  const base = imageFilterValue(config.image_filter);
+  if (!config.image_monochrome) return base;
+  return base && base !== "none" ? "grayscale(1) " + base : "grayscale(1)";
+}
+
+function fitDisplay(srcW, srcH) {
+  const max = Math.max(1, config.image_max_dimension || 0);
+  const scale = Math.min(max / srcW, max / srcH, 1);
+  return { w: Math.max(1, Math.round(srcW * scale)), h: Math.max(1, Math.round(srcH * scale)) };
+}
+
+function isLottieUrl(url) {
+  const path = String(url).split("?")[0].toLowerCase();
+  return path.includes("/stickers/") && path.endsWith(".json");
+}
+
+function isAnimatedUrl(url) {
+  const path = String(url).split(/[?#]/)[0].toLowerCase();
+  // .avif can be an animated AVIF image sequence and .webp can be animated;
+  // render both natively too. Discord sticker PNGs may be APNGs, so render
+  // all sticker media natively.
+  if (path.endsWith(".gif") || path.endsWith(".apng") || path.endsWith(".avif") || path.endsWith(".webp")) return true;
+  return path.includes("/stickers/") && !path.endsWith(".json");
+}
+
+function fingerprint(data) {
+  let h = 2166136261;
+  for (let i = 0; i < data.length; i += 4) {
+    h ^= data[i] + (data[i + 1] << 8) + (data[i + 2] << 16);
+    h = Math.imul(h, 16777619);
+  }
+  return h | 0;
+}
+
+/* ── Deterministic per-user seed vars ───────────────────────────────── */
+function fnv1a32(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function mix32(seed, salt) {
+  let h = (seed ^ Math.imul(salt, 0x9e3779b1)) >>> 0;
+  h = Math.imul(h ^ (h >>> 15), 0x85ebca6b) >>> 0;
+  h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35) >>> 0;
+  h ^= h >>> 16;
+  return h >>> 0;
+}
+
+const GRAIN_CACHE = new Map();
+
+function grainUrl(index) {
+  const key = index % 32;
+  if (GRAIN_CACHE.has(key)) return GRAIN_CACHE.get(key);
+  const freq = (0.55 + (key % 8) * 0.09).toFixed(3);
+  const seedVal = (key * 37 + 11) % 1000;
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120">' +
+    '<filter id="n"><feTurbulence type="fractalNoise" baseFrequency="' + freq +
+    '" numOctaves="2" seed="' + seedVal + '" stitchTiles="stitch"/></filter>' +
+    '<rect width="120" height="120" filter="url(#n)"/></svg>';
+  const uri = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  GRAIN_CACHE.set(key, uri);
+  return uri;
+}
+
+function messageSeed(msg) {
+  const raw = (typeof msg.user_uuid7 === "string" && msg.user_uuid7)
+    ? msg.user_uuid7
+    : (msg.id != null ? String(msg.id) : "");
+  return fnv1a32(raw);
+}
+
+function applySeed(root, msg) {
+  const seed = messageSeed(msg);
+  const r = function (salt) { return mix32(seed, salt); };
+  const rot = ((r(1) % 41) - 20) / 10;
+  const skew = ((r(2) % 61) - 30) / 10;
+  const ox = (((r(3) % 25) - 12) / 100).toFixed(2);
+  const oy = (((r(4) % 25) - 12) / 100).toFixed(2);
+  // Animation timing is keyed to the individual message (not just the user) so
+  // multiple messages from one user never glitch/flicker in lockstep.
+  const idHash = fnv1a32(msg.id != null ? String(msg.id) : "");
+  const phase = mix32(seed ^ idHash, 0x5f37);
+  const speed = (2 + (phase % 51) / 10).toFixed(1);
+  const delay = ((mix32(phase, 6) % 31) / 10).toFixed(1);
+  const pattern = r(7) % 8;
+  const spin = r(8) % 360;
+  const msgShape = mix32(phase, 0x9e37) % 40;
+  const msgNoise = mix32(phase, 0x51ed);
+  root.dataset.userShape = String(pattern);
+  root.dataset.msgShape = String(msgShape);
+  root.style.setProperty("--ck-spin", spin + "deg");
+  root.style.setProperty("--ck-noise", ((msgNoise % 1000) / 1000).toFixed(3));
+  root.style.setProperty("--ck-msg-hue", String(msgNoise % 360));
+  root.style.setProperty("--ck-seed", String(seed));
+  root.style.setProperty("--ck-hue", String(seed % 360));
+  root.style.setProperty("--ck-rot", rot + "deg");
+  root.style.setProperty("--ck-skew", skew + "deg");
+  root.style.setProperty("--ck-tilt", (rot * 14).toFixed(2) + "deg");
+  root.style.setProperty("--ck-ox", ox + "rem");
+  root.style.setProperty("--ck-oy", oy + "rem");
+  root.style.setProperty("--ck-speed", speed + "s");
+  root.style.setProperty("--ck-delay", delay + "s");
+  root.style.setProperty("--ck-pattern", String(pattern));
+  root.style.setProperty("--ck-grain", grainUrl(seed % 32));
+}
+
+function renderAscii(imgData, w, h, pre) {
+  const d = imgData.data;
+  const rows = Math.max(1, Math.round(h / 2));
+  const lines = [];
+  for (let ry = 0; ry < rows; ry++) {
+    const sy = Math.min(h - 1, ry * 2);
+    let line = "";
+    for (let x = 0; x < w; x++) {
+      const i = (sy * w + x) * 4;
+      let ch = " ";
+      if (d[i + 3] >= 16) {
+        const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        let idx = Math.floor((lum / 255) * (ASCII_RAMP.length - 1));
+        if (idx < 0) idx = 0;
+        if (idx >= ASCII_RAMP.length) idx = ASCII_RAMP.length - 1;
+        ch = ASCII_RAMP.charAt(idx);
+      }
+      line += ch;
+    }
+    lines.push(line);
+  }
+  const text = lines.join("\n");
+  if (pre.textContent !== text) pre.textContent = text;
+}
+
+function applyImageStyle(el) {
+  if (!el) return;
+  if (typeof el.__refresh === "function") { el.__refresh(); return; }
+  const dim = config.image_max_dimension;
+  el.style.maxWidth = (dim / 16) + "rem";
+  el.style.maxHeight = (dim / 16) + "rem";
+  el.style.filter = imageFilterValue(config.image_filter);
+}
+
+function loadImage(state, withAscii, onReady) {
+  // Keep the source in the (hidden) DOM so animated GIF/APNG decoding keeps
+  // advancing; drawImage reads the currently displayed frame.
+  function attempt(cors) {
+    const img = new Image();
+    if (cors) img.crossOrigin = "anonymous";
+    img.alt = "";
+    img.style.cssText = "opacity:0;position:absolute;width:1px;height:1px;pointer-events:none";
+    state.sourceRef = img;
+    state.container.appendChild(img);
+    img.onload = function () { onReady(img, cors, "image"); };
+    img.onerror = function () {
+      if (img.parentNode) img.parentNode.removeChild(img);
+      if (cors) attempt(false);
+      else onReady(null, false, "image");
+    };
+    img.src = state.url;
+  }
+  attempt(withAscii);
+}
+
+function loadVideo(state, container, withAscii, onReady) {
+  function create(cors) {
+    const video = document.createElement("video");
+    video.autoplay = true;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.style.cssText = "opacity:0;position:absolute;width:1px;height:1px;pointer-events:none";
+    if (cors) video.crossOrigin = "anonymous";
+    video.src = state.url;
+    state.sourceRef = video;
+    container.appendChild(video);
+    return video;
+  }
+  function attempt(cors) {
+    const video = create(cors);
+    video.addEventListener("loadeddata", function () {
+      onReady(video, cors, "video");
+      const p = video.play && video.play();
+      if (p && p.catch) p.catch(function () {});
+    }, { once: true });
+    video.addEventListener("error", function () {
+      if (video.parentNode) video.parentNode.removeChild(video);
+      if (cors) attempt(false);
+      else onReady(null, false, "video");
+    }, { once: true });
+  }
+  attempt(withAscii);
+}
+
+function rebuildMedia(state) {
+  if (state.teardown) { try { state.teardown(); } catch (e) {} state.teardown = null; }
+  if (state.sourceRef && state.sourceRef.pause) { try { state.sourceRef.pause(); } catch (e) {} }
+  else if (state.sourceRef && state.sourceRef.tagName === "IMG") { try { state.sourceRef.src = ""; } catch (e) {} }
+  state.sourceRef = null;
+  const gen = state.gen = (state.gen || 0) + 1;
+
+  const container = state.container;
+  container.textContent = "";
+
+  const wantAscii = !!config.image_ascii;
+  // Discord Lottie stickers are JSON animations; play them with the bundled
+  // lottie-web player into an SVG container.
+  if (isLottieUrl(state.url)) {
+    const box = document.createElement("div");
+    box.className = "image-container-lottie";
+    const dim = Math.max(1, config.image_max_dimension || 0);
+    box.style.width = (dim / 16) + "rem";
+    box.style.height = (dim / 16) + "rem";
+    box.style.maxWidth = "100%";
+    box.style.filter = buildFilter();
+    container.appendChild(box);
+    if (window.lottie && typeof window.lottie.loadAnimation === "function") {
+      try {
+        const anim = window.lottie.loadAnimation({
+          container: box,
+          renderer: "svg",
+          loop: true,
+          autoplay: true,
+          path: state.url
+        });
+        state.teardown = function () { try { anim.destroy(); } catch (e) {} };
+      } catch (e) {}
+    }
+    return;
+  }
+  // Animated GIF/APNG/WebP must be shown as a real visible <img>: Chrome pauses
+  // the frame decoder for hidden images, so drawing a hidden <img> into a
+  // canvas freezes on the first frame. Let the browser animate it natively.
+  // Local file:// images use the same direct <img> path: they display natively
+  // on a file:// OBS page without fetch/crossOrigin/canvas tainting issues.
+  if (!wantAscii && (isAnimatedUrl(state.url) || /^file:/i.test(String(state.url)))) {
+    const img = document.createElement("img");
+    img.alt = "";
+    const dim = Math.max(1, config.image_max_dimension || 0);
+    img.style.display = "block";
+    img.style.maxWidth = (dim / 16) + "rem";
+    img.style.maxHeight = (dim / 16) + "rem";
+    img.style.width = "auto";
+    img.style.height = "auto";
+    img.style.borderRadius = "var(--ck-radius-sm)";
+    img.style.filter = buildFilter();
+    img.style.imageRendering = "pixelated";
+    img.onerror = function () { img.style.display = "none"; };
+    state.sourceRef = img;
+    state.teardown = function () { img.removeAttribute("src"); };
+    container.appendChild(img);
+    img.src = state.url;
+    return;
+  }
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const pre = document.createElement("pre");
+  pre.className = "ascii-image";
+
+  let useAscii = false;
+  let procW = 0;
+  let procH = 0;
+
+  function onReady(src, canAscii, kind) {
+    if (state.gen !== gen) return;
+    if (!src) return;
+    const srcW = kind === "video" ? (src.videoWidth || src.width) : (src.naturalWidth || src.width);
+    const srcH = kind === "video" ? (src.videoHeight || src.height) : (src.naturalHeight || src.height);
+    if (!srcW || !srcH) return;
+
+    const maxGridW = Math.max(1, config.image_max_width || 0);
+    const maxGridH = Math.max(1, config.image_max_height || 0);
+    const procScale = Math.min(maxGridW / srcW, maxGridH / srcH, 1);
+    procW = Math.max(1, Math.round(srcW * procScale));
+    procH = Math.max(1, Math.round(srcH * procScale));
+    canvas.width = procW;
+    canvas.height = procH;
+    ctx.imageSmoothingEnabled = false;
+
+    const disp = fitDisplay(srcW, srcH);
+    canvas.style.width = (disp.w / 16) + "rem";
+    canvas.style.height = (disp.h / 16) + "rem";
+    canvas.style.filter = buildFilter();
+
+    useAscii = wantAscii && canAscii;
+
+    function draw() {
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, procW, procH);
+      try { ctx.drawImage(src, 0, 0, procW, procH); } catch (e) {}
+    }
+
+    function fallbackToCanvas() {
+      useAscii = false;
+      if (pre.parentNode) pre.parentNode.removeChild(pre);
+      if (!canvas.parentNode) container.appendChild(canvas);
+      draw();
+    }
+
+    function grabPixels() {
+      try { return ctx.getImageData(0, 0, procW, procH); }
+      catch (e) { fallbackToCanvas(); return null; }
+    }
+
+    function updateAscii() {
+      const data = grabPixels();
+      if (data) renderAscii(data, procW, procH, pre);
+      return data;
+    }
+
+    if (useAscii) container.appendChild(pre);
+    else container.appendChild(canvas);
+
+    draw();
+    if (useAscii) updateAscii();
+
+    if (kind === "video") {
+      let stopped = false;
+      if (typeof src.requestVideoFrameCallback === "function") {
+        const cb = function () {
+          if (stopped) return;
+          draw();
+          if (useAscii) updateAscii();
+          src.requestVideoFrameCallback(cb);
+        };
+        src.requestVideoFrameCallback(cb);
+        state.teardown = function () {
+          stopped = true;
+          if (src.cancelVideoFrameCallback) src.cancelVideoFrameCallback(cb);
+        };
+      } else {
+        const id = setInterval(function () {
+          draw();
+          if (useAscii) updateAscii();
+        }, 100);
+        state.teardown = function () { clearInterval(id); };
+      }
+      return;
+    }
+
+    if (!isAnimatedUrl(state.url)) return;
+
+    let stopped = false;
+    let rafId = null;
+    let lastFp = -1;
+    const step = function () {
+      if (stopped) return;
+      draw();
+      if (useAscii) {
+        const data = grabPixels();
+        if (data) {
+          const fp = fingerprint(data);
+          if (fp !== lastFp) { lastFp = fp; renderAscii(data, procW, procH, pre); }
+        }
+      }
+      rafId = requestAnimationFrame(step);
+    };
+    if (typeof requestAnimationFrame === "function") {
+      rafId = requestAnimationFrame(step);
+      state.teardown = function () { stopped = true; if (rafId) cancelAnimationFrame(rafId); };
+    } else {
+      const id = setInterval(step, 100);
+      state.teardown = function () { stopped = true; clearInterval(id); };
+    }
+  }
+
+  if (state.isVideo) loadVideo(state, container, wantAscii, onReady);
+  else loadImage(state, wantAscii, onReady);
+}
+
+function buildMedia(url) {
+  const state = {
+    url: url,
+    isVideo: /\.(mp4|webm)$/i.test(String(url).split("?")[0]),
+    container: document.createElement("div"),
+    sourceRef: null,
+    teardown: null
+  };
+  state.container.className = "image-container";
+  state.container.__refresh = function () { rebuildMedia(state); };
+  state.container.__teardown = function () {
+    if (state.teardown) { try { state.teardown(); } catch (e) {} state.teardown = null; }
+    if (state.sourceRef && state.sourceRef.pause) { try { state.sourceRef.pause(); } catch (e) {} }
+    else if (state.sourceRef && state.sourceRef.tagName === "IMG") { try { state.sourceRef.src = ""; } catch (e) {} }
+  };
+  rebuildMedia(state);
+  return state.container;
+}
+
+const ANIM_CLASSES = ["drift", "slide-left", "slide-right", "slide-up", "fade", "pop"];
+
+function avatarColor(user) {
+  return user.head_background_color || user.name_color || user.rank_color || "#5a5a5a";
+}
+
+function parseHexColor(str) {
+  if (typeof str !== "string") return null;
+  let h = str.trim().replace(/^#/, "");
+  if (h.length === 3) h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);
+  if (!/^[0-9a-fA-F]{6}$/.test(h)) return null;
+  return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+}
+
+function complementColor(str) {
+  const rgb = parseHexColor(str);
+  if (!rgb) return str;
+  const max = Math.max(rgb[0], rgb[1], rgb[2]);
+  const min = Math.min(rgb[0], rgb[1], rgb[2]);
+  const sum = max + min;
+  const out = rgb.map(function (c) {
+    const v = Math.max(0, Math.min(255, sum - c));
+    return ("0" + Math.round(v).toString(16)).slice(-2);
+  });
+  return "#" + out.join("");
+}
+
+function rgbToHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  let h = 0, s = 0;
+  const l = (max + min) / 2;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+    else if (max === g) h = (b - r) / d + 2;
+    else h = (r - g) / d + 4;
+    h /= 6;
+  }
+  return [h, s, l];
+}
+
+function hslToHex(h, s, l) {
+  function hue2rgb(p, q, t) {
+    if (t < 0) t += 1;
+    if (t > 1) t -= 1;
+    if (t < 1 / 6) return p + (q - p) * 6 * t;
+    if (t < 1 / 2) return q;
+    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+    return p;
+  }
+  let r, g, b;
+  if (s === 0) { r = g = b = l; }
+  else {
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    r = hue2rgb(p, q, h + 1 / 3);
+    g = hue2rgb(p, q, h);
+    b = hue2rgb(p, q, h - 1 / 3);
+  }
+  return "#" + [r, g, b].map(function (c) {
+    return ("0" + Math.round(c * 255).toString(16)).slice(-2);
+  }).join("");
+}
+
+function rotateHexHue(str, deg) {
+  const rgb = parseHexColor(str);
+  if (!rgb) return str;
+  const hsl = rgbToHsl(rgb[0], rgb[1], rgb[2]);
+  let h = (hsl[0] + deg / 360) % 1;
+  if (h < 0) h += 1;
+  return hslToHex(h, hsl[1], hsl[2]);
+}
+
+function colorBand(str) {
+  const rgb = parseHexColor(str);
+  if (!rgb) return "gray";
+  const hsl = rgbToHsl(rgb[0], rgb[1], rgb[2]);
+  if (hsl[1] < 0.18) return "gray";
+  const bands = ["red", "orange", "yellow", "lime", "green", "teal", "cyan", "azure", "blue", "violet", "magenta", "rose"];
+  return bands[Math.floor(hsl[0] * 12) % 12];
+}
+
+function setUserColorVars(root, color, accent) {
+  const comp = complementColor(color);
+  const accentColor = typeof accent === "string" && accent.trim() ? accent.trim() : comp;
+  root.dataset.colorBand = colorBand(color);
+  root.style.setProperty("--ck-user-color", color);
+  root.style.setProperty("--ck-user-color-comp", comp);
+  root.style.setProperty("--ck-user-accent", accentColor);
+  if (config.show_color) {
+    root.style.setProperty("--ck-name-color", accentColor);
+  } else {
+    root.style.removeProperty("--ck-name-color");
+  }
+  root.style.setProperty("--ck-user-color-triad-a", rotateHexHue(color, 120));
+  root.style.setProperty("--ck-user-color-triad-b", rotateHexHue(color, 240));
+}
+
+function setHeadColorVar(root, color) {
+  if (typeof color === "string" && color) {
+    root.style.setProperty("--ck-head-color", color);
+    root.dataset.headColor = "1";
+  }
+}
+
+function renderIcon(iconContainer, user) {
+  // Skip identical re-renders: user_meta is polled every few seconds and
+  // rebuilding <img> each poll made avatars visibly flicker in every theme.
+  const sig = [
+    user.username || "",
+    user.avatar_url || "",
+    user.avatar_url_fallback || "",
+    avatarColor(user)
+  ].join("\u0001");
+  if (iconContainer.__sig === sig) return;
+  iconContainer.__sig = sig;
+  iconContainer.textContent = "";
+  const initial = document.createElement("span");
+  initial.className = "avatar-initial";
+  initial.textContent = user.username ? String(user.username).charAt(0).toUpperCase() : "?";
+  initial.style.backgroundColor = avatarColor(user);
+  const url = user.avatar_url;
+  const fallback = user.avatar_url_fallback;
+  if (typeof url === "string" && url) {
+    const img = document.createElement("img");
+    img.className = "avatar-img";
+    img.alt = "";
+    let triedFallback = false;
+    img.onerror = function () {
+      // The local asset URL can fail (asset server unavailable under file:// or a
+      // port conflict). Fall back to the original CDN URL once, then the initial.
+      if (!triedFallback && typeof fallback === "string" && fallback && fallback !== url) {
+        triedFallback = true;
+        img.src = fallback;
+        return;
+      }
+      if (img.parentNode) img.parentNode.removeChild(img);
+      if (!initial.parentNode) iconContainer.appendChild(initial);
+    };
+    img.src = url;
+    iconContainer.appendChild(img);
+  } else {
+    iconContainer.appendChild(initial);
+  }
+}
+
+function clearIdleAnim(container) {
+  if (!container) return;
+  if (container.__animTimer) {
+    clearTimeout(container.__animTimer);
+    container.__animTimer = null;
+  }
+  ANIM_CLASSES.forEach(function (name) {
+    container.classList.remove("anim-" + name);
+  });
+  container.__animType = "";
+}
+
+function applyIdleAnim(container, type) {
+  const desired = type && type !== "none" ? String(type) : "";
+  // Don't restart an unchanged per-user animation on every user_meta poll.
+  if (container.__animType === desired) return;
+  clearIdleAnim(container);
+  if (!desired) return;
+  container.__animType = desired;
+  container.classList.add("anim-" + desired);
+  const settle = Number(config.message_anim_settle_ms) || 0;
+  if (settle > 0) {
+    container.__animTimer = setTimeout(function () {
+      container.classList.remove("anim-" + desired);
+      container.__animTimer = null;
+    }, settle);
+  }
+}
+
+function userAnimationType(root) {
+  if (config.message_anim_override) return config.message_anim_override_type || "drift";
+  const meta = root.__meta || {};
+  return meta.message_animation || root.__baseAnim || "drift";
+}
+
+function normalizeBadgeShelf(raw) {
+  let list = raw;
+  if (typeof list === "string") {
+    try { list = JSON.parse(list); } catch (e) { return []; }
+  }
+  if (!Array.isArray(list)) return [];
+  return list.filter(function (b) { return b && typeof b === "object"; }).map(function (b) {
+    return {
+      slot: typeof b.slot === "string" ? b.slot : "",
+      unlock_id: typeof b.unlock_id === "string" ? b.unlock_id : "",
+      name: typeof b.name === "string" ? b.name : ""
+    };
+  });
+}
+
+
+function formatNumber(value) {
+  const raw = value == null ? "" : String(value);
+  if (!config.abbreviate_numbers) return raw;
+  const n = Number(value);
+  if (!isFinite(n)) return raw;
+  const abs = Math.abs(n);
+  if (abs < 1000) return raw;
+  const units = ["k", "M", "B", "T"];
+  let scaled = abs;
+  let u = -1;
+  while (scaled >= 1000 && u < units.length - 1) {
+    scaled /= 1000;
+    u += 1;
+  }
+  let rounded = Math.round(scaled * 10) / 10;
+  if (rounded >= 1000 && u < units.length - 1) {
+    rounded = Math.round(scaled / 1000 * 10) / 10;
+    u += 1;
+  }
+  const text = Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+  return (n < 0 ? "-" : "") + text + units[u];
+}
+
+function normalizeCount(v) {
+  const n = Number(v);
+  return isFinite(n) ? Math.max(0, Math.trunc(n)) : 0;
+}
+
+function shelfSlots(shelf) {
+  const bySlot = new Map();
+  shelf.forEach(function (b) {
+    if (BADGE_SLOTS.indexOf(b.slot) !== -1 && !bySlot.has(b.slot)) bySlot.set(b.slot, b);
+  });
+  return BADGE_SLOTS.map(function (slot) {
+    return { slot: slot, badge: bySlot.get(slot) || null };
+  });
+}
+
+function badgeLabel(b) {
+  return b.name || b.unlock_id || b.slot || "badge";
+}
+
+function badgeTitle(b) {
+  return [b.slot, b.unlock_id, b.name].filter(Boolean).join(" · ");
+}
+
+function renderInlineBadgeShelf(root) {
+  const shelfEl = root && root.__subs && root.__subs.badgeShelf;
+  if (!shelfEl) return;
+  const d = root.__shelf || (root.__shelf = {
+    achievement_count: 0,
+    badge_count: 0,
+    badge_shelf: []
+  });
+  const sig = JSON.stringify(d.badge_shelf);
+  if (root.__data) root.__data.hasShelf = true;
+  setVisible(shelfEl, true);
+  if (shelfEl.__sig === sig) return;
+  shelfEl.__sig = sig;
+  shelfEl.textContent = "";
+  const slotGrid = document.createElement("badge-slot-grid");
+  shelfSlots(d.badge_shelf).forEach(function (s) {
+    const slotEl = document.createElement("badge-slot");
+    slotEl.dataset.slot = s.slot;
+    if (s.badge) {
+      slotEl.className = "is-filled";
+      const label = document.createElement("span");
+      label.className = "badge-slot-label";
+      label.textContent = badgeLabel(s.badge);
+      slotEl.appendChild(label);
+      slotEl.title = badgeTitle(s.badge);
+    } else {
+      slotEl.className = "is-empty";
+      slotEl.title = "Empty slot " + s.slot;
+    }
+    slotGrid.appendChild(slotEl);
+  });
+  shelfEl.appendChild(slotGrid);
+}
+
+function applyUserMeta(root, meta) {
+  if (!root || !meta || !root.__parts) return;
+  root.__meta = Object.assign({}, root.__meta || {}, meta);
+  if (meta.head_background_color) {
+    setHeadColorVar(root, meta.head_background_color);
+  }
+  const user = Object.assign({}, root.__iconUser || {}, meta);
+  if (Object.prototype.hasOwnProperty.call(meta, "accent_color")) {
+    root.__iconUser = Object.assign({}, root.__iconUser || {}, { accent_color: meta.accent_color });
+  }
+  renderIcon(root.__parts.icon, user);
+  setUserColorVars(root, avatarColor(user), user.accent_color);
+  applyIdleAnim(root.__parts.container, userAnimationType(root));
+  const has = Object.prototype.hasOwnProperty;
+  if (has.call(meta, "achievement_count") || has.call(meta, "badge_count") || has.call(meta, "badge_shelf")) {
+    const shelf = root.__shelf || (root.__shelf = {
+      achievement_count: 0,
+      badge_count: 0,
+      badge_shelf: []
+    });
+    if (has.call(meta, "achievement_count")) shelf.achievement_count = normalizeCount(meta.achievement_count);
+    if (has.call(meta, "badge_count")) shelf.badge_count = normalizeCount(meta.badge_count);
+    if (has.call(meta, "badge_shelf")) shelf.badge_shelf = normalizeBadgeShelf(meta.badge_shelf);
+    renderInlineBadgeShelf(root);
+  }
+}
+
+function clearMessageTimers(el) {
+  if (!el) return;
+  if (el.__introTimer) { clearTimeout(el.__introTimer); el.__introTimer = null; }
+  if (el.__outroTimer) { clearTimeout(el.__outroTimer); el.__outroTimer = null; }
+  if (el.__fadeTimer) { clearTimeout(el.__fadeTimer); el.__fadeTimer = null; }
+  if (el.__parts && el.__parts.container) clearIdleAnim(el.__parts.container);
+}
+
+function applyIntro(el) {
+  const type = config.message_anim_intro;
+  if (!type || type === "none") return;
+  const ms = Number(config.message_anim_intro_ms) || 220;
+  el.style.animationDuration = ms + "ms";
+  el.classList.add("intro-" + type);
+  el.__introTimer = setTimeout(function () {
+    el.classList.remove("intro-" + type);
+    el.style.animationDuration = "";
+    el.__introTimer = null;
+  }, ms);
+}
+
+function startOutro(el) {
+  clearMessageTimers(el);
+  const type = config.message_anim_outro;
+  if (!type || type === "none") {
+    el.remove();
+    return;
+  }
+  const ms = Number(config.message_anim_outro_ms) || 220;
+  el.__leaving = true;
+  el.style.animationDuration = ms + "ms";
+  el.classList.add("outro-" + type);
+  el.__outroTimer = setTimeout(function () {
+    el.remove();
+  }, ms);
+}
+
+function agedFadeMs(el) {
+  let secs = 2.5;
+  try {
+    const raw = getComputedStyle(el).getPropertyValue("--ck-aged-duration").trim();
+    const v = parseFloat(raw);
+    if (isFinite(v) && v > 0) secs = v;
+  } catch (e) { /* ignore */ }
+  return Math.max(200, secs * 1000);
+}
+
+function cancelAgedFade(el) {
+  if (!el) return;
+  if (el.__fadeTimer) { clearTimeout(el.__fadeTimer); el.__fadeTimer = null; }
+  if (!el.__leaving) el.classList.remove("ck-aged");
+}
+
+function startAgedFade(el) {
+  if (!el || el.__leaving) return;
+  clearMessageTimers(el);
+  el.__leaving = true;
+  byId.delete(el.dataset.id);
+  (el.__images || []).forEach(function (img) {
+    if (img && typeof img.__teardown === "function") img.__teardown();
+  });
+  el.classList.add("ck-aged");
+  const ms = agedFadeMs(el) + 120;
+  el.__agedRemoveTimer = setTimeout(function () { el.remove(); }, ms);
+}
+
+function scheduleAgedFade(el) {
+  if (!el || el.__leaving || !fadeEnabled) return;
+  if (el.__fadeTimer) { clearTimeout(el.__fadeTimer); el.__fadeTimer = null; }
+  const afterSecs = Math.min(2147483, Math.max(1, Number(config.message_fade_after_secs) || 300));
+  const added = Number(el.__addedAt) || Date.now();
+  const delay = Math.max(0, afterSecs * 1000 - Math.max(0, Date.now() - added));
+  el.__fadeTimer = setTimeout(function () {
+    el.__fadeTimer = null;
+    if (!fadeEnabled || el.__leaving) return;
+    const remaining = afterSecs * 1000 - Math.max(0, Date.now() - added);
+    if (remaining > 500) { scheduleAgedFade(el); return; }
+    startAgedFade(el);
+  }, delay);
+}
+
+function buildMessage(msg) {
+  const root = document.createElement("chat-message");
+  root.dataset.id = msg.id;
+  root.__addedAt = Number(msg.added_at_ms) || Date.now();
+  applySeed(root, msg);
+  setUserColorVars(root, avatarColor(msg), msg.accent_color);
+  setHeadColorVar(root, msg.head_background_color);
+
+  const tailContainer = document.createElement("tail-container");
+  // Mask image comes from --ck-tail-mask in style.css; the fill comes from
+  // --ck-user-bg / --ck-user-color so themes can restyle it.
+
+  const messageContainer = document.createElement("message-container");
+  const messageHead = document.createElement("message-head");
+
+  const iconContainer = document.createElement("icon-container");
+  renderIcon(iconContainer, msg);
+
+  const userInfoContainer = document.createElement("user-info-container");
+  const userInfo = document.createElement("user-info");
+
+  const usernameContainer = document.createElement("username-container");
+  const username = document.createElement("username");
+  username.textContent = msg.username || "";
+
+  if (msg.user_uuid7) {
+    username.dataset.profileOpenable = "1";
+    username.title = "View profile";
+    username.setAttribute("role", "button");
+    username.tabIndex = 0;
+    username.addEventListener("click", function () {
+      openProfile(msg.user_uuid7);
+    });
+    username.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") {
+        ev.preventDefault();
+        openProfile(msg.user_uuid7);
+      }
+    });
+  }
+  usernameContainer.appendChild(username);
+
+  const platformContainer = document.createElement("platform-container");
+  const platformInfo = document.createElement("platform-info");
+  const platformName = document.createElement("platform-name");
+  platformName.textContent = msg.platform || "";
+  const platformIcon = document.createElement("platform-icon");
+  const platformImg = document.createElement("img");
+  platformImg.alt = "";
+  const plat = PLATFORMS[msg.platform];
+  const platformColor = msg.platform_color || (plat ? plat.color : "");
+  if (plat) {
+    platformImg.src = "data:image/svg+xml;utf8," + encodeURIComponent(plat.svg.replace('fill="#fff"', 'fill="' + (platformColor || plat.color) + '"'));
+    platformInfo.style.color = platformColor || plat.color;
+  } else {
+    platformIcon.style.display = "none";
+    if (platformColor) platformInfo.style.color = platformColor;
+  }
+  platformIcon.appendChild(platformImg);
+  platformInfo.appendChild(platformName);
+  platformInfo.appendChild(platformIcon);
+  platformContainer.appendChild(platformInfo);
+
+  const userPermsContainer = document.createElement("user-perms-container");
+  const roles = msg.roles || {};
+  const roleColors = msg.role_colors || {};
+  ["owner", "admin", "moderator", "sponsor"].forEach(function (role) {
+    if (roles[role]) {
+      const perm = document.createElement("user-perms");
+      const permLabel = document.createElement("span");
+      permLabel.textContent = ROLE_LABELS[role];
+      perm.appendChild(permLabel);
+      if (roleColors[role]) perm.style.setProperty("--ck-perm-color", roleColors[role]);
+      userPermsContainer.appendChild(perm);
+    }
+  });
+
+  const userRankContainer = document.createElement("user-rank-container");
+  const userRankName = document.createElement("user-rank-name");
+  userRankName.textContent = msg.rank || "";
+  userRankContainer.appendChild(userRankName);
+  if (msg.rank_color && config.show_rank_color) {
+    userRankContainer.style.setProperty("--ck-rank-color", msg.rank_color);
+  }
+
+  const userScoreContainer = document.createElement("user-score-container");
+  const userScoreLabel = document.createElement("user-score-label");
+  userScoreLabel.textContent = "S:";
+  userScoreLabel.title = "Score";
+  const userScoreValue = document.createElement("user-score-value");
+  userScoreValue.textContent = msg.score == null ? "" : formatNumber(msg.score);
+  userScoreValue.title = msg.score == null ? "" : "Score: " + String(msg.score);
+  userScoreContainer.appendChild(userScoreLabel);
+  userScoreContainer.appendChild(userScoreValue);
+
+  const meritContainer = document.createElement("merit-container");
+  const meritLabel = document.createElement("merit-label");
+  meritLabel.textContent = "M:";
+  meritLabel.title = "Merit";
+  const meritDisplay = document.createElement("merit-display");
+  meritDisplay.textContent = msg.merits == null ? "" : formatNumber(msg.merits);
+  meritDisplay.title = msg.merits == null ? "" : "Merit: " + String(msg.merits);
+  meritContainer.appendChild(meritLabel);
+  meritContainer.appendChild(meritDisplay);
+
+  const donationContainer = document.createElement("donation-container");
+  const donation = msg.donation || {};
+  if (donation.is_donation) {
+    // amount is already human-formatted (e.g. "$5.00") on the css path; only
+    // prepend the currency code when there is no amount string at all.
+    const amt = donation.amount || donation.currency || "";
+    const kind = donation.kind ? " " + String(donation.kind).toUpperCase() : "";
+    donationContainer.textContent = (amt + kind).trim();
+  }
+
+  userInfo.appendChild(usernameContainer);
+  userInfo.appendChild(platformContainer);
+  userInfo.appendChild(userPermsContainer);
+  userInfo.appendChild(userRankContainer);
+  userInfo.appendChild(userScoreContainer);
+  userInfo.appendChild(meritContainer);
+  userInfo.appendChild(donationContainer);
+
+  const badgeShelf = document.createElement("badge-shelf");
+  userInfo.appendChild(badgeShelf);
+
+  userInfoContainer.appendChild(userInfo);
+
+  const badgeContainer = document.createElement("badge-container");
+
+  messageHead.appendChild(iconContainer);
+  messageHead.appendChild(userInfoContainer);
+  messageHead.appendChild(badgeContainer);
+
+  const messageBody = document.createElement("message-body");
+  const command = document.createElement("command");
+  const messageParsed = document.createElement("message-parsed");
+  messageParsed.textContent = msg.content || "";
+  messageBody.appendChild(command);
+  messageBody.appendChild(messageParsed);
+
+  const mediaElements = [];
+  const images = Array.isArray(msg.images) ? msg.images : [];
+  if (images.length) {
+    const imageContainer = document.createElement("message-images");
+    images.forEach(function (url) {
+      if (typeof url !== "string" || !url) return;
+      const media = buildMedia(url);
+      media.className = "image-container";
+      imageContainer.appendChild(media);
+      mediaElements.push(media);
+    });
+    if (imageContainer.childNodes.length) {
+      messageBody.appendChild(imageContainer);
+    }
+  }
+
+  messageContainer.appendChild(messageHead);
+  messageContainer.appendChild(messageBody);
+
+  root.appendChild(tailContainer);
+  root.appendChild(messageContainer);
+
+  root.__subs = {
+    username: usernameContainer,
+    platform: platformContainer,
+    platformName: platformName,
+    platformIcon: platformIcon,
+    perms: userPermsContainer,
+    rank: userRankContainer,
+    score: userScoreContainer,
+    merit: meritContainer,
+    donation: donationContainer,
+    badge: badgeContainer,
+    badgeShelf: badgeShelf,
+    icon: iconContainer,
+    command: command
+  };
+  root.__parts = {
+    container: messageContainer,
+    head: messageHead,
+    icon: iconContainer,
+    tail: tailContainer
+  };
+  root.__userId = msg.user_uuid7 || "";
+  root.__iconUser = {
+    username: msg.username,
+    name_color: msg.name_color,
+    accent_color: msg.accent_color,
+    rank_color: msg.rank_color,
+    head_background_color: msg.head_background_color,
+    avatar_url: msg.avatar_url
+  };
+  root.__baseAnim = msg.message_animation || "drift";
+  root.__meta = {};
+  applyIdleAnim(messageContainer, root.__baseAnim);
+  root.__shelf = {
+    achievement_count: normalizeCount(msg.achievement_count),
+    badge_count: normalizeCount(msg.badge_count),
+    badge_shelf: normalizeBadgeShelf(msg.badge_shelf)
+  };
+  root.__data = {
+    hasUsername: !!msg.username,
+    hasPlatform: !!msg.platform,
+    hasPerms: hasRole(roles),
+    hasRank: !!msg.rank,
+    hasScore: msg.score != null,
+    hasMerit: msg.merits != null,
+    isDonation: !!donation.is_donation,
+    hasCommand: msg.command != null,
+    hasShelf: false
+  };
+  root.__images = mediaElements;
+
+  renderInlineBadgeShelf(root);
+  applyToggles(root);
+  return root;
+}
+
+const USERNAME_MIN_FONT_REM = 0.75;
+
+/* Shrink a username to fit its container before CSS ellipsis takes over. */
+function fitUsername(root) {
+  const container = root && root.__subs && root.__subs.username;
+  if (!container) return;
+  const name = container.querySelector("username");
+  if (!name) return;
+  name.style.fontSize = "";
+  const base = parseFloat(getComputedStyle(name).fontSize);
+  if (!base || name.clientWidth <= 0) return;
+  const rootFontPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+  const minSize = Math.min(base, USERNAME_MIN_FONT_REM * rootFontPx);
+  let size = base;
+  while (size > minSize && name.scrollWidth > name.clientWidth) {
+    size -= 1;
+    name.style.fontSize = size + "px";
+  }
+}
+
+function applyToggles(root) {
+  const s = root.__subs;
+  const d = root.__data;
+  if (!s || !d) return;
+  setVisible(s.icon, true);
+  setVisible(s.username, config.show_username && d.hasUsername);
+  const showPlatform = config.show_platform_name || config.show_platform_icon;
+  setVisible(s.platform, showPlatform && d.hasPlatform);
+  setVisible(s.platformName, config.show_platform_name && d.hasPlatform);
+  setVisible(s.platformIcon, config.show_platform_icon && d.hasPlatform);
+  setVisible(s.perms, config.show_role_badges && d.hasPerms);
+  setVisible(s.rank, config.show_rank && d.hasRank);
+  setVisible(s.score, config.show_score && d.hasScore);
+  setVisible(s.merit, config.show_score && d.hasMerit);
+  setVisible(s.donation, d.isDonation);
+  setVisible(s.badge, false);
+  setVisible(s.badgeShelf, true);
+  setVisible(s.command, d.hasCommand);
+  (root.__images || []).forEach(applyImageStyle);
+}
+
+function addMessage(msg) {
+  if (!msg || !msg.id) return;
+  if (byId.has(msg.id)) return;
+  const el = buildMessage(msg);
+  byId.set(msg.id, el);
+  feedInner.appendChild(el);
+  fitUsername(el);
+  if (typeof requestAnimationFrame === "function") {
+    requestAnimationFrame(function () {
+      if (byId.get(msg.id) === el) fitUsername(el);
+    });
+  }
+  applyIntro(el);
+  scheduleAgedFade(el);
+  trim();
+}
+
+function trim() {
+  while (byId.size > config.max_buffered) {
+    let oldest = null;
+    for (const child of feedInner.children) {
+      if (!child.__leaving) { oldest = child; break; }
+    }
+    if (!oldest) break;
+    byId.delete(oldest.dataset.id);
+    (oldest.__images || []).forEach(function (el) {
+      if (el && typeof el.__teardown === "function") el.__teardown();
+    });
+    startOutro(oldest);
+  }
+}
+
+function setStatus(connected, detail) {
+  // Connected is the normal state: keep the badge out of the overlay. Show it
+  // only when disconnected so the operator notices a broken bridge.
+  statusEl.hidden = !!connected;
+  statusEl.className = config.show_status_color ? (connected ? "connected" : "disconnected") : "";
+  statusText.textContent = detail || (connected ? "connected" : "disconnected");
+}
+
+const profileModal = document.getElementById("profile-modal");
+const profileContent = document.getElementById("profile-content");
+
+function openProfile(uuid7) {
+  if (typeof uuid7 !== "string" || !/^[0-9a-fA-F-]{36}$/.test(uuid7)) return;
+  if (!profileModal || !profileContent) return;
+  profileContent.textContent = "";
+  const loading = document.createElement("div");
+  loading.className = "ck-profile-message";
+  loading.textContent = "Loading profile…";
+  profileContent.appendChild(loading);
+  profileModal.hidden = false;
+  sendFrame({ type: "profile", uuid7: uuid7 });
+}
+
+function closeProfile() {
+  if (profileModal) profileModal.hidden = true;
+}
+
+if (profileModal) {
+  profileModal.addEventListener("click", function (ev) {
+    if (ev.target && ev.target.closest("[data-profile-close]")) closeProfile();
+  });
+}
+window.addEventListener("keydown", function (ev) {
+  if (ev.key === "Escape" && profileModal && !profileModal.hidden) closeProfile();
+});
+
+function renderProfile(frame) {
+  if (!profileModal || !profileContent || profileModal.hidden) return;
+  profileContent.textContent = "";
+  if (!frame || frame.success === false || !frame.user) {
+    const error = document.createElement("div");
+    error.className = "ck-profile-message";
+    error.textContent = (frame && frame.error) || "Profile unavailable";
+    profileContent.appendChild(error);
+    return;
+  }
+  const user = frame.user || {};
+  const title = document.createElement("h2");
+  title.className = "ck-profile-title";
+  title.textContent = user.username || user.uuid7 || "User";
+  const titleColor = (user.accent_color && user.accent_color.trim()) || user.name_color;
+  if (titleColor) title.style.color = titleColor;
+  profileContent.appendChild(title);
+
+  const stats = document.createElement("div");
+  stats.className = "ck-profile-stats";
+  function addStat(label, value) {
+    const stat = document.createElement("div");
+    stat.className = "ck-profile-stat";
+    const l = document.createElement("span");
+    l.className = "ck-profile-stat-label";
+    l.textContent = label;
+    const v = document.createElement("span");
+    v.className = "ck-profile-stat-value";
+    v.textContent = value == null || value === "" ? "—" : String(value);
+    stat.appendChild(l);
+    stat.appendChild(v);
+    stats.appendChild(stat);
+  }
+  let rankText = user.rank_name || (user.rank == null ? "" : String(user.rank));
+  if (typeof user.rank === "number") {
+    rankText = rankText + " (" + (Math.round(user.rank * 1000) / 1000) + ")";
+  }
+  addStat("Rank", rankText);
+  addStat("Score", formatNumber(user.score));
+  addStat("Reputation", formatNumber(user.reputation));
+  addStat("Achievements", formatNumber(user.achievement_count == null ? 0 : user.achievement_count));
+  addStat("Badges", formatNumber(user.badge_count == null ? 0 : user.badge_count));
+  profileContent.appendChild(stats);
+
+  const shelfTitle = document.createElement("div");
+  shelfTitle.className = "ck-profile-shelf-title";
+  shelfTitle.textContent = "Badge shelf";
+  profileContent.appendChild(shelfTitle);
+  const shelfEl = document.createElement("div");
+  shelfEl.className = "ck-profile-shelf";
+  shelfSlots(normalizeBadgeShelf(user.badge_shelf)).forEach(function (s) {
+    const slotEl = document.createElement("badge-slot");
+    slotEl.dataset.slot = s.slot;
+    if (s.badge) {
+      slotEl.classList.add("is-filled");
+      slotEl.title = badgeTitle(s.badge);
+      const name = document.createElement("span");
+      name.className = "ck-profile-slot-name";
+      name.textContent = badgeLabel(s.badge);
+      const id = document.createElement("span");
+      id.className = "ck-profile-slot-id";
+      id.textContent = s.badge.unlock_id || s.badge.slot || "";
+      slotEl.appendChild(name);
+      slotEl.appendChild(id);
+    } else {
+      slotEl.classList.add("is-empty");
+      slotEl.title = "Empty slot " + s.slot;
+      slotEl.textContent = s.slot;
+    }
+    shelfEl.appendChild(slotEl);
+  });
+  profileContent.appendChild(shelfEl);
+}
+
+const audioQueue = [];
+const playedAudio = new Set();
+let audioPlaying = false;
+
+function playNextAudio() {
+  const frame = audioQueue.shift();
+  if (!frame) {
+    audioPlaying = false;
+    return;
+  }
+  audioPlaying = true;
+  const el = new Audio(frame.data);
+  let done = false;
+  function finish() {
+    if (done) return;
+    done = true;
+    el.onended = null;
+    el.onerror = null;
+    el.onloadedmetadata = null;
+    playNextAudio();
+  }
+  const volume = Number(config.audio_volume);
+  el.volume = Number.isFinite(volume) ? Math.max(0, Math.min(1, volume)) : 0.4;
+  const maxSecs = Number(config.max_audio_seconds);
+  el.onloadedmetadata = function () {
+    if (Number.isFinite(maxSecs) && maxSecs > 0 &&
+        Number.isFinite(el.duration) && el.duration > maxSecs) {
+      try { el.pause(); } catch (e) { /* ignore */ }
+      finish();
+    }
+  };
+  el.onended = finish;
+  el.onerror = finish;
+  try {
+    const p = el.play();
+    if (p && typeof p.catch === "function") p.catch(finish);
+  } catch (e) {
+    finish();
+  }
+}
+
+function enqueueAudio(frame) {
+  if (!config.play_audio) return;
+  if (!frame || typeof frame.data !== "string" || !frame.data) return;
+  const key = frame.message_uuid7 || frame.id || "";
+  if (key) {
+    if (playedAudio.has(key)) return;
+    playedAudio.add(key);
+    if (playedAudio.size > 500) {
+      playedAudio.delete(playedAudio.values().next().value);
+    }
+  }
+  audioQueue.push(frame);
+  if (!audioPlaying) playNextAudio();
+}
+
+function handleFrame(frame) {
+  if (!frame || typeof frame !== "object") return;
+  if (frame.type === "hello") {
+    if (frame.config && typeof frame.config === "object") {
+      config = Object.assign({}, DEFAULTS, frame.config);
+    }
+
+    availableThemes = normalizeThemes(config.themes);
+    availableFonts = Array.isArray(config.fonts)
+      ? config.fonts.filter(function (f) { return typeof f === "string" && f; })
+      : [];
+    applyFontScale(config.font_scale);
+
+    let theme = isValidSlug(config.theme) ? config.theme : "default";
+    const storedTheme = readStored(THEME_KEY);
+    if (storedTheme && availableThemes.indexOf(storedTheme) !== -1) theme = storedTheme;
+    applyTheme(theme, { persist: true, send: false });
+
+    const storedFont = readStored(FONT_KEY);
+    applyFontOverride(storedFont || "");
+
+    let mode = config.theme_mode === "light" ? "light" : "dark";
+    const storedMode = readStored(MODE_KEY);
+    if (storedMode === "light" || storedMode === "dark") mode = storedMode;
+    applyMode(mode, { persist: true, send: false });
+
+    const storedFade = readStored(FADE_KEY);
+    let fade = config.message_fade_enabled === true;
+    if (storedFade === "on") fade = true;
+    else if (storedFade === "off") fade = false;
+    applyFade(fade, { persist: false, send: false });
+
+    byId.forEach(function (el) { applyToggles(el); fitUsername(el); });
+    resetMetaPolling();
+  } else if (frame.type === "message") {
+    addMessage(frame);
+  } else if (frame.type === "audio") {
+    enqueueAudio(frame);
+  } else if (frame.type === "user_meta") {
+    const users = Array.isArray(frame.users) ? frame.users : [];
+    const byUser = new Map();
+    users.forEach(function (u) {
+      if (u && typeof u.uuid7 === "string" && u.uuid7) byUser.set(u.uuid7, u);
+    });
+    if (!byUser.size) return;
+    byId.forEach(function (el) {
+      if (el.__userId && byUser.has(el.__userId)) {
+        applyUserMeta(el, byUser.get(el.__userId));
+      }
+    });
+  } else if (frame.type === "profile") {
+    renderProfile(frame);
+  } else if (frame.type === "theme") {
+    if (typeof frame.theme === "string") applyTheme(frame.theme, { persist: true, send: false });
+    if (frame.theme_mode === "light" || frame.theme_mode === "dark") {
+      applyMode(frame.theme_mode, { persist: true, send: false });
+    }
+    if (typeof frame.message_fade_enabled === "boolean") {
+      applyFade(frame.message_fade_enabled, { persist: true, send: false });
+    }
+  } else if (frame.type === "status") {
+    setStatus(!!frame.connected, frame.detail || frame.notice || "");
+  }
+}
+
+let metaInterval = null;
+
+function pollUserMeta() {
+  if (!ws || ws.readyState !== WebSocket.OPEN) return;
+  const ids = [];
+  const seen = new Set();
+  byId.forEach(function (el) {
+    const id = el.__userId;
+    if (id && !seen.has(id) && ids.length < 200) {
+      seen.add(id);
+      ids.push(id);
+    }
+  });
+  if (!ids.length) return;
+  try {
+    ws.send(JSON.stringify({ type: "user_meta", uuids: ids }));
+  } catch (e) { /* ignore */ }
+}
+
+function resetMetaPolling() {
+  if (metaInterval) { clearInterval(metaInterval); metaInterval = null; }
+  const secs = Math.max(1, Number(config.user_refresh_secs) || 10);
+  metaInterval = setInterval(pollUserMeta, secs * 1000);
+}
+
+let ws = null;
+let reconnectDelay = 500;
+let reconnectTimer = null;
+
+function sendFrame(obj) {
+  if (ws && ws.readyState === WebSocket.OPEN) {
+    try { ws.send(JSON.stringify(obj)); } catch (e) { /* ignore */ }
+  }
+}
+
+function connect() {
+  try { ws = new WebSocket(WS_URL); } catch (e) { scheduleReconnect(); return; }
+  ws.onopen = function () {
+    reconnectDelay = 500;
+    setStatus(true, "connected");
+  };
+  ws.onmessage = function (event) {
+    try { handleFrame(JSON.parse(event.data)); } catch (e) { /* ignore malformed frames */ }
+  };
+  ws.onclose = function () {
+    setStatus(false, "disconnected");
+    scheduleReconnect();
+  };
+  ws.onerror = function () {
+    try { ws.close(); } catch (e) { /* ignore */ }
+  };
+}
+
+function scheduleReconnect() {
+  if (reconnectTimer) return;
+  reconnectTimer = setTimeout(function () {
+    reconnectTimer = null;
+    reconnectDelay = Math.min(reconnectDelay * 2, 10000);
+resetMetaPolling();
+connect();
+  }, reconnectDelay);
+}
+
+window.addEventListener("resize", function () {
+  byId.forEach(fitUsername);
+});
+
+connect();
+</script>
+</body>
+</html>

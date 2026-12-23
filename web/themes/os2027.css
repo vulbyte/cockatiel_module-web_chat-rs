@@ -1,0 +1,187 @@
+/* os2027 — macOS-style translucent materials: rounded cards, SF-style type,
+ * system blue accents and soft depth. Static (no motion). */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'SF Mono', ui-monospace, 'Geist', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #f5f5f7;
+  --ck-muted: rgba(235, 235, 245, 0.55);
+  --ck-accent: #0a84ff;
+  --ck-accent-2: #ff453a;
+
+  --ck-border: rgba(255, 255, 255, 0.14);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.9rem;
+  --ck-radius-sm: 0.55rem;
+  --ck-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.25);
+
+  --ck-overlay-bg: rgba(38, 38, 43, 0.72);
+
+  --ck-head-bg: rgba(38, 38, 43, 0.5);
+  --ck-head-fg: #f5f5f7;
+  --ck-head-blend: normal;
+  --ck-body-bg: rgba(42, 42, 48, 0.5);
+  --ck-body-fg: #f5f5f7;
+  --ck-name-fg: #f5f5f7;
+
+  --ck-platform-bg: rgba(255, 255, 255, 0.1);
+  --ck-platform-fg: #f5f5f7;
+  --ck-badge-bg: rgba(255, 255, 255, 0.1);
+  --ck-badge-fg: #ffffff;
+  --ck-badge-panel-bg: rgba(0, 0, 0, 0.28);
+  --ck-rank-bg: rgba(10, 132, 255, 0.22);
+  --ck-rank-fg: #b6dcff;
+  --ck-rank-font: 'SF Pro Rounded', -apple-system, 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #0a84ff;
+  --ck-donation-fg: #ffffff;
+  --ck-command-bg: rgba(0, 0, 0, 0.28);
+  --ck-command-fg: #d7e9ff;
+  --ck-flag-key: #6cb6ff;
+
+  --ck-avatar-radius: 0.55rem;
+  --ck-texture: none;
+}
+
+:root[data-mode="light"] {
+  --ck-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'SF Mono', ui-monospace, 'Geist', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #1d1d1f;
+  --ck-muted: rgba(60, 60, 67, 0.55);
+  --ck-accent: #007aff;
+  --ck-accent-2: #ff3b30;
+
+  --ck-border: rgba(0, 0, 0, 0.1);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.9rem;
+  --ck-radius-sm: 0.55rem;
+  --ck-shadow: 0 0.35rem 0.9rem rgba(0, 0, 0, 0.12);
+
+  --ck-overlay-bg: rgba(245, 245, 247, 0.78);
+
+  --ck-head-bg: rgba(255, 255, 255, 0.5);
+  --ck-head-fg: #1d1d1f;
+  --ck-head-blend: normal;
+  --ck-body-bg: rgba(250, 250, 252, 0.5);
+  --ck-body-fg: #1d1d1f;
+  --ck-name-fg: #1d1d1f;
+
+  --ck-platform-bg: rgba(0, 0, 0, 0.05);
+  --ck-platform-fg: #1d1d1f;
+  --ck-badge-bg: rgba(0, 0, 0, 0.05);
+  --ck-badge-fg: #1d1d1f;
+  --ck-badge-panel-bg: rgba(0, 0, 0, 0.06);
+  --ck-rank-bg: rgba(0, 122, 255, 0.14);
+  --ck-rank-fg: #0059b8;
+  --ck-rank-font: 'SF Pro Rounded', -apple-system, 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #007aff;
+  --ck-donation-fg: #ffffff;
+  --ck-command-bg: rgba(0, 0, 0, 0.05);
+  --ck-command-fg: #3a3a3c;
+  --ck-flag-key: #007aff;
+
+  --ck-avatar-radius: 0.55rem;
+  --ck-texture: none;
+}
+
+/* ── macOS material cards ───────────────────────────────────────────── */
+chat-message {
+  padding: 0.65rem 0.8rem;
+}
+
+message-head,
+message-body {
+  border: var(--ck-border-width) solid var(--ck-border);
+  backdrop-filter: blur(1.5rem) saturate(1.6);
+  -webkit-backdrop-filter: blur(1.5rem) saturate(1.6);
+}
+
+message-head {
+  border-radius: var(--ck-radius) var(--ck-radius) 0.35rem var(--ck-radius);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 55%);
+  box-shadow:
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.18),
+    var(--ck-shadow);
+}
+
+message-body {
+  margin-top: 0.25rem;
+  border-radius: 0.35rem var(--ck-radius) var(--ck-radius) var(--ck-radius);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 55%);
+  box-shadow:
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.14),
+    var(--ck-shadow);
+  color: var(--ck-body-fg);
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+/* ── macOS controls ─────────────────────────────────────────────────── */
+username {
+  font-weight: 600;
+  letter-spacing: -0.01rem;
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-avatar-radius);
+  box-shadow: inset 0 0.0625rem 0 rgba(255, 255, 255, 0.2);
+}
+
+user-perms,
+user-rank-container {
+  background-color: transparent !important;
+  background-image: none;
+  box-shadow: none;
+  border-color: transparent;
+}
+
+user-perms {
+  color: color-mix(in oklab, var(--ck-perm-color, var(--ck-accent-2)) 70%, var(--ck-mix-fg));
+}
+
+user-rank-container {
+  color: color-mix(in oklab, var(--ck-rank-color, var(--ck-accent)) 70%, var(--ck-mix-fg));
+}
+
+badge-container {
+  background: transparent;
+}
+
+command {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: 0.55rem;
+}
+
+icon-container {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-avatar-radius);
+  box-shadow:
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.2),
+    0 0.08rem 0.2rem rgba(0, 0, 0, 0.18);
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: var(--ck-border-width) solid var(--ck-border);
+  backdrop-filter: blur(1.5rem) saturate(1.6);
+  -webkit-backdrop-filter: blur(1.5rem) saturate(1.6);
+  box-shadow: inset 0 0.0625rem 0 rgba(255, 255, 255, 0.18);
+}
+
+message-head {
+  border-left: 0.2rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ck-accent));
+}
+tail-container {
+  background-color: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 45%, var(--ck-mix-bg));
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ck-accent));
+  outline-offset: -0.125rem;
+}

@@ -1,0 +1,277 @@
+/* concrete-pop — brutalist pop-art: raw concrete grain, oversized blocks,
+ * hard black borders, clashing primary slabs and clipped corners. */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Anton', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Archivo Black', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #ededed;
+  --ck-muted: rgba(237, 237, 237, 0.58);
+  --ck-accent: #ffd23f;
+  --ck-accent-2: #e63946;
+
+  --ck-border: #050505;
+  --ck-border-width: 0.1875rem;
+  --ck-radius: 0;
+  --ck-radius-sm: 0;
+  --ck-shadow: none;
+
+  --ck-overlay-bg: rgba(24, 24, 24, 0.94);
+
+  --ck-head-bg: #3a3a3a;
+  --ck-head-fg: #f4f4f4;
+  --ck-head-blend: normal;
+  --ck-body-bg: #141414;
+  --ck-body-fg: #f4f4f4;
+  --ck-name-fg: #ffd23f;
+
+  --ck-platform-bg: #e63946;
+  --ck-platform-fg: #ffffff;
+  --ck-badge-bg: #ffd23f;
+  --ck-badge-fg: #050505;
+  --ck-badge-panel-bg: #151515;
+  --ck-rank-bg: #2a6fdb;
+  --ck-rank-fg: #ffffff;
+  --ck-rank-font: 'Archivo Black', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #ffd23f;
+  --ck-donation-fg: #050505;
+  --ck-command-bg: #050505;
+  --ck-command-fg: #ffd23f;
+  --ck-flag-key: #ffd23f;
+
+  --ck-avatar-radius: 0;
+  --ck-texture: none;
+
+  --cp-ink: #050505;
+  --cp-concrete-a: #3a3a3a;
+  --cp-concrete-b: #2a2a2a;
+  --cp-grain: rgba(0, 0, 0, 0.32);
+  --cp-pop: #e63946;
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'Anton', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Archivo Black', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #141414;
+  --ck-muted: rgba(20, 20, 20, 0.58);
+  --ck-accent: #e63946;
+  --ck-accent-2: #2a6fdb;
+
+  --ck-border: #050505;
+  --ck-border-width: 0.1875rem;
+  --ck-radius: 0;
+  --ck-radius-sm: 0;
+  --ck-shadow: none;
+
+  --ck-overlay-bg: rgba(250, 249, 245, 0.95);
+
+  --ck-head-bg: #dcdad4;
+  --ck-head-fg: #141414;
+  --ck-head-blend: normal;
+  --ck-body-bg: #e7e3da;
+  --ck-body-fg: #141414;
+  --ck-name-fg: #c1272d;
+
+  --ck-platform-bg: #e63946;
+  --ck-platform-fg: #ffffff;
+  --ck-badge-bg: #ffd23f;
+  --ck-badge-fg: #050505;
+  --ck-badge-panel-bg: #e1dfd8;
+  --ck-rank-bg: #2a6fdb;
+  --ck-rank-fg: #ffffff;
+  --ck-rank-font: 'Archivo Black', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #ffd23f;
+  --ck-donation-fg: #050505;
+  --ck-command-bg: #050505;
+  --ck-command-fg: #ffd23f;
+  --ck-flag-key: #c1272d;
+
+  --ck-avatar-radius: 0;
+  --ck-texture: none;
+
+  --cp-ink: #050505;
+  --cp-concrete-a: #e2e0d9;
+  --cp-concrete-b: #cbc9c1;
+  --cp-grain: rgba(90, 88, 80, 0.22);
+  --cp-pop: #e63946;
+}
+
+/* ── brutalist blocks ───────────────────────────────────────────────── */
+chat-message {
+  padding: 0.85rem 1.1rem;
+}
+
+message-head {
+  position: relative;
+  overflow: hidden;
+  border-style: solid;
+  background-color: var(--cp-concrete-a);
+  background-image:
+    var(--ck-grain),
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.12), transparent 45%),
+    radial-gradient(circle at 78% 82%, rgba(0, 0, 0, 0.18), transparent 50%),
+    linear-gradient(135deg, var(--cp-concrete-a), var(--cp-concrete-b));
+  background-size: auto, 100% 100%, 100% 100%, 100% 100%;
+  background-blend-mode: overlay, normal, normal, normal;
+  box-shadow:
+    inset 0.4rem 0 0 0 var(--ck-user-color, hsl(var(--ck-hue, 4) 82% 50%)),
+    0.375rem 0.375rem 0 0 var(--cp-ink);
+}
+
+/* animated caution stripe along the bottom edge of the user info header.
+ * One fixed rem tile period; animating background-position by exactly one
+ * tile period makes the loop mathematically seamless at any font scale. */
+message-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.28rem;
+  pointer-events: none;
+  background-image: linear-gradient(
+    45deg,
+    var(--ck-user-color, var(--cp-pop)) 0 50%,
+    var(--ck-user-accent, var(--ck-user-color-comp, var(--ck-accent))) 50% 100%
+  );
+  background-size: 0.99rem 0.99rem;
+  background-repeat: repeat;
+  opacity: 0.9;
+  animation: cp-marquee var(--ck-speed, 6s) linear var(--ck-delay, 0s) infinite;
+}
+
+@keyframes cp-marquee {
+  0% { background-position: 0 0; }
+  100% { background-position: 0.99rem 0; }
+}
+
+message-body {
+  position: relative;
+  border-style: solid;
+  background-color: var(--ck-body-bg);
+  background-image:
+    var(--ck-grain),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 30%);
+  background-size: auto, 100% 100%;
+  background-blend-mode: overlay, normal;
+  translate: var(--ck-ox, 0rem) var(--ck-oy, 0rem);
+  margin-top: 0.35rem;
+  padding: 1.25rem 1.25rem 1.25rem;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 1.5rem),
+    calc(100% - 1.5rem) 100%,
+    0 100%
+  );
+  filter: drop-shadow(0.375rem 0.375rem 0 var(--cp-ink));
+}
+
+/* ── loud typography ────────────────────────────────────────────────── */
+username {
+  font-family: 'Anton', var(--ck-font-fallback, sans-serif);
+  font-size: 1.8rem;
+  letter-spacing: 0.02rem;
+  text-transform: uppercase;
+  line-height: 1.05;
+  -webkit-text-stroke: 0.14rem var(--cp-ink);
+  paint-order: stroke fill;
+  text-shadow:
+    0.09rem 0 0 var(--cp-ink),
+    -0.09rem 0 0 var(--cp-ink),
+    0 0.09rem 0 var(--cp-ink),
+    0 -0.09rem 0 var(--cp-ink),
+    0.07rem 0.07rem 0 var(--cp-ink),
+    -0.07rem -0.07rem 0 var(--cp-ink);
+}
+
+user-score-container,
+user-score-label,
+user-score-value,
+merit-container,
+merit-label,
+merit-display {
+  -webkit-text-stroke: 0.12rem var(--cp-ink);
+  paint-order: stroke fill;
+  text-shadow:
+    0.07rem 0 0 var(--cp-ink),
+    -0.07rem 0 0 var(--cp-ink),
+    0 0.07rem 0 var(--cp-ink),
+    0 -0.07rem 0 var(--cp-ink),
+    0.05rem 0.05rem 0 var(--cp-ink),
+    -0.05rem -0.05rem 0 var(--cp-ink);
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  font-family: 'Archivo Black', var(--ck-font-fallback, sans-serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+  border: 0.125rem solid var(--cp-ink);
+  box-shadow: 0.15rem 0.15rem 0 0 var(--cp-ink);
+}
+
+command {
+  border: 0.125rem solid var(--cp-ink);
+  background-color: var(--ck-command-bg);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 210, 63, 0.08) 0 0.25rem,
+    transparent 0.25rem 0.5rem
+  );
+  font-family: 'Archivo Black', var(--ck-font-fallback, monospace);
+  font-size: 0.85rem;
+  letter-spacing: 0.03rem;
+  box-shadow: 0.2rem 0.2rem 0 0 var(--cp-pop);
+}
+
+badge-container {
+  border: 0.125rem solid var(--cp-ink);
+  background: var(--ck-badge-panel-bg);
+  box-shadow: 0.15rem 0.15rem 0 0 var(--cp-ink);
+}
+
+icon-container {
+  border: 0.125rem solid var(--cp-ink);
+  box-shadow: 0.18rem 0.18rem 0 0 var(--cp-ink);
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.125rem solid var(--cp-ink);
+  box-shadow: 0.2rem 0.2rem 0 0 var(--cp-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  message-container,
+  chat-message {
+    animation: none !important;
+    transition: none !important;
+  }
+  chat-message {
+    transform: none !important;
+  }
+  message-body {
+    translate: none !important;
+  }
+  message-head::after {
+    animation: none !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 1.8s;
+  --ck-aged-transform: translateX(-1rem) scale(0.96);
+  --ck-aged-filter: blur(0.1rem);
+}

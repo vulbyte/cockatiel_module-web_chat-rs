@@ -1,0 +1,317 @@
+/* 11-valentines-day — Valentine's Day love-letter stationery.
+ * Soft pinks, reds, coral and cream, procedural hearts, lace/doily eyelets
+ * and a gentle candlelit float. Dark = deep burgundy candlelit; light =
+ * blush, pink and cream. */
+
+/* ── Dark (fallback + explicit dark) ─────────────────────────────────── */
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Patrick Hand', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Caveat', var(--ck-font-fallback, cursive);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #ffe6ee;
+  --ck-muted: rgba(255, 230, 238, 0.62);
+  --ck-accent: #ff7aa2;
+  --ck-accent-2: #ff4d6d;
+
+  --ck-border: rgba(255, 170, 195, 0.35);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 1rem;
+  --ck-radius-sm: 0.5rem;
+  --ck-shadow: 0 0.25rem 0.6rem rgba(20, 2, 8, 0.45);
+
+  --ck-overlay-bg: rgba(48, 10, 26, 0.88);
+
+  --ck-head-bg: #5c1632;
+  --ck-head-fg: #ffe9f0;
+  --ck-head-blend: normal;
+  --ck-body-bg: #3a0f22;
+  --ck-body-fg: #ffe4ec;
+  --ck-name-fg: #ffc2d6;
+
+  --ck-platform-bg: #ffd6e2;
+  --ck-platform-fg: #7a1438;
+  --ck-badge-bg: #7a2444;
+  --ck-badge-fg: #ffe9f0;
+  --ck-badge-panel-bg: rgba(255, 190, 210, 0.12);
+  --ck-rank-bg: #b3244f;
+  --ck-rank-fg: #fff0f4;
+  --ck-rank-font: 'Cormorant', var(--ck-font-fallback, serif);
+  --ck-donation-bg: #ff6b8a;
+  --ck-donation-fg: #3a0f22;
+  --ck-command-bg: #2a0a18;
+  --ck-command-fg: #ffd0de;
+  --ck-flag-key: #ff8fab;
+
+  --ck-avatar-radius: 0.9rem;
+  --ck-texture: none;
+  --ck-grain: none;
+  --ck-mix-bg: #000000;
+  --ck-mix-fg: #ffffff;
+
+  --vd-heart: #ff7a9c;
+  --vd-heart-soft: rgba(255, 122, 156, 0.28);
+  --vd-lace: rgba(255, 196, 214, 0.42);
+  --vd-rule: rgba(255, 200, 216, 0.10);
+  --vd-sheen: rgba(255, 255, 255, 0.07);
+  --vd-ink: #ffe6ee;
+  --vd-seed-tint: 16%;
+}
+
+/* ── Light ───────────────────────────────────────────────────────────── */
+:root[data-mode="light"] {
+  --ck-font: 'Patrick Hand', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Caveat', var(--ck-font-fallback, cursive);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #4a1425;
+  --ck-muted: rgba(74, 20, 37, 0.62);
+  --ck-accent: #c2184f;
+  --ck-accent-2: #e0446a;
+
+  --ck-border: rgba(194, 24, 79, 0.28);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 1rem;
+  --ck-radius-sm: 0.5rem;
+  --ck-shadow: 0 0.2rem 0.5rem rgba(150, 40, 70, 0.18);
+
+  --ck-overlay-bg: rgba(255, 240, 244, 0.94);
+
+  --ck-head-bg: #ffd3de;
+  --ck-head-fg: #4a1425;
+  --ck-head-blend: normal;
+  --ck-body-bg: #fff5f7;
+  --ck-body-fg: #471424;
+  --ck-name-fg: #8a1338;
+
+  --ck-platform-bg: #ffffff;
+  --ck-platform-fg: #b0184a;
+  --ck-badge-bg: #ffe0e8;
+  --ck-badge-fg: #5a1730;
+  --ck-badge-panel-bg: #ffd9e2;
+  --ck-rank-bg: #c2184f;
+  --ck-rank-fg: #ffffff;
+  --ck-rank-font: 'Cormorant', var(--ck-font-fallback, serif);
+  --ck-donation-bg: #e0446a;
+  --ck-donation-fg: #ffffff;
+  --ck-command-bg: #ffe3ea;
+  --ck-command-fg: #5a1730;
+  --ck-flag-key: #b0184a;
+
+  --ck-avatar-radius: 0.9rem;
+  --ck-texture: none;
+  --ck-grain: none;
+  --ck-mix-bg: #ffffff;
+  --ck-mix-fg: #000000;
+
+  --vd-heart: #e0446a;
+  --vd-heart-soft: rgba(224, 68, 106, 0.22);
+  --vd-lace: rgba(194, 24, 79, 0.26);
+  --vd-rule: rgba(194, 24, 79, 0.10);
+  --vd-sheen: rgba(255, 255, 255, 0.55);
+  --vd-ink: #4a1425;
+  --vd-seed-tint: 14%;
+}
+
+/* ── Stationery card ─────────────────────────────────────────────────── */
+chat-message {
+  padding: 0.6rem 0.8rem;
+}
+
+message-container {
+  animation: vd-candle-float var(--ck-speed, 5s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+/* Love-letter header: user-tinted cream ribbon with a scalloped lace bottom. */
+message-head {
+  position: relative;
+  border-radius: 0.9rem 0.9rem 0.35rem 0.35rem;
+  border-left: 0.22rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp, var(--ck-accent))) 65%, var(--vd-heart));
+  background-image:
+    linear-gradient(
+      120deg,
+      color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) var(--vd-seed-tint), transparent),
+      transparent 58%
+    ),
+    linear-gradient(180deg, var(--vd-sheen), transparent 55%);
+  box-shadow:
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.16),
+    var(--ck-shadow);
+}
+
+/* Lace doily edge below the header. */
+message-head::after {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  right: 0.2rem;
+  bottom: -0.32rem;
+  height: 0.34rem;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 50% 0, transparent 0.2rem, var(--vd-lace) 0.21rem);
+  background-size: 0.56rem 0.34rem;
+  background-repeat: repeat-x;
+  opacity: 0.9;
+}
+
+/* Lined love-letter body with a doily eyelet band across the top. */
+message-body {
+  position: relative;
+  margin-top: 0.35rem;
+  border-radius: 0.35rem 0.9rem 0.9rem 0.9rem;
+  font-family: 'EB Garamond', 'Cormorant', var(--ck-font-fallback, serif);
+  font-size: 1.15rem;
+  line-height: 1.4;
+  background-color: var(--ck-body-bg);
+  background-image:
+    radial-gradient(circle at 88% 12%, var(--vd-heart-soft) 0 0.18rem, transparent 0.2rem),
+    radial-gradient(circle at 94% 24%, var(--vd-heart-soft) 0 0.12rem, transparent 0.14rem),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 1.3rem,
+      var(--vd-rule) 1.3rem,
+      var(--vd-rule) 1.36rem
+    ),
+    linear-gradient(160deg, var(--vd-sheen), transparent 45%);
+  box-shadow:
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.18),
+    inset 0 -0.08rem 0 rgba(0, 0, 0, 0.16),
+    var(--ck-shadow);
+  padding-top: 1.05rem;
+}
+
+/* Doily eyelet strip at the top of the letter body. */
+message-body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0.42rem;
+  border-radius: 0.35rem 0.9rem 0 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 0.28rem 0.28rem, transparent 0.16rem, var(--vd-lace) 0.17rem);
+  background-size: 0.56rem 0.42rem;
+  background-repeat: repeat-x;
+  opacity: 0.85;
+}
+
+/* Procedural floating heart, seeded per message. */
+message-body::after {
+  content: "";
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.45rem;
+  width: 0.55rem;
+  height: 0.55rem;
+  background-color: var(--ck-user-color, var(--vd-heart));
+  clip-path: polygon(
+    50% 92%, 10% 52%, 6% 32%, 16% 14%, 34% 12%, 50% 28%,
+    66% 12%, 84% 14%, 94% 32%, 90% 52%
+  );
+  opacity: 0.45;
+  pointer-events: none;
+  animation: vd-heart-float var(--ck-speed, 5s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+/* Header heart seal + cream ribbon type. */
+username {
+  font-family: 'Caveat', var(--ck-font-fallback, cursive);
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.01rem;
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-radius-sm);
+}
+
+user-rank-container {
+  letter-spacing: 0.02rem;
+}
+
+badge-container {
+  background-color: var(--ck-badge-panel-bg);
+  border: 0.0625rem dashed var(--ck-border);
+  border-radius: var(--ck-radius-sm);
+}
+
+command {
+  border-left: 0.2rem solid var(--ck-accent);
+  border-radius: var(--ck-radius-sm);
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 0.8rem,
+      rgba(255, 255, 255, 0.05) 0.8rem,
+      rgba(255, 255, 255, 0.05) 0.86rem
+    );
+  font-family: 'Caveat', var(--ck-font-fallback, cursive);
+  font-size: 1.05rem;
+}
+
+icon-container {
+  border: 0.125rem solid var(--ck-border);
+  box-shadow: inset 0 0 0 0.125rem var(--vd-heart-soft);
+}
+
+user-score-container,
+merit-container {
+  color: var(--ck-head-fg);
+}
+
+tail-container {
+  opacity: 0.75;
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-radius);
+  box-shadow: var(--ck-shadow);
+}
+
+/* ── Gentle seamless candlelit float + heart bob ─────────────────────── */
+@keyframes vd-candle-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-0.08rem) rotate(0.2deg); }
+}
+
+@keyframes vd-heart-float {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.4; }
+  50% { transform: translateY(-0.18rem) scale(1.12); opacity: 0.8; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  chat-message,
+  message-container,
+  message-body::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  chat-message {
+    transform: none !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 2.4s;
+  --ck-aged-transform: translateY(-0.5rem) rotate(calc(var(--ck-rot, 0deg) * 2)) scale(0.95);
+  --ck-aged-filter: blur(0.1rem);
+}
+
+username {
+  text-decoration: underline;
+  text-decoration-color: var(--ck-user-accent, var(--ck-user-color-comp));
+  text-decoration-thickness: 0.09rem;
+  text-underline-offset: 0.18rem;
+}

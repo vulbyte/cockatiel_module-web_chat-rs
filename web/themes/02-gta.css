@@ -1,0 +1,325 @@
+/* 02-gta — vault-green banknotes: engraved intaglio lines, guilloche frames,
+ * gold foil, security threads and serial strips with comic-ink offset shadows. */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Bebas Neue', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'IBM Plex Mono', monospace;
+  --ck-font-fallback: sans-serif;
+  --ck-fg: #eef4e2;
+  --ck-muted: rgba(238, 244, 226, 0.7);
+  --ck-accent: #d8b24a;
+  --ck-accent-2: #e584a5;
+  --ck-border: #05130c;
+  --ck-border-width: 0.1875rem;
+  --ck-radius: 0;
+  --ck-radius-sm: 0;
+  --ck-shadow: 0.32rem 0.32rem 0 #020a06;
+  --ck-overlay-bg: rgba(6, 20, 13, 0.95);
+  --ck-head-bg: #123d2b;
+  --ck-head-fg: #f3efd8;
+  --ck-head-blend: normal;
+  --ck-body-bg: #0a1e15;
+  --ck-body-fg: #edf2dd;
+  --ck-name-fg: #f6edc8;
+  --ck-platform-bg: #e584a5;
+  --ck-platform-fg: #240b14;
+  --ck-badge-bg: #d8b24a;
+  --ck-badge-fg: #102016;
+  --ck-badge-panel-bg: #06140d;
+  --ck-rank-bg: #2f7fbf;
+  --ck-rank-fg: #fdf7e6;
+  --ck-rank-font: 'Anton', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #c9a13a;
+  --ck-donation-fg: #102016;
+  --ck-command-bg: #06140d;
+  --ck-command-fg: #e8c96a;
+  --ck-flag-key: #e8c96a;
+  --ck-avatar-radius: 0.15rem;
+  --ck-texture: none;
+
+  --gta-ink: #05130c;
+  --gta-name-mix: #f5edcf;
+  --gta-foil: #d8b24a;
+  --gta-foil-line: rgba(216, 178, 74, 0.55);
+  --gta-engrave: rgba(216, 178, 74, 0.16);
+  --gta-guilloche: rgba(238, 244, 226, 0.12);
+  --gta-thread-pink: rgba(229, 132, 165, 0.28);
+  --gta-thread-blue: rgba(70, 150, 210, 0.24);
+  --gta-head-hi: rgba(255, 255, 255, 0.14);
+  --gta-head-lo: rgba(0, 0, 0, 0.35);
+  --gta-watermark: rgba(216, 178, 74, 0.3);
+  --gta-serial: rgba(238, 244, 226, 0.55);
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'Bebas Neue', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'IBM Plex Mono', monospace;
+  --ck-font-fallback: sans-serif;
+  --ck-fg: #12251a;
+  --ck-muted: rgba(18, 37, 26, 0.66);
+  --ck-accent: #9a761f;
+  --ck-accent-2: #b83a63;
+  --ck-border: #0b1a11;
+  --ck-border-width: 0.1875rem;
+  --ck-radius: 0;
+  --ck-radius-sm: 0;
+  --ck-shadow: 0.32rem 0.32rem 0 #0b1a11;
+  --ck-overlay-bg: rgba(245, 239, 217, 0.96);
+  --ck-head-bg: #b8cfa8;
+  --ck-head-fg: #0e2317;
+  --ck-head-blend: normal;
+  --ck-body-bg: #f5efd9;
+  --ck-body-fg: #12251a;
+  --ck-name-fg: #0b1a11;
+  --ck-platform-bg: #d77b9a;
+  --ck-platform-fg: #240b14;
+  --ck-badge-bg: #c9a23e;
+  --ck-badge-fg: #1a1405;
+  --ck-badge-panel-bg: #0b1a11;
+  --ck-rank-bg: #2f6f9f;
+  --ck-rank-fg: #fdf7e6;
+  --ck-rank-font: 'Anton', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #b98d2c;
+  --ck-donation-fg: #1a1405;
+  --ck-command-bg: #0b1a11;
+  --ck-command-fg: #e5c96b;
+  --ck-flag-key: #8a6414;
+  --ck-avatar-radius: 0.15rem;
+  --ck-texture: none;
+
+  --gta-ink: #0b1a11;
+  --gta-name-mix: #10251a;
+  --gta-foil: #b9912f;
+  --gta-foil-line: rgba(120, 90, 25, 0.55);
+  --gta-engrave: rgba(27, 70, 45, 0.12);
+  --gta-guilloche: rgba(27, 70, 45, 0.14);
+  --gta-thread-pink: rgba(190, 60, 100, 0.22);
+  --gta-thread-blue: rgba(35, 110, 170, 0.2);
+  --gta-head-hi: rgba(255, 255, 255, 0.45);
+  --gta-head-lo: rgba(0, 0, 0, 0.12);
+  --gta-watermark: rgba(120, 90, 25, 0.2);
+  --gta-serial: rgba(18, 37, 26, 0.6);
+}
+
+chat-message { padding: 0.6rem 0.65rem; }
+
+message-head {
+  position: relative;
+  color: var(--ck-head-fg);
+  border: 0.1875rem solid var(--gta-ink);
+  border-left-width: 0.55rem;
+  border-radius: 0;
+  box-shadow:
+    0.3rem 0.3rem 0 var(--gta-ink),
+    inset 0 0 0 0.075rem var(--gta-foil),
+    inset 0 -0.2rem 0 rgba(0, 0, 0, 0.28);
+  background-color: var(--ck-head-bg);
+  background-image:
+    repeating-radial-gradient(circle at 12% 50%, transparent 0 0.48rem, var(--gta-guilloche) 0.48rem 0.52rem),
+    repeating-linear-gradient(135deg, transparent 0 0.32rem, var(--gta-engrave) 0.32rem 0.35rem),
+    repeating-linear-gradient(45deg, transparent 0 0.6rem, var(--gta-guilloche) 0.6rem 0.62rem),
+    radial-gradient(circle at 0 0, transparent 0 0.5rem, var(--gta-foil-line) 0.5rem 0.56rem, transparent 0.56rem 0.9rem, var(--gta-foil-line) 0.9rem 0.94rem, transparent 0.94rem),
+    radial-gradient(circle at 100% 0, transparent 0 0.5rem, var(--gta-foil-line) 0.5rem 0.56rem, transparent 0.56rem 0.9rem, var(--gta-foil-line) 0.9rem 0.94rem, transparent 0.94rem),
+    radial-gradient(circle at 0 100%, transparent 0 0.5rem, var(--gta-foil-line) 0.5rem 0.56rem, transparent 0.56rem 0.9rem, var(--gta-foil-line) 0.9rem 0.94rem, transparent 0.94rem),
+    linear-gradient(180deg, var(--gta-head-hi), transparent 38%, var(--gta-head-lo));
+  background-size: 2.4rem 100%, auto, auto, 1.6rem 1.6rem, 1.6rem 1.6rem, 1.6rem 1.6rem, 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 0 0, 100% 0, 0 100%, 0 0;
+  transform: skewX(calc(var(--ck-skew, 0deg) * 0.3)) rotate(calc(var(--ck-rot, 0deg) * 0.2));
+  transform-origin: left bottom;
+}
+
+message-head::before {
+  content: "";
+  position: absolute;
+  inset: 0.18rem;
+  border: 0.0625rem solid var(--gta-foil-line);
+  pointer-events: none;
+}
+
+message-head::after {
+  content: "SERIES 2026 · GTA$";
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.1rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.42rem;
+  letter-spacing: 0.08rem;
+  line-height: 1;
+  color: var(--gta-serial);
+  pointer-events: none;
+}
+
+message-body {
+  position: relative;
+  isolation: isolate;
+  color: var(--ck-body-fg);
+  border: 0.1875rem solid var(--gta-ink);
+  border-radius: 0.05rem;
+  padding: 0.85rem 1.35rem 1rem 1.45rem;
+  box-shadow:
+    inset 0.42rem 0 0 color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 62%, var(--ck-mix-bg)),
+    inset 0 0 0 0.075rem var(--gta-foil-line),
+    0.3rem 0.3rem 0 var(--gta-ink);
+  background-color: var(--ck-body-bg);
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 0.35rem, var(--gta-engrave) 0.35rem 0.38rem),
+    repeating-linear-gradient(90deg, transparent 0 0.35rem, var(--gta-engrave) 0.35rem 0.38rem),
+    repeating-radial-gradient(circle at 100% 100%, transparent 0 1.1rem, var(--gta-guilloche) 1.1rem 1.133rem),
+    repeating-linear-gradient(135deg, transparent 0 2.3rem, var(--gta-thread-pink) 2.3rem 2.34rem, transparent 2.34rem 2.7rem, var(--gta-thread-blue) 2.7rem 2.74rem, transparent 2.74rem 3.1rem),
+    radial-gradient(circle at 0 0, transparent 0 0.34rem, var(--gta-foil-line) 0.34rem 0.39rem, transparent 0.39rem 0.62rem, var(--gta-foil-line) 0.62rem 0.65rem, transparent 0.65rem),
+    radial-gradient(circle at 100% 0, transparent 0 0.34rem, var(--gta-foil-line) 0.34rem 0.39rem, transparent 0.39rem 0.62rem, var(--gta-foil-line) 0.62rem 0.65rem, transparent 0.65rem),
+    radial-gradient(circle at 0 100%, transparent 0 0.34rem, var(--gta-foil-line) 0.34rem 0.39rem, transparent 0.39rem 0.62rem, var(--gta-foil-line) 0.62rem 0.65rem, transparent 0.65rem),
+    linear-gradient(180deg, transparent 0 55%, var(--gta-head-hi) 55% 100%);
+  background-size: auto, auto, auto, auto, 1.1rem 1.1rem, 1.1rem 1.1rem, 1.1rem 1.1rem, 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 100% 0, 0 100%, 0 0;
+  font-family: 'Bebas Neue', var(--ck-font-fallback, sans-serif);
+  font-size: 1.65rem;
+  line-height: 1.15;
+  letter-spacing: 0.025rem;
+  transform: rotate(calc(var(--ck-rot, 0deg) * -0.18)) skewX(calc(var(--ck-skew, 0deg) * -0.2));
+}
+
+message-body::before {
+  content: "$";
+  position: absolute;
+  top: 0.02rem;
+  right: 0.55rem;
+  z-index: -1;
+  font-family: 'Anton', var(--ck-font-fallback, sans-serif);
+  font-size: 3.4rem;
+  line-height: 1;
+  color: var(--gta-watermark);
+  pointer-events: none;
+}
+
+message-body::after {
+  content: "GTA$ 100 · SERIAL 000000 · ONE HUNDRED";
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.28rem;
+  z-index: -1;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.45rem;
+  letter-spacing: 0.07rem;
+  line-height: 1;
+  color: var(--gta-serial);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+username {
+  font-family: 'Anton', var(--ck-font-fallback, sans-serif);
+  font-size: 1.08rem;
+  line-height: 1.25;
+  letter-spacing: 0.03rem;
+  text-transform: uppercase;
+  color: color-mix(in oklab, var(--ck-name-color, var(--ck-user-color, var(--ck-accent))) 72%, var(--gta-name-mix));
+  -webkit-text-stroke: 0.075rem var(--gta-ink);
+  paint-order: stroke fill;
+  text-shadow: 0.12rem 0.12rem 0 var(--gta-ink);
+}
+
+user-score-container,
+merit-container {
+  font-family: 'IBM Plex Mono', monospace;
+  font-weight: 700;
+  color: var(--ck-head-fg);
+  font-size: 0.78rem;
+  letter-spacing: 0.02rem;
+  text-transform: uppercase;
+  -webkit-text-stroke: 0.035rem var(--gta-ink);
+  paint-order: stroke fill;
+  text-shadow: 0.08rem 0.08rem 0 var(--gta-ink);
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  font-family: 'Anton', var(--ck-font-fallback, sans-serif);
+  font-size: 0.68rem;
+  letter-spacing: 0.03rem;
+  text-transform: uppercase;
+  border: 0.15rem solid var(--gta-ink);
+  border-radius: 0.12rem;
+  box-shadow:
+    inset 0 0 0 0.05rem var(--gta-foil-line),
+    0.15rem 0.15rem 0 var(--gta-ink);
+  padding: 0 0.55rem;
+  -webkit-text-stroke: 0.035rem var(--gta-ink);
+  paint-order: stroke fill;
+  transform: rotate(calc(var(--ck-rot, 0deg) * -0.6));
+}
+user-perms { font-size: 0.58rem; background-color: var(--ck-badge-bg); color: var(--ck-badge-fg); }
+user-rank-container { background-color: var(--ck-rank-bg); color: var(--ck-rank-fg); }
+
+badge-container {
+  border: 0.15rem solid var(--gta-ink);
+  border-radius: 0.1rem;
+  box-shadow: 0.15rem 0.15rem 0 var(--gta-ink);
+}
+
+icon-container {
+  border: 0.15rem solid var(--gta-ink);
+  border-radius: 0.15rem;
+  box-shadow: 0.12rem 0.12rem 0 var(--gta-ink);
+  background-color: var(--ck-user-bg);
+}
+
+tail-container {
+  background-color: var(--ck-user-bg);
+}
+
+command {
+  border: 0.1875rem solid var(--gta-ink);
+  border-left: 0.45rem solid var(--ck-accent);
+  border-radius: 0.1rem;
+  box-shadow:
+    inset 0 0 0 0.05rem var(--gta-foil-line),
+    0.18rem 0.18rem 0 var(--gta-ink);
+  background-color: var(--ck-command-bg);
+  background-image: repeating-linear-gradient(90deg, transparent 0 0.3rem, var(--gta-engrave) 0.3rem 0.32rem);
+  color: var(--ck-command-fg);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.95rem;
+  letter-spacing: 0.03rem;
+  text-transform: uppercase;
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.15rem solid var(--gta-ink);
+  border-radius: 0.1rem;
+  box-shadow: 0.2rem 0.2rem 0 var(--gta-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  chat-message,
+  message-container,
+  message-head,
+  message-head::before,
+  message-head::after,
+  message-body,
+  message-body::before,
+  message-body::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+chat-message.ck-aged {
+  --ck-aged-duration: 1.4s;
+  --ck-aged-transform: translateY(-0.4rem) scale(0.9);
+  --ck-aged-filter: blur(0.03rem) contrast(1.2);
+}
+
+message-head {
+  border-left-color: color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--gta-foil));
+}
+tail-container {
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--gta-foil-line));
+  outline-offset: -0.125rem;
+}

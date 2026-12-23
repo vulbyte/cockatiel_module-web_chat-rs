@@ -1,0 +1,311 @@
+/* cardstock — Deadlock-inspired grungy papercraft.
+ * Torn layered paper cards, masking-tape headers, cut-out sticker badges and
+ * fibrous grain. Dark = charcoal kraft paper, light = manila/cream. */
+
+/* ── Dark (fallback + explicit dark) ─────────────────────────────────── */
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Special Elite', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Patrick Hand', var(--ck-font-fallback, monospace);
+
+  --ck-fg: #ece2cc;
+  --ck-muted: rgba(236, 226, 204, 0.62);
+  --ck-accent: #d8b13c;
+  --ck-accent-2: #b34a32;
+
+  --ck-border: rgba(58, 46, 32, 0.65);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.4rem;
+  --ck-radius-sm: 0.2rem;
+  --ck-shadow:
+    0 0.08rem 0 rgba(0, 0, 0, 0.35),
+    0 0.35rem 0.7rem rgba(0, 0, 0, 0.4),
+    0 0.9rem 1.5rem rgba(0, 0, 0, 0.3);
+
+  --ck-overlay-bg: rgba(42, 36, 27, 0.88);
+
+  --ck-head-bg: #2f2a22;
+  --ck-head-fg: #f1e7d2;
+  --ck-head-blend: normal;
+  --ck-body-bg: #c9bda3;
+  --ck-body-fg: #241d13;
+  --ck-name-fg: #f4ead4;
+
+  --ck-platform-bg: #f6efdd;
+  --ck-platform-fg: #6a4bb0;
+  --ck-badge-bg: #efe4cc;
+  --ck-badge-fg: #2a2116;
+  --ck-badge-panel-bg: #b6a88d;
+  --ck-rank-bg: #b8912f;
+  --ck-rank-fg: #1c160d;
+  --ck-rank-font: 'Patrick Hand', cursive;
+  --ck-donation-bg: #a94a30;
+  --ck-donation-fg: #f7ecd4;
+  --ck-command-bg: #2a2118;
+  --ck-command-fg: #ecdfc4;
+  --ck-flag-key: #cfa63a;
+
+  --ck-avatar-radius: 0.3rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+  --ck-texture: none;
+  --ck-grain: none;
+}
+
+/* ── Light ───────────────────────────────────────────────────────────── */
+:root[data-mode="light"] {
+  --ck-font: 'Special Elite', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Patrick Hand', var(--ck-font-fallback, monospace);
+
+  --ck-fg: #2a2116;
+  --ck-muted: rgba(42, 33, 22, 0.6);
+  --ck-accent: #9a6c14;
+  --ck-accent-2: #a23b24;
+
+  --ck-border: rgba(90, 72, 48, 0.5);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.4rem;
+  --ck-radius-sm: 0.2rem;
+  --ck-shadow:
+    0 0.08rem 0 rgba(90, 72, 48, 0.25),
+    0 0.35rem 0.7rem rgba(70, 55, 35, 0.22);
+
+  --ck-overlay-bg: rgba(246, 239, 221, 0.92);
+
+  --ck-head-bg: #d9c8a3;
+  --ck-head-fg: #2a2116;
+  --ck-head-blend: normal;
+  --ck-body-bg: #f2e8d0;
+  --ck-body-fg: #2a2016;
+  --ck-name-fg: #2a2116;
+
+  --ck-platform-bg: #fdfaf2;
+  --ck-platform-fg: #6a4bb0;
+  --ck-badge-bg: #efe4cc;
+  --ck-badge-fg: #2a2116;
+  --ck-badge-panel-bg: #cdbb98;
+  --ck-rank-bg: #c39a2c;
+  --ck-rank-fg: #241c0d;
+  --ck-rank-font: 'Patrick Hand', cursive;
+  --ck-donation-bg: #b25236;
+  --ck-donation-fg: #fbf1db;
+  --ck-command-bg: #3a2e20;
+  --ck-command-fg: #efe3c8;
+  --ck-flag-key: #9a6c14;
+
+  --ck-avatar-radius: 0.3rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+  --ck-texture: none;
+  --ck-grain: none;
+}
+
+/* ── Structure ───────────────────────────────────────────────────────── */
+chat-message {
+  padding: 0.55rem 0.45rem;
+  transform: rotate(var(--ck-rot, 0deg));
+  transform-origin: center left;
+}
+
+message-container {
+  translate: var(--ck-ox, 0) var(--ck-oy, 0);
+  filter: drop-shadow(0 0.15rem 0.15rem rgba(0, 0, 0, 0.18));
+}
+
+/* Masking-tape header with a paper strip across the top edge. */
+message-head {
+  position: relative;
+  border-radius: 0.3rem 0.3rem 0.28rem 0.1rem;
+  background-image:
+    repeating-linear-gradient(
+      92deg,
+      rgba(255, 255, 255, 0.06) 0,
+      rgba(255, 255, 255, 0.06) 0.08rem,
+      rgba(0, 0, 0, 0.05) 0.08rem,
+      rgba(0, 0, 0, 0.05) 0.22rem
+    ),
+    var(--ck-grain, none);
+  background-blend-mode: soft-light, multiply;
+  box-shadow:
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.12),
+    inset 0 -0.0625rem 0 rgba(0, 0, 0, 0.25),
+    var(--ck-shadow);
+}
+
+message-head::after {
+  content: "";
+  position: absolute;
+  top: -0.42rem;
+  left: 1.1rem;
+  width: 4.6rem;
+  height: 0.95rem;
+  transform: rotate(calc(var(--ck-rot, 0deg) * 2.2));
+  transform-origin: center;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.28) 0,
+      rgba(255, 255, 255, 0.28) 0.12rem,
+      transparent 0.12rem,
+      transparent 0.3rem
+    ),
+    rgba(226, 213, 176, 0.55);
+  opacity: 0.85;
+  clip-path: polygon(2% 8%, 98% 0, 100% 92%, 96% 100%, 4% 96%, 0 88%);
+  pointer-events: none;
+}
+
+/* Torn paper body. The silhouette is selected by --ck-pattern so every user
+ * gets a slightly different rip along the bottom edge. */
+message-body {
+  position: relative;
+  border-radius: 0.15rem 0.2rem 0.3rem 0.35rem;
+  background-color: var(--ck-body-bg);
+  background-image:
+    radial-gradient(120% 90% at 8% 0%, rgba(255, 255, 255, 0.35), transparent 55%),
+    radial-gradient(90% 80% at 100% 100%, rgba(80, 60, 38, 0.18), transparent 60%),
+    var(--ck-grain, none);
+  background-blend-mode: screen, multiply, multiply;
+  box-shadow:
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.4),
+    inset 0 -0.0625rem 0 rgba(70, 52, 32, 0.25),
+    0 0.18rem 0.35rem rgba(0, 0, 0, 0.22);
+  clip-path: polygon(
+    0 0, 100% 0, 100% 92%, 96% 100%, 90% 93%, 84% 100%, 77% 94%,
+    70% 100%, 63% 93%, 56% 100%, 49% 94%, 42% 100%, 35% 93%, 28% 100%,
+    21% 94%, 14% 100%, 7% 93%, 0 100%
+  );
+}
+
+chat-message[style*="--ck-pattern: 0"] message-body {
+  clip-path: polygon(0 0, 100% 0, 100% 90%, 95% 97%, 88% 91%, 81% 99%, 73% 90%, 66% 98%, 58% 91%, 50% 99%, 43% 90%, 36% 98%, 28% 92%, 21% 99%, 13% 91%, 6% 98%, 0 93%);
+}
+chat-message[style*="--ck-pattern: 1"] message-body {
+  clip-path: polygon(0 0, 100% 0, 100% 95%, 97% 100%, 91% 95%, 86% 100%, 80% 96%, 74% 100%, 68% 95%, 61% 100%, 55% 96%, 48% 100%, 41% 95%, 34% 100%, 27% 96%, 20% 100%, 13% 95%, 7% 100%, 0 96%);
+}
+chat-message[style*="--ck-pattern: 2"] message-body {
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 93% 96%, 85% 89%, 77% 98%, 69% 90%, 60% 99%, 52% 89%, 44% 97%, 35% 90%, 27% 99%, 19% 90%, 11% 97%, 4% 91%, 0 99%);
+}
+chat-message[style*="--ck-pattern: 3"] message-body {
+  clip-path: polygon(0 0, 100% 0, 100% 93%, 94% 98%, 87% 92%, 80% 99%, 72% 93%, 64% 100%, 56% 93%, 48% 99%, 40% 92%, 32% 100%, 24% 93%, 16% 99%, 8% 92%, 0 100%);
+}
+chat-message[style*="--ck-pattern: 4"] message-body {
+  clip-path: polygon(0 0, 100% 0, 100% 91%, 90% 100%, 82% 92%, 72% 100%, 63% 92%, 54% 100%, 45% 92%, 36% 100%, 27% 92%, 18% 100%, 9% 92%, 0 98%);
+}
+chat-message[style*="--ck-pattern: 5"] message-body {
+  clip-path: polygon(0 0, 100% 0, 100% 94%, 96% 99%, 89% 94%, 83% 100%, 76% 94%, 69% 99%, 62% 94%, 55% 100%, 48% 94%, 41% 99%, 34% 94%, 27% 100%, 20% 94%, 13% 99%, 6% 94%, 0 100%);
+}
+chat-message[style*="--ck-pattern: 6"] message-body {
+  clip-path: polygon(0 0, 100% 0, 100% 87%, 92% 98%, 84% 88%, 74% 99%, 65% 89%, 55% 100%, 46% 88%, 36% 99%, 27% 89%, 17% 100%, 8% 89%, 0 97%);
+}
+chat-message[style*="--ck-pattern: 7"] message-body {
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 95% 100%, 88% 93%, 81% 99%, 73% 92%, 65% 100%, 57% 93%, 49% 99%, 41% 92%, 33% 100%, 25% 93%, 17% 99%, 9% 92%, 0 100%);
+}
+
+/* Sticker-style cut-out badges and perms. */
+user-perms {
+  box-shadow: 0.08rem 0.08rem 0 rgba(0, 0, 0, 0.35);
+  transform: rotate(calc(var(--ck-rot, 0deg) * -1.2));
+  border: 0.0625rem solid rgba(255, 255, 255, 0.5);
+  background-image: repeating-linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.16) 0,
+    rgba(255, 255, 255, 0.16) 0.1rem,
+    transparent 0.1rem,
+    transparent 0.3rem
+  );
+}
+
+platform-info {
+  box-shadow: 0.06rem 0.06rem 0 rgba(0, 0, 0, 0.3);
+  border: 0.0625rem solid rgba(0, 0, 0, 0.18);
+}
+
+user-rank-container {
+  transform: rotate(calc(var(--ck-rot, 0deg) * 0.8));
+  box-shadow: 0.06rem 0.06rem 0 rgba(0, 0, 0, 0.35);
+}
+
+donation-container {
+  box-shadow: 0.08rem 0.08rem 0 rgba(0, 0, 0, 0.35);
+  transform: rotate(calc(var(--ck-rot, 0deg) * -1.6));
+}
+
+badge-container {
+  border: 0.0625rem dashed rgba(70, 55, 35, 0.5);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.14) 0,
+    rgba(255, 255, 255, 0.14) 0.15rem,
+    rgba(0, 0, 0, 0.06) 0.15rem,
+    rgba(0, 0, 0, 0.06) 0.35rem
+  );
+}
+
+icon-container {
+  border: 0.0625rem solid rgba(40, 30, 18, 0.45);
+  box-shadow: 0.1rem 0.1rem 0 rgba(0, 0, 0, 0.3);
+  transform: rotate(calc(var(--ck-rot, 0deg) * -1.8));
+}
+
+username {
+  text-shadow: 0.04rem 0.04rem 0 rgba(0, 0, 0, 0.25);
+  letter-spacing: 0.01rem;
+}
+
+command {
+  border-left: 0.2rem solid var(--ck-accent);
+  box-shadow: inset 0 0.0625rem 0 rgba(255, 255, 255, 0.08);
+  transform: rotate(calc(var(--ck-rot, 0deg) * 0.6));
+}
+
+/* Chrome: paper scraps. */
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.0625rem solid var(--ck-border);
+  box-shadow: var(--ck-shadow);
+}
+#status {
+  transform: rotate(-0.6deg);
+}
+#theme-bar {
+  border-radius: 0.3rem;
+}
+.ck-dropdown {
+  transform: translateX(-50%) rotate(0.5deg);
+}
+
+/* Gentle paper flutter, keyed to the seeded speed/delay. */
+@keyframes ck-paper-flutter {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-0.05rem) rotate(0.15deg); }
+}
+message-container {
+  animation: ck-paper-flutter var(--ck-speed, 5s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  chat-message,
+  message-container {
+    animation: none !important;
+    transition: none !important;
+  }
+  chat-message {
+    transform: none !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 2.2s;
+  --ck-aged-transform: translateY(-0.7rem) rotate(calc(var(--ck-rot, 0deg) * 3)) scale(0.94);
+  --ck-aged-filter: blur(0.06rem);
+}
+
+message-body {
+  border-top: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 55%, var(--ck-border));
+}
+tail-container {
+  background-color: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 45%, var(--ck-mix-bg));
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 55%, var(--ck-border));
+  outline-offset: -0.125rem;
+}

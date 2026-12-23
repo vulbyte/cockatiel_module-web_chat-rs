@@ -1,0 +1,220 @@
+/* frosted-glass — translucent frosted panes with cool light, soft glass edges
+ * and a drifting sheen. Dark = blue-hour glass; light = icy daylight glass. */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Geist', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #eef2f6;
+  --ck-muted: rgba(228, 234, 240, 0.6);
+  --ck-accent: color-mix(in oklab, #8fd8ff 50%, #808080);
+  --ck-accent-2: color-mix(in oklab, #b8a6ff 50%, #808080);
+
+  --ck-border: rgba(255, 255, 255, 0.2);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 1.1rem;
+  --ck-radius-sm: 0.65rem;
+  --ck-shadow: none;
+
+  --ck-overlay-bg: rgba(34, 38, 44, 0.46);
+
+  --ck-head-bg: rgba(212, 220, 228, 0.12);
+  --ck-head-fg: #f4f6f9;
+  --ck-head-blend: normal;
+  --ck-body-bg: rgba(212, 220, 228, 0.1);
+  --ck-body-fg: #f4f6f9;
+  --ck-name-fg: color-mix(in oklab, #cfeaff 50%, #808080);
+
+  --ck-platform-bg: rgba(255, 255, 255, 0.12);
+  --ck-platform-fg: color-mix(in oklab, #cfeaff 50%, #808080);
+  --ck-badge-bg: rgba(255, 255, 255, 0.14);
+  --ck-badge-fg: #ffffff;
+  --ck-badge-panel-bg: rgba(28, 32, 36, 0.4);
+  --ck-rank-bg: rgba(171, 208, 227, 0.22);
+  --ck-rank-fg: color-mix(in oklab, #d9f2ff 50%, #808080);
+  --ck-rank-font: 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: rgba(185, 176, 220, 0.25);
+  --ck-donation-fg: color-mix(in oklab, #efeaff 50%, #808080);
+  --ck-command-bg: rgba(18, 22, 26, 0.32);
+  --ck-command-fg: color-mix(in oklab, #bfe6ff 50%, #808080);
+  --ck-flag-key: color-mix(in oklab, #8fd8ff 50%, #808080);
+
+  --ck-avatar-radius: 0.8rem;
+  --ck-texture: none;
+
+  --fg-glass: rgba(255, 255, 255, 0.16);
+  --fg-glass-2: rgba(202, 210, 218, 0.06);
+  --fg-edge: rgba(255, 255, 255, 0.3);
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Geist', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #24323c;
+  --ck-muted: rgba(36, 50, 60, 0.6);
+  --ck-accent: color-mix(in oklab, #1f8fc4 50%, #808080);
+  --ck-accent-2: color-mix(in oklab, #6a5fd0 50%, #808080);
+
+  --ck-border: rgba(55, 75, 90, 0.22);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 1.1rem;
+  --ck-radius-sm: 0.65rem;
+  --ck-shadow: none;
+
+  --ck-overlay-bg: rgba(244, 247, 250, 0.62);
+
+  --ck-head-bg: rgba(255, 255, 255, 0.55);
+  --ck-head-fg: #24323c;
+  --ck-head-blend: normal;
+  --ck-body-bg: rgba(255, 255, 255, 0.5);
+  --ck-body-fg: #24323c;
+  --ck-name-fg: color-mix(in oklab, #0f5f88 50%, #808080);
+
+  --ck-platform-bg: rgba(75, 130, 155, 0.12);
+  --ck-platform-fg: color-mix(in oklab, #0f5f88 50%, #808080);
+  --ck-badge-bg: rgba(255, 255, 255, 0.6);
+  --ck-badge-fg: #24323c;
+  --ck-badge-panel-bg: rgba(239, 244, 248, 0.6);
+  --ck-rank-bg: rgba(70, 126, 153, 0.18);
+  --ck-rank-fg: color-mix(in oklab, #0f5f88 50%, #808080);
+  --ck-rank-font: 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: rgba(110, 105, 161, 0.18);
+  --ck-donation-fg: color-mix(in oklab, #3a2f8a 50%, #808080);
+  --ck-command-bg: rgba(255, 255, 255, 0.55);
+  --ck-command-fg: color-mix(in oklab, #124a6a 50%, #808080);
+  --ck-flag-key: color-mix(in oklab, #1f8fc4 50%, #808080);
+
+  --ck-avatar-radius: 0.8rem;
+  --ck-texture: none;
+
+  --fg-glass: rgba(255, 255, 255, 0.6);
+  --fg-glass-2: rgba(228, 234, 240, 0.28);
+  --fg-edge: rgba(255, 255, 255, 0.85);
+}
+
+/* ── frosted panes ──────────────────────────────────────────────────── */
+chat-message {
+  padding: 0.7rem 0.8rem;
+}
+
+message-container {
+  translate: var(--ck-ox, 0rem) var(--ck-oy, 0rem);
+}
+
+message-head {
+  position: relative;
+  overflow: hidden;
+  border: var(--ck-border-width) solid var(--ck-border);
+  border-radius: var(--ck-radius) var(--ck-radius) var(--ck-radius) 0.3rem;
+  background-color: var(--ck-head-bg);
+  background-image:
+    linear-gradient(135deg, var(--fg-glass), transparent 46%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 60%);
+  backdrop-filter: blur(0.7rem) saturate(0.55);
+  -webkit-backdrop-filter: blur(0.7rem) saturate(0.55);
+  box-shadow:
+    inset 0 0.0625rem 0 var(--fg-edge),
+    inset 0 -0.0625rem 0 rgba(0, 0, 0, 0.12);
+}
+
+message-body {
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.25rem;
+  border: var(--ck-border-width) solid var(--ck-border);
+  border-radius: var(--ck-radius-sm) var(--ck-radius) var(--ck-radius) var(--ck-radius);
+  background-color: var(--ck-body-bg);
+  background-image:
+    linear-gradient(180deg, var(--ck-head-bg-actual, var(--ck-head-bg)), transparent 22%),
+    linear-gradient(160deg, var(--fg-glass-2), transparent 55%);
+  backdrop-filter: blur(0.6rem) saturate(0.55);
+  -webkit-backdrop-filter: blur(0.6rem) saturate(0.55);
+  box-shadow:
+    inset 0 0.0625rem 0 var(--fg-edge),
+    inset 0 -0.0625rem 0 rgba(0, 0, 0, 0.14);
+  color: var(--ck-body-fg);
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+/* ── glass trim ─────────────────────────────────────────────────────── */
+username {
+  font-weight: 700;
+  letter-spacing: -0.01rem;
+  text-shadow: 0 0.0625rem 0 rgba(255, 255, 255, 0.18);
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-avatar-radius);
+  background-image: linear-gradient(160deg, var(--fg-glass), transparent 55%);
+  backdrop-filter: blur(0.4rem);
+  -webkit-backdrop-filter: blur(0.4rem);
+  box-shadow: inset 0 0.0625rem 0 var(--fg-edge);
+}
+
+icon-container {
+  border: 0.0625rem solid var(--fg-edge);
+  box-shadow: inset 0 0.0625rem 0 rgba(255, 255, 255, 0.35);
+}
+
+badge-container {
+  background: transparent;
+}
+
+command {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: 0.55rem;
+  background-image: linear-gradient(160deg, var(--fg-glass), transparent 55%);
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: var(--ck-border-width) solid var(--ck-border);
+  backdrop-filter: blur(0.5rem) saturate(0.55);
+  -webkit-backdrop-filter: blur(0.5rem) saturate(0.55);
+  box-shadow: inset 0 0.0625rem 0 var(--fg-edge);
+}
+
+/* ── motion ─────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  message-container,
+  chat-message {
+    animation: none !important;
+    transition: none !important;
+  }
+  message-container {
+    translate: 0 0 !important;
+  }
+}
+
+/* Halve overall saturation (header user tint, badges, avatar, body). */
+message-head,
+message-body,
+tail-container {
+  filter: saturate(0.55);
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 3s;
+  --ck-aged-transform: translateY(-0.4rem) scale(0.97);
+  --ck-aged-filter: blur(0.5rem);
+}
+
+message-head {
+  border-left: 0.25rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 55%, var(--fg-edge));
+}
+tail-container {
+  background-color: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 45%, var(--ck-mix-bg));
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 55%, var(--fg-edge));
+  outline-offset: -0.125rem;
+}

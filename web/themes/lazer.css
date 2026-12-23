@@ -1,0 +1,309 @@
+/* lazer — osu!lazer rhythm-game style: dark squared panels, pink/cyan accents,
+ * user-coloured hit-light avatar ring and a light two-colour bar cycling along
+ * the bottom of each message header. The first bar uses the user's colour; the
+ * second uses its complementary colour. */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Orbitron', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #f4f4ff;
+  --ck-muted: rgba(220, 220, 255, 0.6);
+  --ck-accent: #ff1f8f;
+  --ck-accent-2: #19c8ff;
+
+  --ck-border: rgba(255, 31, 143, 0.35);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0;
+  --ck-radius-sm: 0;
+  --ck-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.4);
+
+  --ck-overlay-bg: rgba(18, 18, 30, 0.9);
+
+  --ck-head-bg: rgba(28, 28, 42, 0.9);
+  --ck-head-fg: #ffffff;
+  --ck-head-blend: normal;
+  --ck-body-bg: #000000;
+  --ck-body-fg: #ffffff;
+  --ck-name-fg: #ffffff;
+
+  --ck-platform-bg: rgba(255, 31, 143, 0.32);
+  --ck-platform-fg: #ffc4e2;
+  --ck-badge-bg: rgba(25, 200, 255, 0.3);
+  --ck-badge-fg: #c9f5ff;
+  --ck-badge-panel-bg: rgba(10, 10, 18, 0.8);
+  --ck-rank-bg: rgba(255, 31, 143, 0.4);
+  --ck-rank-fg: #ffd9ee;
+  --ck-rank-font: 'Orbitron', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #ff1f8f;
+  --ck-donation-fg: #1a0010;
+  --ck-command-bg: rgba(10, 10, 20, 0.85);
+  --ck-command-fg: #ffc4e2;
+  --ck-flag-key: #ff1f8f;
+
+  --ck-avatar-radius: 100%;
+  --ck-texture: none;
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Orbitron', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #2a1830;
+  --ck-muted: rgba(42, 24, 48, 0.6);
+  --ck-accent: #ff1f8f;
+  --ck-accent-2: #00a6e0;
+
+  --ck-border: rgba(255, 31, 143, 0.32);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0;
+  --ck-radius-sm: 0;
+  --ck-shadow: 0 0.2rem 0.6rem rgba(120, 40, 90, 0.15);
+
+  --ck-overlay-bg: rgba(255, 248, 252, 0.92);
+
+  --ck-head-bg: rgba(255, 255, 255, 0.9);
+  --ck-head-fg: #2a1830;
+  --ck-head-blend: normal;
+  --ck-body-bg: #ffffff;
+  --ck-body-fg: #000000;
+  --ck-name-fg: #2a1830;
+
+  --ck-platform-bg: rgba(255, 31, 143, 0.2);
+  --ck-platform-fg: #c4006a;
+  --ck-badge-bg: rgba(0, 166, 224, 0.2);
+  --ck-badge-fg: #006f99;
+  --ck-badge-panel-bg: rgba(255, 255, 255, 0.7);
+  --ck-rank-bg: rgba(255, 31, 143, 0.28);
+  --ck-rank-fg: #a3005a;
+  --ck-rank-font: 'Orbitron', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #ff1f8f;
+  --ck-donation-fg: #ffffff;
+  --ck-command-bg: rgba(255, 31, 143, 0.12);
+  --ck-command-fg: #c4006a;
+  --ck-flag-key: #e6007e;
+
+  --ck-avatar-radius: 100%;
+  --ck-texture: none;
+}
+
+/* ── lazer panels ───────────────────────────────────────────────────── */
+chat-message {
+  padding: 0.65rem 2.25rem;
+  /* Mix in sRGB so the per-user header keeps its vivid saturation at ~45%
+   * brightness instead of washing out in OKLab. */
+  --lazer-head-bg: color-mix(in srgb, var(--ck-user-color, var(--ck-accent)) 50%, #000000);
+}
+
+:root[data-mode="light"] chat-message {
+  --lazer-head-bg: color-mix(in srgb, var(--ck-user-color, var(--ck-accent)) 46%, #ffffff);
+}
+
+message-container {
+  translate: var(--ck-ox, 0rem) var(--ck-oy, 0rem);
+  animation: lazer-float calc(var(--ck-speed, 5s) * 1.4) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+tail-container {
+  display: none;
+}
+
+/* Everything is square except the circular avatar. */
+chat-message,
+chat-message * {
+  border-radius: 0;
+}
+
+icon-container,
+icon-container > img,
+icon-container > .avatar-initial {
+  border-radius: var(--ck-avatar-radius);
+}
+
+message-head,
+chat-message[data-head-color="1"] message-head {
+  position: relative;
+  overflow: hidden;
+  padding: 0.6rem 0.95rem;
+  border-radius: 0;
+  background-color: var(--lazer-head-bg);
+  color: var(--ck-head-fg);
+  background-image:
+    linear-gradient(115deg, rgba(255, 31, 143, 0.26), transparent 44%),
+    linear-gradient(160deg, rgba(25, 200, 255, 0.16), transparent 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 60%);
+  box-shadow: var(--ck-shadow);
+  transform: skewX(-15deg);
+}
+
+/* Counter-skew header contents (icon, name, metadata, badges) upright. */
+message-head > * {
+  transform: skewX(15deg);
+}
+
+message-body {
+  position: relative;
+  overflow: visible;
+  margin-top: 0.22rem;
+  border-radius: 0;
+  background-color: var(--ck-body-bg);
+  background-image:
+    var(--ck-grain, none),
+    linear-gradient(160deg, rgba(255, 31, 143, 0.18), transparent 52%),
+    linear-gradient(20deg, rgba(25, 200, 255, 0.12), transparent 48%);
+  background-blend-mode: overlay, normal, normal;
+  box-shadow: var(--ck-shadow);
+  color: var(--ck-body-fg);
+  font-size: 1.1rem;
+  line-height: 1.4;
+  transform: skewX(-15deg);
+}
+
+/* Counter-skew message content so text stays upright. */
+message-body > * {
+  transform: skewX(15deg);
+}
+
+/* Reverse ripple: a two-colour bar drifts from outside user-info into the
+ * avatar circle along the bottom of the header, then repeats. */
+message-head::before,
+message-head::after {
+  content: "";
+  position: absolute;
+  bottom: 0.16rem;
+  left: 100%;
+  height: 0.09rem;
+  width: 4rem;
+  border-radius: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: left center;
+  animation: lazer-ripple
+    calc(var(--ck-speed, 4.5s) * (1.25 - var(--ck-noise, 0.5) * 0.4))
+    linear var(--ck-delay, 0s) infinite;
+}
+
+message-head::before {
+  background: var(--ck-user-color, var(--ck-accent));
+}
+
+message-head::after {
+  bottom: 0;
+  background: var(--ck-user-color-comp, var(--ck-user-color, var(--ck-accent-2)));
+  animation-delay: calc(
+    var(--ck-delay, 0s) +
+    var(--ck-speed, 4.5s) * (1.25 - var(--ck-noise, 0.5) * 0.4) * 0.5
+  );
+}
+
+/* ── lazer controls ─────────────────────────────────────────────────── */
+username {
+  font-family: 'Orbitron', var(--ck-font-fallback, sans-serif);
+  font-weight: 700;
+  letter-spacing: 0.03rem;
+  text-transform: uppercase;
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: 0;
+}
+
+/* Rank/perm panels tilt with the theme; inner text counter-skews upright. */
+user-perms,
+user-rank-container {
+  transform: skewX(-15deg);
+}
+
+user-perms-container {
+  overflow: visible;
+}
+
+user-perms > *,
+user-rank-container > * {
+  transform: skewX(15deg);
+}
+
+/* Perm labels are wrapped in a <span> by JS; keep it upright inside the skew. */
+user-perms > span {
+  display: inline-block;
+}
+
+badge-container {
+  background: transparent;
+}
+
+command {
+  border-left: 0.18rem solid var(--ck-accent);
+  border-radius: 0;
+}
+
+icon-container {
+  border: 0.125rem solid var(--ck-user-color, var(--ck-accent));
+  border-radius: var(--ck-avatar-radius);
+  box-shadow: inset 0 0 0 0.09rem rgba(255, 255, 255, 0.2);
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  box-shadow: var(--ck-shadow);
+}
+
+/* ── motion ─────────────────────────────────────────────────────────── */
+@keyframes lazer-ripple {
+  0% { left: 100%; width: 1rem; opacity: 0; transform: scaleX(0.4); }
+  8% { left: 92%; width: 5rem; opacity: 1; transform: scaleX(1); }
+  55% { left: 16%; width: 5rem; opacity: 1; transform: scaleX(1); }
+  72% { left: 6%; width: 1.4rem; opacity: 0.85; transform: scaleX(0.5); }
+  85%, 100% { left: 0; width: 0; opacity: 0; transform: scaleX(0); }
+}
+
+@keyframes lazer-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.07rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  message-container,
+  message-head::before,
+  message-head::after,
+  chat-message {
+    animation: none !important;
+    transition: none !important;
+  }
+  message-head::before,
+  message-head::after {
+    display: none;
+  }
+  message-head,
+  message-head > *,
+  message-body,
+  message-body > *,
+  user-perms,
+  user-rank-container,
+  user-perms > *,
+  user-rank-container > * {
+    transform: none !important;
+  }
+  message-container {
+    translate: 0 0 !important;
+  }
+}
+
+message-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.16rem;
+  background: linear-gradient(90deg, var(--ck-user-color, var(--ck-accent)), var(--ck-user-accent, var(--ck-user-color-comp)));
+  pointer-events: none;
+}

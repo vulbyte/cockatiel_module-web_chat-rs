@@ -1,0 +1,46 @@
+{
+  "authority": 0,
+  "autostart": true,
+  "binary": {
+    "linux": {
+      "aarch64": "target/release/web_chat_rs",
+      "arm": "target/release/web_chat_rs",
+      "x86_64": "target/release/web_chat_rs"
+    },
+    "macos": {
+      "aarch64": "target/release/web_chat_rs",
+      "arm": "target/release/web_chat_rs",
+      "x86_64": "target/release/web_chat_rs"
+    },
+    "windows": {
+      "aarch64": "target/release/web_chat_rs.exe",
+      "arm": "target/release/web_chat_rs.exe",
+      "x86_64": "target/release/web_chat_rs.exe"
+    }
+  },
+  "build_command": "cargo",
+  "build_flags": [
+    "build",
+    "--release"
+  ],
+  "capabilities": "postprocess",
+  "command_flags": [
+    "run",
+    "--release"
+  ],
+  "credentials": [],
+  "description": "web chat overlay for OBS (browser source)",
+  "launch_command": "cargo",
+  "min_rank": 0,
+  "name": "web-chat",
+  "permissions": [
+    "identity:write",
+    "credentials:read-others",
+    "userdb:read-meta",
+    "userdb:read-profile"
+  ],
+  "price": 0,
+  "root_file": "./src/main.rs",
+  "terminal": false,
+  "version": "0.1.0"
+}

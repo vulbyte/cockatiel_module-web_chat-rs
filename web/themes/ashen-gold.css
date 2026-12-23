@@ -1,0 +1,283 @@
+/* ashen-gold — Dark Souls ashen dark fantasy.
+ * Charcoal soot and cracked stone, tarnished-gold filigree, drifting ash and
+ * ember motes, engraved serif. Dark = ashen crypt; light = faded ivory
+ * parchment with tarnished gold. */
+
+/* ── Dark (fallback + explicit dark) ──────────────────────────────────── */
+:root, :root[data-mode="dark"] {
+  --ck-font: 'Cinzel', var(--ck-font-fallback, serif);
+  --ck-font-mono: 'Cormorant', var(--ck-font-fallback, serif);
+
+  --ck-fg: #e8ddc4;
+  --ck-muted: rgba(232, 221, 196, 0.55);
+  --ck-accent: #c8a24a;
+  --ck-accent-2: #8c3b2a;
+
+  --ck-border: rgba(200, 162, 74, 0.38);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.15rem;
+  --ck-radius-sm: 0.1rem;
+  --ck-shadow: 0 0.3rem 1rem rgba(0, 0, 0, 0.6);
+
+  --ck-overlay-bg: rgba(16, 13, 10, 0.9);
+
+  --ck-head-bg: rgba(24, 20, 16, 0.86);
+  --ck-head-fg: #e8ddc4;
+  --ck-head-blend: normal;
+  --ck-body-bg: rgba(18, 16, 13, 0.9);
+  --ck-body-fg: #e2d6bd;
+  --ck-name-fg: #e8c979;
+
+  --ck-platform-bg: rgba(200, 162, 74, 0.14);
+  --ck-platform-fg: #d9b866;
+  --ck-badge-bg: rgba(200, 162, 74, 0.16);
+  --ck-badge-fg: #e8d29a;
+  --ck-badge-panel-bg: rgba(10, 8, 6, 0.92);
+  --ck-rank-bg: rgba(140, 59, 42, 0.3);
+  --ck-rank-fg: #f0c9a0;
+  --ck-rank-font: 'Cinzel', var(--ck-font-fallback, serif);
+  --ck-donation-bg: rgba(200, 162, 74, 0.24);
+  --ck-donation-fg: #f4e3b8;
+  --ck-command-bg: rgba(10, 8, 6, 0.94);
+  --ck-command-fg: #d9c9a0;
+  --ck-flag-key: #e0a54e;
+
+  --ck-avatar-radius: 0.15rem;
+  --ck-texture: none;
+}
+
+/* ── Light: faded ivory parchment ─────────────────────────────────────── */
+:root[data-mode="light"] {
+  --ck-font: 'Cinzel', var(--ck-font-fallback, serif);
+  --ck-font-mono: 'Cormorant', var(--ck-font-fallback, serif);
+
+  --ck-fg: #3a3225;
+  --ck-muted: rgba(58, 50, 37, 0.62);
+  --ck-accent: #8a6a25;
+  --ck-accent-2: #8c3b2a;
+
+  --ck-border: rgba(138, 106, 37, 0.4);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.15rem;
+  --ck-radius-sm: 0.1rem;
+  --ck-shadow: 0 0.2rem 0.7rem rgba(74, 56, 24, 0.2);
+
+  --ck-overlay-bg: rgba(238, 230, 210, 0.92);
+
+  --ck-head-bg: rgba(226, 216, 192, 0.86);
+  --ck-head-fg: #3a3225;
+  --ck-head-blend: normal;
+  --ck-body-bg: rgba(240, 233, 214, 0.94);
+  --ck-body-fg: #3a3225;
+  --ck-name-fg: #6e5216;
+
+  --ck-platform-bg: rgba(138, 106, 37, 0.14);
+  --ck-platform-fg: #6e5216;
+  --ck-badge-bg: rgba(138, 106, 37, 0.16);
+  --ck-badge-fg: #4d3a10;
+  --ck-badge-panel-bg: rgba(214, 203, 178, 0.92);
+  --ck-rank-bg: rgba(140, 59, 42, 0.18);
+  --ck-rank-fg: #6b2a1c;
+  --ck-rank-font: 'Cinzel', var(--ck-font-fallback, serif);
+  --ck-donation-bg: rgba(138, 106, 37, 0.2);
+  --ck-donation-fg: #4d3a10;
+  --ck-command-bg: rgba(224, 214, 190, 0.94);
+  --ck-command-fg: #4a3a1c;
+  --ck-flag-key: #8a5a1e;
+
+  --ck-avatar-radius: 0.15rem;
+  --ck-texture: none;
+}
+
+/* Backgrounds are confined to the message panels (no feed/row washes). */
+chat-message {
+  rotate: var(--ck-rot, 0deg);
+}
+
+message-container {
+  translate: var(--ck-ox, 0rem) var(--ck-oy, 0rem);
+}
+
+/* ── Filigree header frame ────────────────────────────────────────────── */
+message-head {
+  position: relative;
+  border: 0.0625rem solid rgba(200, 162, 74, 0.36);
+  outline: 0.0625rem solid rgba(200, 162, 74, 0.16);
+  outline-offset: -0.3rem;
+  box-shadow: inset 0 0 0 0.0625rem rgba(0, 0, 0, 0.6), var(--ck-shadow);
+  background-image: linear-gradient(180deg, rgba(200, 162, 74, 0.08), transparent 55%);
+}
+
+message-head::before,
+message-head::after {
+  content: "";
+  position: absolute;
+  width: 0.9rem;
+  height: 0.9rem;
+  pointer-events: none;
+  border: 0.0625rem solid rgba(200, 162, 74, 0.55);
+}
+
+message-head::before {
+  top: 0.15rem;
+  left: 0.15rem;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+message-head::after {
+  bottom: 0.15rem;
+  right: 0.15rem;
+  border-left: 0;
+  border-top: 0;
+}
+
+/* ── Body: cracked stone + drifting ash ───────────────────────────────── */
+message-body {
+  position: relative;
+  overflow: hidden;
+  transform: skewX(var(--ck-skew, 0deg));
+  border-top: 0.0625rem solid rgba(200, 162, 74, 0.3);
+  background-image:
+    var(--ck-grain, none),
+    repeating-linear-gradient(72deg,
+      rgba(0, 0, 0, 0) 0, rgba(0, 0, 0, 0) 2.2rem,
+      rgba(0, 0, 0, 0.16) 2.2rem, rgba(0, 0, 0, 0.16) 2.26rem,
+      rgba(0, 0, 0, 0) 2.26rem, rgba(0, 0, 0, 0) 4.6rem),
+    radial-gradient(120% 80% at 50% 120%, rgba(200, 162, 74, 0.07), transparent 60%);
+  background-blend-mode: overlay, normal, normal;
+}
+
+message-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 10%, rgba(232, 201, 121, 0.5) 0, transparent 1.2%),
+    radial-gradient(circle at 70% 40%, rgba(200, 162, 74, 0.35) 0, transparent 1%),
+    radial-gradient(circle at 45% 78%, rgba(232, 201, 121, 0.4) 0, transparent 1.3%);
+  background-size: 5rem 5rem;
+  opacity: 0.35;
+  animation: ck-ash-drift var(--ck-speed, 4s) linear var(--ck-delay, 0s) infinite;
+}
+
+/* ── Engraved type + tarnished trim ───────────────────────────────────── */
+username {
+  letter-spacing: 0.06rem;
+  text-shadow: 0 0.0625rem 0 rgba(0, 0, 0, 0.7), 0 0 0.4rem rgba(200, 162, 74, 0.25);
+}
+
+icon-container {
+  box-shadow:
+    0 0 0 0.0625rem rgba(200, 162, 74, 0.5),
+    inset 0 0 0 0.125rem rgba(0, 0, 0, 0.5);
+}
+
+platform-info,
+user-rank-container,
+donation-container {
+  box-shadow: inset 0 0 0 0.0625rem rgba(200, 162, 74, 0.22);
+}
+
+badge-container {
+  box-shadow: inset 0 0 0 0.0625rem rgba(200, 162, 74, 0.18);
+}
+
+command {
+  border-left: 0.125rem solid rgba(200, 162, 74, 0.55);
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  box-shadow: inset 0 0 0 0.0625rem rgba(200, 162, 74, 0.3), var(--ck-shadow);
+}
+
+/* ── Light overrides ──────────────────────────────────────────────────── */
+:root[data-mode="light"] message-head {
+  border-color: rgba(138, 106, 37, 0.4);
+  outline-color: rgba(138, 106, 37, 0.16);
+  box-shadow: inset 0 0 0 0.0625rem rgba(255, 255, 255, 0.4), var(--ck-shadow);
+  background-image: linear-gradient(180deg, rgba(138, 106, 37, 0.08), transparent 55%);
+}
+
+:root[data-mode="light"] message-head::before,
+:root[data-mode="light"] message-head::after {
+  border-color: rgba(138, 106, 37, 0.55);
+}
+
+:root[data-mode="light"] message-body {
+  border-top-color: rgba(138, 106, 37, 0.32);
+  background-image:
+    var(--ck-grain, none),
+    repeating-linear-gradient(72deg,
+      transparent 0, transparent 2.2rem,
+      rgba(110, 82, 22, 0.08) 2.2rem, rgba(110, 82, 22, 0.08) 2.26rem,
+      transparent 2.26rem, transparent 4.6rem),
+    radial-gradient(120% 80% at 50% 120%, rgba(138, 106, 37, 0.08), transparent 60%);
+}
+
+:root[data-mode="light"] message-body::before {
+  opacity: 0.22;
+}
+
+:root[data-mode="light"] username {
+  text-shadow: 0 0.0625rem 0 rgba(255, 255, 255, 0.5), 0 0 0.3rem rgba(138, 106, 37, 0.2);
+}
+
+:root[data-mode="light"] icon-container {
+  box-shadow:
+    0 0 0 0.0625rem rgba(138, 106, 37, 0.45),
+    inset 0 0 0 0.125rem rgba(255, 255, 255, 0.4);
+}
+
+:root[data-mode="light"] platform-info,
+:root[data-mode="light"] user-rank-container,
+:root[data-mode="light"] donation-container,
+:root[data-mode="light"] badge-container {
+  box-shadow: inset 0 0 0 0.0625rem rgba(138, 106, 37, 0.2);
+}
+
+:root[data-mode="light"] command {
+  border-left-color: rgba(138, 106, 37, 0.5);
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────── */
+@keyframes ck-ash-drift {
+  0% { transform: translateY(0.4rem); opacity: 0; }
+  15% { opacity: 0.35; }
+  85% { opacity: 0.35; }
+  100% { transform: translateY(calc(var(--ck-oy, 0rem) * 8 - 0.8rem)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  message-body::before {
+    animation: none !important;
+  }
+  chat-message {
+    rotate: 0deg !important;
+  }
+  message-body {
+    transform: none !important;
+  }
+  message-container {
+    translate: 0 0 !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 3.1s;
+  --ck-aged-transform: translateY(-0.9rem) rotate(var(--ck-rot, 0deg)) scale(0.95);
+  --ck-aged-filter: blur(0.2rem) sepia(0.3);
+}
+
+message-head {
+  border-left: 0.1875rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 60%, rgba(200, 162, 74, 0.55));
+}
+tail-container {
+  background-color: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 45%, var(--ck-mix-bg));
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 60%, rgba(200, 162, 74, 0.55));
+  outline-offset: -0.125rem;
+}

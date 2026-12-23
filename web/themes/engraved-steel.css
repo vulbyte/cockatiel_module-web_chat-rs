@@ -1,0 +1,293 @@
+/* engraved-steel — brushed steel plates, beveled edges, rivets and etched
+ * lettering with a traveling specular sheen. Dark = gunmetal; light = brushed
+ * aluminium. */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'JetBrains Mono', var(--ck-font-fallback, monospace);
+  --ck-font-mono: 'Orbitron', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: monospace;
+
+  --ck-fg: #e2e8ef;
+  --ck-muted: rgba(210, 222, 235, 0.56);
+  --ck-accent: #a8c4dd;
+  --ck-accent-2: #e0a458;
+
+  --ck-border: #0c1015;
+  --ck-border-width: 0.125rem;
+  --ck-radius: 0.35rem;
+  --ck-radius-sm: 0.2rem;
+  --ck-shadow: 0.22rem 0.22rem 0 rgba(0, 0, 0, 0.55);
+
+  --ck-overlay-bg: rgba(16, 20, 26, 0.92);
+
+  --ck-head-bg: #2b333d;
+  --ck-head-fg: #e8eef5;
+  --ck-head-blend: normal;
+  --ck-body-bg: #212830;
+  --ck-body-fg: #dbe3ec;
+  --ck-name-fg: #f2f6fb;
+
+  --ck-platform-bg: #3a4553;
+  --ck-platform-fg: #d7e2ee;
+  --ck-badge-bg: #3a4553;
+  --ck-badge-fg: #e8eef5;
+  --ck-badge-panel-bg: #141a21;
+  --ck-rank-bg: #4d5a6a;
+  --ck-rank-fg: #ffffff;
+  --ck-rank-font: 'Orbitron', var(--ck-font-fallback, monospace);
+  --ck-donation-bg: #6b5a36;
+  --ck-donation-fg: #f4e7c8;
+  --ck-command-bg: #10151b;
+  --ck-command-fg: #b9c9d9;
+  --ck-flag-key: #a8c4dd;
+
+  --ck-avatar-radius: 0.25rem;
+  --ck-texture: none;
+
+  --st-hi: rgba(255, 255, 255, 0.22);
+  --st-lo: rgba(0, 0, 0, 0.5);
+  --st-brush: rgba(255, 255, 255, 0.05);
+  --st-sheen: rgba(200, 225, 255, 0.16);
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'JetBrains Mono', var(--ck-font-fallback, monospace);
+  --ck-font-mono: 'Orbitron', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: monospace;
+
+  --ck-fg: #1c242c;
+  --ck-muted: rgba(28, 36, 44, 0.6);
+  --ck-accent: #3a5a78;
+  --ck-accent-2: #8a5a1e;
+
+  --ck-border: #1a2129;
+  --ck-border-width: 0.125rem;
+  --ck-radius: 0.35rem;
+  --ck-radius-sm: 0.2rem;
+  --ck-shadow: 0.22rem 0.22rem 0 rgba(30, 40, 50, 0.35);
+
+  --ck-overlay-bg: rgba(235, 240, 244, 0.94);
+
+  --ck-head-bg: #d5dde3;
+  --ck-head-fg: #1c242c;
+  --ck-head-blend: normal;
+  --ck-body-bg: #e6ebef;
+  --ck-body-fg: #1c242c;
+  --ck-name-fg: #10202e;
+
+  --ck-platform-bg: #c2ccd4;
+  --ck-platform-fg: #1f3040;
+  --ck-badge-bg: #c2ccd4;
+  --ck-badge-fg: #1c242c;
+  --ck-badge-panel-bg: #aab6c0;
+  --ck-rank-bg: #8fa0b0;
+  --ck-rank-fg: #10202e;
+  --ck-rank-font: 'Orbitron', var(--ck-font-fallback, monospace);
+  --ck-donation-bg: #d8c18e;
+  --ck-donation-fg: #3a2c10;
+  --ck-command-bg: #cdd6dc;
+  --ck-command-fg: #233442;
+  --ck-flag-key: #3a5a78;
+
+  --ck-avatar-radius: 0.25rem;
+  --ck-texture: none;
+
+  --st-hi: rgba(255, 255, 255, 0.8);
+  --st-lo: rgba(0, 0, 0, 0.24);
+  --st-brush: rgba(0, 0, 0, 0.045);
+  --st-sheen: rgba(255, 255, 255, 0.6);
+}
+
+/* ── steel plates ───────────────────────────────────────────────────── */
+chat-message {
+  padding: 0.75rem 0.85rem;
+}
+
+message-head {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--ck-border);
+  border-radius: var(--ck-radius) var(--ck-radius) 0.15rem var(--ck-radius);
+  background-color: var(--ck-head-bg);
+  background-image:
+    repeating-linear-gradient(
+      92deg,
+      var(--st-brush) 0,
+      var(--st-brush) 0.06rem,
+      transparent 0.06rem,
+      transparent 0.18rem
+    ),
+    linear-gradient(180deg, var(--st-hi), transparent 24%, transparent 76%, var(--st-lo));
+  background-blend-mode: normal, normal;
+  box-shadow:
+    inset 0 0.09rem 0 var(--st-hi),
+    inset 0 -0.09rem 0 var(--st-lo),
+    var(--ck-shadow);
+  animation: st-breathe var(--ck-speed, 5s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+/* corner rivets */
+message-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 0.55rem 0.55rem, var(--st-hi) 0 0.085rem, var(--st-lo) 0.09rem 0.15rem, transparent 0.16rem),
+    radial-gradient(circle at calc(100% - 0.55rem) 0.55rem, var(--st-hi) 0 0.085rem, var(--st-lo) 0.09rem 0.15rem, transparent 0.16rem);
+}
+
+message-body {
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.3rem;
+  border-radius: 0.15rem var(--ck-radius) var(--ck-radius) var(--ck-radius);
+  background-color: var(--ck-body-bg);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      var(--st-brush) 0,
+      var(--st-brush) 0.05rem,
+      transparent 0.05rem,
+      transparent 0.16rem
+    ),
+    linear-gradient(180deg, var(--st-hi) 0, transparent 15%, transparent 85%, var(--st-lo) 100%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.04), transparent 55%);
+  background-position: calc(var(--ck-pattern, 0) * 0.14rem) 0, 0 0, 0 0;
+  box-shadow:
+    inset 0 0.08rem 0 var(--st-hi),
+    inset 0 -0.08rem 0 var(--st-lo),
+    var(--ck-shadow);
+  color: var(--ck-body-fg);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+/* traveling specular highlight: a narrow band swept fully across the plate
+ * (enters and exits completely offscreen so start/end are identical). */
+message-body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 60%;
+  pointer-events: none;
+  background-image: linear-gradient(
+    105deg,
+    transparent 0 42%,
+    var(--st-sheen) 50%,
+    transparent 58%
+  );
+  opacity: 0.75;
+  transform: translateX(-180%);
+  animation: st-sheen calc(var(--ck-speed, 5s) * 1.5) linear var(--ck-delay, 0s) infinite;
+}
+
+tail-container {
+  background-color: var(--ck-head-bg-actual, var(--ck-head-bg));
+  background-image:
+    repeating-linear-gradient(
+      92deg,
+      var(--st-brush) 0,
+      var(--st-brush) 0.06rem,
+      transparent 0.06rem,
+      transparent 0.18rem
+    ),
+    linear-gradient(180deg, var(--st-hi), transparent 24%, transparent 76%, var(--st-lo));
+  background-blend-mode: normal, normal;
+}
+
+/* ── etched type + beveled trim ─────────────────────────────────────── */
+username {
+  font-family: 'Orbitron', var(--ck-font-fallback, monospace);
+  font-weight: 700;
+  letter-spacing: 0.05rem;
+  text-transform: uppercase;
+  text-shadow:
+    0 0.0625rem 0 rgba(255, 255, 255, 0.22),
+    0 -0.0625rem 0 rgba(0, 0, 0, 0.55);
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container,
+badge-container {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: 0.2rem;
+  box-shadow:
+    inset 0 0.0625rem 0 var(--st-hi),
+    inset 0 -0.0625rem 0 var(--st-lo),
+    0.12rem 0.12rem 0 rgba(0, 0, 0, 0.35);
+}
+
+badge-container {
+  background: var(--ck-badge-panel-bg);
+}
+
+command {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: 0.15rem;
+  box-shadow:
+    inset 0 0.0625rem 0 var(--st-hi),
+    inset 0 -0.0625rem 0 rgba(0, 0, 0, 0.45);
+}
+
+icon-container {
+  border: 0.125rem solid var(--ck-border);
+  box-shadow:
+    inset 0 0.08rem 0 var(--st-hi),
+    inset 0 -0.08rem 0 var(--st-lo),
+    0.16rem 0.16rem 0 rgba(0, 0, 0, 0.4);
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: var(--ck-border-width) solid var(--ck-border);
+  box-shadow:
+    inset 0 0.0625rem 0 var(--st-hi),
+    var(--ck-shadow);
+}
+
+/* ── motion ─────────────────────────────────────────────────────────── */
+@keyframes st-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.05rem); }
+}
+
+@keyframes st-sheen {
+  0% { transform: translateX(-180%); }
+  100% { transform: translateX(280%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  message-head,
+  message-body::after,
+  message-container,
+  chat-message {
+    animation: none !important;
+    transition: none !important;
+  }
+  message-container {
+    translate: 0 0 !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 2.4s;
+  --ck-aged-transform: translateX(-0.6rem) scale(0.97);
+  --ck-aged-filter: blur(0.1rem) grayscale(0.3);
+}
+
+message-head {
+  border-left: 0.2rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 60%, var(--st-hi));
+}
+tail-container {
+  background-color: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 45%, var(--ck-mix-bg));
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 60%, var(--st-hi));
+  outline-offset: -0.125rem;
+}

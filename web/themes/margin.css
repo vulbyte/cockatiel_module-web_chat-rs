@@ -1,0 +1,275 @@
+/* margin — doodle sketchbook: wobbly hand-drawn borders, grid paper,
+ * sticky-note headers, scribble underlines and pencil shading. */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Patrick Hand', var(--ck-font-fallback, cursive);
+  --ck-font-mono: 'Patrick Hand', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: cursive;
+
+  --ck-fg: #e9e6f0;
+  --ck-muted: rgba(233, 230, 240, 0.6);
+  --ck-accent: #8fd6a0;
+  --ck-accent-2: #ff9bb0;
+
+  --ck-border: #8a83a0;
+  --ck-border-width: 0.125rem;
+  --ck-radius: 1rem;
+  --ck-radius-sm: 0.5rem;
+  --ck-shadow: none;
+
+  --ck-overlay-bg: rgba(40, 37, 52, 0.9);
+
+  --ck-head-bg: #4a4160;
+  --ck-head-fg: #fdf6d8;
+  --ck-head-blend: normal;
+  --ck-body-bg: #322e42;
+  --ck-body-fg: #ece8f5;
+  --ck-name-fg: #ffe08a;
+
+  --ck-platform-bg: #3d3752;
+  --ck-platform-fg: #cfe8d4;
+  --ck-badge-bg: #3d3752;
+  --ck-badge-fg: #ece8f5;
+  --ck-badge-panel-bg: #2a2638;
+  --ck-rank-bg: #5b4a86;
+  --ck-rank-fg: #fdf6d8;
+  --ck-rank-font: 'Comic Neue', var(--ck-font-fallback, cursive);
+  --ck-donation-bg: #8a6d3a;
+  --ck-donation-fg: #fff4d6;
+  --ck-command-bg: #262233;
+  --ck-command-fg: #a9e6bd;
+  --ck-flag-key: #ffd166;
+
+  --ck-avatar-radius: 0.85rem;
+  --ck-texture: none;
+
+  --mg-grid: rgba(255, 255, 255, 0.07);
+  --mg-rule: rgba(255, 255, 255, 0.03);
+  --mg-pencil: rgba(0, 0, 0, 0.28);
+  --mg-note: #4a4160;
+  --mg-felt: #6f6a62;
+  --mg-felt-ink: #d4cec2;
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'Patrick Hand', var(--ck-font-fallback, cursive);
+  --ck-font-mono: 'Patrick Hand', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: cursive;
+
+  --ck-fg: #33302b;
+  --ck-muted: rgba(51, 48, 43, 0.55);
+  --ck-accent: #3f9a63;
+  --ck-accent-2: #d1495b;
+
+  --ck-border: #9a9384;
+  --ck-border-width: 0.125rem;
+  --ck-radius: 1rem;
+  --ck-radius-sm: 0.5rem;
+  --ck-shadow: none;
+
+  --ck-overlay-bg: rgba(255, 253, 246, 0.92);
+
+  --ck-head-bg: #fff3a8;
+  --ck-head-fg: #4a3f1e;
+  --ck-head-blend: normal;
+  --ck-body-bg: #fdfbf2;
+  --ck-body-fg: #33302b;
+  --ck-name-fg: #b0651b;
+
+  --ck-platform-bg: #eef0ff;
+  --ck-platform-fg: #4b5a9e;
+  --ck-badge-bg: #eef0ff;
+  --ck-badge-fg: #33302b;
+  --ck-badge-panel-bg: #f1eede;
+  --ck-rank-bg: #dfe6ff;
+  --ck-rank-fg: #3b4a86;
+  --ck-rank-font: 'Comic Neue', var(--ck-font-fallback, cursive);
+  --ck-donation-bg: #ffe9a8;
+  --ck-donation-fg: #6a4a10;
+  --ck-command-bg: #f0eddf;
+  --ck-command-fg: #3a5a3f;
+  --ck-flag-key: #b0651b;
+
+  --ck-avatar-radius: 0.85rem;
+  --ck-texture: none;
+
+  --mg-grid: rgba(90, 130, 200, 0.15);
+  --mg-rule: rgba(90, 130, 200, 0.06);
+  --mg-pencil: rgba(60, 55, 45, 0.18);
+  --mg-note: #fff3a8;
+  --mg-felt: #e4ddcf;
+  --mg-felt-ink: #5a5348;
+}
+
+/* ── hand-drawn panels ──────────────────────────────────────────────── */
+chat-message {
+  padding: 0.85rem 1.15rem;
+  --mg-user-soft: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 45%, var(--mg-felt));
+  --mg-user-bg: color-mix(in oklab, var(--mg-user-soft) 38%, var(--ck-mix-bg));
+  --mg-user-border: color-mix(in oklab, var(--mg-user-soft) 58%, var(--mg-felt-ink));
+  --mg-user-text: color-mix(in oklab, var(--ck-mix-fg) 84%, var(--mg-user-soft));
+  --ck-border: var(--mg-user-border);
+}
+
+message-head,
+chat-message[data-head-color="1"] message-head {
+  position: relative;
+  border-radius: 1.1rem 0.55rem 1.2rem 0.7rem;
+  border-style: solid;
+  border-color: var(--mg-user-border);
+  transform: rotate(calc(var(--ck-rot, 0deg) * 0.35));
+  background-color: var(--mg-user-bg);
+  color: var(--mg-user-text);
+  background-image:
+    linear-gradient(135deg, var(--mg-pencil), transparent 45%),
+    var(--ck-grain);
+  background-blend-mode: soft-light, soft-light;
+  box-shadow:
+    inset 0 0 0 0.125rem rgba(255, 255, 255, 0.08),
+    0.2rem 0.25rem 0.5rem rgba(0, 0, 0, 0.18);
+}
+
+message-body {
+  position: relative;
+  border-style: dashed;
+  border-color: var(--mg-user-border);
+  border-radius: 0.7rem 1.25rem 0.65rem 1.15rem;
+  translate: var(--ck-ox, 0rem) var(--ck-oy, 0rem);
+  background-color: var(--mg-user-bg);
+  color: var(--mg-user-text);
+  background-image:
+    linear-gradient(to right, var(--mg-grid) 0.0625rem, transparent 0.0625rem),
+    linear-gradient(to bottom, var(--mg-grid) 0.0625rem, transparent 0.0625rem),
+    linear-gradient(135deg, var(--mg-pencil), transparent 40%),
+    var(--ck-grain);
+  background-size: 1rem 1rem, 1rem 1rem, 100% 100%, auto;
+  background-blend-mode: multiply, multiply, soft-light, soft-light;
+  box-shadow: 0.2rem 0.25rem 0.5rem rgba(0, 0, 0, 0.14);
+}
+
+/* Tail shares the bubble's paper/grid/pencil layers so it blends in. */
+tail-container {
+  background-color: var(--mg-user-bg);
+  background-image:
+    linear-gradient(to right, var(--mg-grid) 0.0625rem, transparent 0.0625rem),
+    linear-gradient(to bottom, var(--mg-grid) 0.0625rem, transparent 0.0625rem),
+    linear-gradient(135deg, var(--mg-pencil), transparent 40%),
+    var(--ck-grain);
+  background-size: 1rem 1rem, 1rem 1rem, 100% 100%, auto;
+  background-blend-mode: multiply, multiply, soft-light, soft-light;
+}
+
+/* little torn-tape accent on the sticky note — seeded left/right per user,
+   with zigzag cut ends so it reads as tape rather than a plain rectangle */
+message-head::after {
+  content: "";
+  position: absolute;
+  top: -0.45rem;
+  left: calc(6% + var(--ck-hue, 28) * 0.2%);
+  width: calc(1.6rem + var(--ck-noise, 0.5) * 2.4rem);
+  height: 0.75rem;
+  background: rgba(255, 255, 255, 0.34);
+  clip-path: polygon(
+    0 0, 6% 22%, 0 46%, 7% 70%, 2% 100%,
+    94% 100%, 100% 72%, 93% 50%, 100% 26%, 94% 0
+  );
+  transform: rotate(calc(var(--ck-rot, 0deg) + 2deg));
+}
+
+/* ── scribbly type ──────────────────────────────────────────────────── */
+username {
+  font-family: 'Comic Neue', var(--ck-font-fallback, cursive);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--mg-user-text);
+  text-decoration: underline wavy var(--mg-user-border);
+  text-underline-offset: 0.25rem;
+  text-decoration-thickness: 0.09375rem;
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  font-family: 'Comic Neue', var(--ck-font-fallback, cursive);
+  font-size: 0.8rem;
+  border: 0.125rem solid var(--ck-border);
+  border-radius: 0.7rem 0.45rem 0.75rem 0.5rem;
+  box-shadow: 0.1rem 0.12rem 0 rgba(0, 0, 0, 0.14);
+}
+
+user-score-container,
+merit-container {
+  font-family: 'Comic Neue', var(--ck-font-fallback, cursive);
+  font-size: 1.1rem;
+}
+
+command {
+  border: 0.125rem dashed var(--ck-border);
+  border-radius: 0.6rem 0.9rem 0.55rem 0.85rem;
+  background-image: linear-gradient(135deg, var(--mg-pencil), transparent 50%);
+  font-size: 1rem;
+}
+
+badge-container {
+  border: 0.125rem dashed var(--ck-border);
+  border-radius: 0.8rem 0.5rem 0.9rem 0.55rem;
+}
+
+icon-container {
+  border: 0.125rem solid var(--ck-border);
+  box-shadow: 0.12rem 0.15rem 0 rgba(0, 0, 0, 0.16);
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.125rem solid var(--ck-border);
+  border-radius: 0.8rem 0.55rem 0.9rem 0.6rem;
+  box-shadow: 0.15rem 0.2rem 0 rgba(0, 0, 0, 0.18);
+}
+
+/* gentle hand-drawn sway, seeded per user */
+message-container {
+  animation: mg-sway var(--ck-speed, 4s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+@keyframes mg-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(calc(var(--ck-rot, 0deg) * 0.15)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  message-head,
+  message-body,
+  message-container,
+  chat-message {
+    transform: none !important;
+    translate: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 2.2s;
+  --ck-aged-transform: rotate(calc(var(--ck-rot, 0deg) * 3)) translateY(-0.5rem);
+  --ck-aged-filter: blur(0.1rem);
+}
+
+chat-message {
+  --mg-accent: color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp, var(--ck-user-color, var(--ck-accent)))) 55%, var(--mg-felt));
+}
+username {
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--mg-accent);
+  text-decoration-thickness: 0.09rem;
+  text-underline-offset: 0.18rem;
+}
+tail-container {
+  outline: 0.125rem solid var(--mg-accent);
+  outline-offset: -0.125rem;
+}

@@ -1,0 +1,360 @@
+/* cryo-terminal — Alien Isolation-inspired old CRT terminal.
+ * Monochrome phosphor, scanline sweep and flicker, blocky terminal panels,
+ * boot cursor, vignette, screen curvature illusion and a datastream backdrop.
+ * Dark = deep-space phosphor-green CRT; light = washed-out green "lost signal" CRT. */
+
+/* ── Dark (fallback + explicit dark) ─────────────────────────────────── */
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'VT323', var(--ck-font-fallback, monospace);
+  --ck-font-mono: 'IBM Plex Mono', var(--ck-font-fallback, monospace);
+
+  --ck-fg: #b8ffcf;
+  --ck-muted: rgba(142, 255, 170, 0.72);
+  --ck-accent: #4dff88;
+  --ck-accent-2: #ff5a5a;
+
+  --ck-border: rgba(77, 255, 136, 0.4);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.4rem;
+  --ck-radius-sm: 0.2rem;
+  --ck-shadow: 0 0.5rem 1.2rem rgba(0, 0, 0, 0.6);
+
+  --ck-overlay-bg: rgba(3, 12, 6, 0.92);
+
+  --ck-head-bg: #04130a;
+  --ck-head-fg: #c9ffd8;
+  --ck-head-blend: screen;
+  --ck-body-bg: #030b06;
+  --ck-body-fg: #b6ffc8;
+  --ck-name-fg: #d6ffe2;
+
+  --ck-platform-bg: #071a0e;
+  --ck-platform-fg: #63ff96;
+  --ck-badge-bg: #081d10;
+  --ck-badge-fg: #9dffb8;
+  --ck-badge-panel-bg: #010603;
+  --ck-rank-bg: #0f5a2e;
+  --ck-rank-fg: #c9ffd8;
+  --ck-rank-font: 'IBM Plex Mono', monospace;
+  --ck-donation-bg: #1e7a40;
+  --ck-donation-fg: #02140a;
+  --ck-command-bg: #07130b;
+  --ck-command-fg: #8affad;
+  --ck-flag-key: #4dff88;
+
+  --ck-avatar-radius: 0.2rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+
+  --ck-texture: none;
+  --ck-grain: none;
+}
+
+/* ── Light ───────────────────────────────────────────────────────────── */
+:root[data-mode="light"] {
+  --ck-font: 'VT323', var(--ck-font-fallback, monospace);
+  --ck-font-mono: 'IBM Plex Mono', var(--ck-font-fallback, monospace);
+
+  --ck-fg: #1b3320;
+  --ck-muted: rgba(27, 51, 32, 0.58);
+  --ck-accent: #1f6b2e;
+  --ck-accent-2: #8a3b18;
+
+  --ck-border: rgba(30, 70, 40, 0.4);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.4rem;
+  --ck-radius-sm: 0.2rem;
+  --ck-shadow: 0 0.4rem 1rem rgba(40, 60, 45, 0.2);
+
+  --ck-overlay-bg: rgba(214, 222, 210, 0.94);
+
+  --ck-head-bg: #b7c1b2;
+  --ck-head-fg: #163018;
+  --ck-head-blend: normal;
+  --ck-body-bg: #cfd6ca;
+  --ck-body-fg: #1b3320;
+  --ck-name-fg: #16401f;
+
+  --ck-platform-bg: #e2e7dd;
+  --ck-platform-fg: #1f5a2a;
+  --ck-badge-bg: #c2ccbd;
+  --ck-badge-fg: #17331d;
+  --ck-badge-panel-bg: #aab5a5;
+  --ck-rank-bg: #3a6a3a;
+  --ck-rank-fg: #eaf3e6;
+  --ck-rank-font: 'IBM Plex Mono', monospace;
+  --ck-donation-bg: #6e7a3a;
+  --ck-donation-fg: #f2f6ea;
+  --ck-command-bg: #bcc6b7;
+  --ck-command-fg: #17331d;
+  --ck-flag-key: #1f6b2e;
+
+  --ck-avatar-radius: 0.2rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+
+  --ck-texture: none;
+  --ck-grain: none;
+}
+
+/* ── Structure ───────────────────────────────────────────────────────── */
+chat-message {
+  padding: 0.45rem 0.5rem;
+  transform: skewX(var(--ck-skew, 0deg));
+  transform-origin: center left;
+}
+
+message-container {
+  filter: hue-rotate(calc(var(--ck-hue, 0) * 0.06deg));
+  animation: ck-crt-flicker var(--ck-speed, 5s) steps(2, end) var(--ck-delay, 0s) infinite;
+}
+
+message-head {
+  position: relative;
+  border-radius: 0.35rem 0.35rem 0.15rem 0;
+  background-image:
+    linear-gradient(90deg, rgba(77, 255, 136, 0.08), transparent 45%),
+    var(--ck-grain, none);
+  background-blend-mode: screen, overlay;
+  box-shadow:
+    inset 0 0 0.5rem rgba(77, 255, 136, 0.15),
+    inset 0 -0.0625rem 0 rgba(77, 255, 136, 0.35);
+}
+
+/* Blocky terminal panels with a curved-screen vignette. */
+message-body {
+  position: relative;
+  border-radius: 0.15rem 0.35rem 0.45rem 0.45rem;
+  background-color: var(--ck-body-bg);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(77, 255, 136, 0.04) 0,
+      rgba(77, 255, 136, 0.04) 0.0625rem,
+      transparent 0.0625rem,
+      transparent 1.1rem
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.25) 0,
+      rgba(0, 0, 0, 0.25) 0.0625rem,
+      transparent 0.0625rem,
+      transparent 0.19rem
+    ),
+    var(--ck-grain, none);
+  background-blend-mode: screen, multiply, overlay;
+  box-shadow:
+    inset 0 0 1.2rem rgba(77, 255, 136, 0.18),
+    inset 0 0 0.3rem rgba(77, 255, 136, 0.2),
+    inset 0 0 0 0.0625rem rgba(77, 255, 136, 0.18);
+  overflow: hidden;
+}
+
+/* CRT sweep band. */
+message-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0,
+    rgba(77, 255, 136, 0.1) 46%,
+    rgba(77, 255, 136, 0.18) 50%,
+    rgba(77, 255, 136, 0.1) 54%,
+    transparent 100%
+  );
+  background-size: 100% 2.2rem;
+  background-repeat: no-repeat;
+  opacity: 0.32;
+  animation: ck-crt-sweep var(--ck-speed, 4s) linear var(--ck-delay, 0s) infinite;
+}
+
+/* Soft vignette for the curved-glass feel, kept light enough for readable text. */
+message-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    130% 120% at 50% 50%,
+    transparent 60%,
+    rgba(0, 0, 0, 0.12) 100%
+  );
+  box-shadow: inset 0 0 0.6rem rgba(0, 0, 0, 0.18);
+}
+
+username {
+  text-shadow:
+    0 0 0.35rem rgba(77, 255, 136, 0.5),
+    0 0 0.05rem currentColor;
+  letter-spacing: 0.02rem;
+  position: relative;
+}
+
+message-parsed {
+  text-shadow:
+    0 0 0.05rem currentColor,
+    0 0 0.35rem rgba(77, 255, 136, 0.32);
+}
+
+user-score-container,
+merit-container {
+  font-size: 1.08rem;
+}
+
+user-score-label,
+merit-label {
+  font-weight: 500;
+}
+
+user-score-value,
+merit-display {
+  font-weight: 900;
+}
+
+platform-info {
+  border: 0.0625rem solid var(--ck-border);
+  box-shadow: inset 0 0 0.3rem rgba(77, 255, 136, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+}
+
+user-perms {
+  border: 0.0625rem solid var(--ck-border);
+  box-shadow: inset 0 0 0.25rem rgba(77, 255, 136, 0.2);
+  text-transform: uppercase;
+}
+
+user-rank-container {
+  border: 0.0625rem solid var(--ck-border);
+  box-shadow: inset 0 0 0.3rem rgba(77, 255, 136, 0.25);
+  text-transform: uppercase;
+}
+
+donation-container {
+  border: 0.0625rem solid var(--ck-border);
+  box-shadow: inset 0 0 0.3rem rgba(77, 255, 136, 0.25);
+  text-transform: uppercase;
+}
+
+badge-container {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: 0.15rem;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(77, 255, 136, 0.08) 0,
+    rgba(77, 255, 136, 0.08) 0.0625rem,
+    transparent 0.0625rem,
+    transparent 0.5rem
+  );
+  box-shadow: inset 0 0 0.4rem rgba(77, 255, 136, 0.2);
+}
+
+icon-container {
+  border: 0.0625rem solid var(--ck-border);
+  box-shadow: inset 0 0 0.3rem rgba(77, 255, 136, 0.25);
+}
+
+command {
+  border: 0.0625rem solid var(--ck-border);
+  box-shadow: inset 0 0 0.35rem rgba(77, 255, 136, 0.18);
+  text-transform: uppercase;
+}
+
+/* Chrome. */
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.0625rem solid var(--ck-border);
+  box-shadow: var(--ck-shadow);
+}
+#status {
+  text-transform: uppercase;
+  letter-spacing: 0.08rem;
+}
+#theme-bar,
+.ck-dropdown {
+  border-radius: 0.3rem;
+}
+
+/* Light-mode readability: softer scanlines/vignette, green-tinted grid. */
+:root[data-mode="light"] message-body {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(30, 70, 40, 0.05) 0,
+      rgba(30, 70, 40, 0.05) 0.0625rem,
+      transparent 0.0625rem,
+      transparent 1.1rem
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.08) 0,
+      rgba(0, 0, 0, 0.08) 0.0625rem,
+      transparent 0.0625rem,
+      transparent 0.19rem
+    ),
+    var(--ck-grain, none);
+}
+
+:root[data-mode="light"] message-body::before {
+  opacity: 0.35;
+}
+
+:root[data-mode="light"] message-body::after {
+  background: radial-gradient(
+    130% 120% at 50% 50%,
+    transparent 64%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  box-shadow: inset 0 0 0.5rem rgba(0, 0, 0, 0.14);
+}
+
+:root[data-mode="light"] message-parsed {
+  text-shadow: 0 0 0.05rem rgba(27, 51, 32, 0.35);
+}
+
+@keyframes ck-crt-sweep {
+  /* Start fully above the panel and finish fully below it so the reset is invisible. */
+  0% { background-position: 0 -2.2rem; }
+  100% { background-position: 0 calc(100% + 2.2rem); }
+}
+
+@keyframes ck-crt-flicker {
+  0%, 100% { opacity: 1; }
+  47% { opacity: 1; }
+  48% { opacity: 0.92; }
+  49% { opacity: 1; }
+  72% { opacity: 1; }
+  73% { opacity: 0.95; }
+  74% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  chat-message,
+  message-container,
+  message-body::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  message-body::before {
+    opacity: 0.22;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 1.4s;
+  --ck-aged-transform: scaleY(0.03) scaleX(1.04);
+  --ck-aged-filter: brightness(1.8) blur(0.1rem);
+}
+
+message-head {
+  border-left: 0.2rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 60%, #4dff88);
+}
+tail-container {
+  background-color: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 45%, var(--ck-mix-bg));
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 60%, #4dff88);
+  outline-offset: -0.125rem;
+}

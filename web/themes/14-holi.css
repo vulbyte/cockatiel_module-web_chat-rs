@@ -1,0 +1,394 @@
+/* 14-holi — Holi, the festival of colours.
+ * Gulal powder clouds and smears seeded per message, pichkari droplets and
+ * playful bright pinks/yellows/cyans/magentas/greens. Text sits on a safe
+ * panel with a soft shadow. Dark = vivid night play; light = pastel powder day. */
+
+/* ── Dark (fallback + explicit dark) ─────────────────────────────────── */
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Nunito', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Patrick Hand', var(--ck-font-fallback, cursive);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #fff6ec;
+  --ck-muted: rgba(255, 246, 236, 0.68);
+  --ck-accent: #ff4fa3;
+  --ck-accent-2: #ffd23f;
+
+  --ck-border: rgba(255, 255, 255, 0.26);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 1rem;
+  --ck-radius-sm: 0.5rem;
+  --ck-shadow: 0 0.25rem 0.6rem rgba(8, 2, 20, 0.5);
+
+  --ck-overlay-bg: rgba(24, 12, 42, 0.92);
+
+  --ck-head-bg: #2c144d;
+  --ck-head-fg: #fff7ef;
+  --ck-head-blend: normal;
+  --ck-body-bg: #1c1133;
+  --ck-body-fg: #fff7ef;
+  --ck-name-fg: #ff9ed2;
+
+  --ck-platform-bg: #fff7ef;
+  --ck-platform-fg: #b0176b;
+  --ck-badge-bg: #4a1f6e;
+  --ck-badge-fg: #fff7ef;
+  --ck-badge-panel-bg: rgba(255, 255, 255, 0.1);
+  --ck-rank-bg: #ff4fa3;
+  --ck-rank-fg: #1a0d2e;
+  --ck-rank-font: 'Bungee', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #ffd23f;
+  --ck-donation-fg: #2a1400;
+  --ck-command-bg: #120a24;
+  --ck-command-fg: #ffe9a8;
+  --ck-flag-key: #7cf0ff;
+
+  --ck-avatar-radius: 100%;
+  --ck-texture: none;
+  --ck-grain: none;
+  --ck-mix-bg: #000000;
+  --ck-mix-fg: #ffffff;
+
+  --hl-pink: #ff4fa3;
+  --hl-yellow: #ffd23f;
+  --hl-cyan: #27d3e0;
+  --hl-magenta: #c23bff;
+  --hl-green: #4fe07a;
+  --hl-orange: #ff8a3d;
+  --hl-dot: rgba(255, 255, 255, 0.14);
+  --hl-smear-pct: 22%;
+  --hl-panel: rgba(18, 10, 34, 0.42);
+  --hl-text-shadow: 0 0.06rem 0.2rem rgba(8, 2, 20, 0.7);
+  --hl-seed-h: calc(var(--ck-msg-hue, 320) * 1deg);
+  --hl-seed: hsl(var(--hl-seed-h) 88% 62%);
+}
+
+/* ── Light ───────────────────────────────────────────────────────────── */
+:root[data-mode="light"] {
+  --ck-font: 'Nunito', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Patrick Hand', var(--ck-font-fallback, cursive);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #241733;
+  --ck-muted: rgba(36, 23, 51, 0.62);
+  --ck-accent: #b5177a;
+  --ck-accent-2: #d97000;
+
+  --ck-border: rgba(120, 60, 160, 0.22);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 1rem;
+  --ck-radius-sm: 0.5rem;
+  --ck-shadow: 0 0.2rem 0.5rem rgba(90, 40, 120, 0.16);
+
+  --ck-overlay-bg: rgba(255, 250, 255, 0.94);
+
+  --ck-head-bg: #f3d9ff;
+  --ck-head-fg: #241733;
+  --ck-head-blend: normal;
+  --ck-body-bg: #fffaf5;
+  --ck-body-fg: #241733;
+  --ck-name-fg: #7a1b6a;
+
+  --ck-platform-bg: #ffffff;
+  --ck-platform-fg: #8a1c7a;
+  --ck-badge-bg: #f0d9ff;
+  --ck-badge-fg: #2a1738;
+  --ck-badge-panel-bg: #e7ccf7;
+  --ck-rank-bg: #c2188a;
+  --ck-rank-fg: #ffffff;
+  --ck-rank-font: 'Bungee', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #ffcf33;
+  --ck-donation-fg: #3a2500;
+  --ck-command-bg: #fbe6c8;
+  --ck-command-fg: #4a2410;
+  --ck-flag-key: #0a8c9c;
+
+  --ck-avatar-radius: 100%;
+  --ck-texture: none;
+  --ck-grain: none;
+  --ck-mix-bg: #ffffff;
+  --ck-mix-fg: #000000;
+
+  --hl-pink: #ff7ac2;
+  --hl-yellow: #ffe066;
+  --hl-cyan: #5fd8e8;
+  --hl-magenta: #c77dff;
+  --hl-green: #7be495;
+  --hl-orange: #ffb066;
+  --hl-dot: rgba(90, 40, 130, 0.12);
+  --hl-smear-pct: 18%;
+  --hl-panel: rgba(255, 255, 255, 0.5);
+  --hl-text-shadow: 0 0.04rem 0.12rem rgba(255, 255, 255, 0.7);
+  --hl-seed-h: calc(var(--ck-msg-hue, 320) * 1deg);
+  --hl-seed: hsl(var(--hl-seed-h) 85% 58%);
+}
+
+/* ── Playful powder-splashed card ────────────────────────────────────── */
+chat-message {
+  padding: 0.55rem 0.75rem;
+  --hl-angle: 120deg;
+}
+
+/* Shape-seeded smear direction from data-msg-shape. */
+chat-message[data-msg-shape="0"] { --hl-angle: 115deg; }
+chat-message[data-msg-shape="1"] { --hl-angle: 138deg; }
+chat-message[data-msg-shape="2"] { --hl-angle: 96deg; }
+chat-message[data-msg-shape="3"] { --hl-angle: 158deg; }
+chat-message[data-msg-shape="4"] { --hl-angle: 128deg; }
+chat-message[data-msg-shape="5"] { --hl-angle: 108deg; }
+chat-message[data-msg-shape="6"] { --hl-angle: 146deg; }
+chat-message[data-msg-shape="7"] { --hl-angle: 102deg; }
+
+message-container {
+  animation: hl-float var(--ck-speed, 5.5s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+/* Header: multi-colour gulal cloud, backed by a readable tinted panel. */
+message-head {
+  position: relative;
+  border-radius: 1rem 1rem 0.35rem 0.35rem;
+  border-left: 0.24rem solid var(--hl-pink);
+  background-color: var(--ck-head-bg);
+  background-image:
+    linear-gradient(
+      118deg,
+      color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 18%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      circle at calc(8% + var(--ck-noise, 0.5) * 8%) 18%,
+      color-mix(in oklab, var(--hl-pink) 45%, transparent) 0,
+      transparent 38%
+    ),
+    radial-gradient(
+      circle at 92% 26%,
+      color-mix(in oklab, var(--hl-cyan) 40%, transparent) 0,
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 62% 120%,
+      color-mix(in oklab, var(--hl-yellow) 36%, transparent) 0,
+      transparent 46%
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 55%);
+  box-shadow:
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.18),
+    var(--ck-shadow);
+  text-shadow: var(--hl-text-shadow);
+}
+
+/* Pichkari droplet cluster in the header corner. */
+message-head::after {
+  content: "";
+  position: absolute;
+  top: 0.25rem;
+  right: 0.4rem;
+  width: 2.2rem;
+  height: 1.2rem;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 78% 30%, var(--hl-pink) 0 0.12rem, transparent 0.14rem),
+    radial-gradient(circle at 58% 58%, var(--hl-yellow) 0 0.09rem, transparent 0.11rem),
+    radial-gradient(circle at 88% 72%, var(--hl-cyan) 0 0.08rem, transparent 0.1rem),
+    radial-gradient(circle at 42% 26%, var(--hl-green) 0 0.07rem, transparent 0.09rem),
+    radial-gradient(circle at 66% 84%, var(--hl-magenta) 0 0.06rem, transparent 0.08rem);
+  opacity: 0.85;
+  animation: hl-droplet-drift var(--ck-speed, 5.5s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+/* Body: solid readable panel with seeded colour splashes at the edges. */
+message-body {
+  position: relative;
+  margin-top: 0.32rem;
+  border-radius: 0.35rem 1rem 1rem 1rem;
+  font-family: 'Comic Neue', 'Nunito', var(--ck-font-fallback, sans-serif);
+  font-size: 1.2rem;
+  line-height: 1.38;
+  text-shadow: var(--hl-text-shadow);
+  background-color: var(--ck-body-bg);
+  background-image:
+    radial-gradient(
+      circle at calc(8% + var(--ck-noise, 0.5) * 10%) 14%,
+      color-mix(in oklab, var(--hl-seed) var(--hl-smear-pct), transparent) 0,
+      transparent 30%
+    ),
+    radial-gradient(
+      ellipse at 96% 88%,
+      color-mix(in oklab, var(--hl-magenta) var(--hl-smear-pct), transparent) 0,
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at calc(18% + var(--ck-noise, 0.5) * 12%) 112%,
+      color-mix(in oklab, var(--hl-green) var(--hl-smear-pct), transparent) 0,
+      transparent 40%
+    ),
+    linear-gradient(
+      var(--hl-angle),
+      transparent 20%,
+      color-mix(in oklab, var(--hl-orange) var(--hl-smear-pct), transparent) 52%,
+      transparent 82%
+    ),
+    radial-gradient(circle, var(--hl-dot) 0 0.06rem, transparent 0.08rem);
+  background-size: auto, auto, auto, auto, 1.05rem 1.05rem;
+  background-position: 0 0, 0 0, 0 0, 0 0,
+    calc(var(--ck-noise, 0.5) * 1.05rem) calc(var(--ck-noise, 0.5) * 1.05rem);
+  box-shadow:
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.18),
+    inset 0 -0.08rem 0 rgba(0, 0, 0, 0.14),
+    var(--ck-shadow);
+  padding-top: 1rem;
+}
+
+/* Soft powder smear in the corner (seeded hue, low alpha, clear of text). */
+message-body::before {
+  content: "";
+  position: absolute;
+  top: 0.4rem;
+  right: 0.45rem;
+  width: 2.4rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 28% 45%,
+      color-mix(in oklab, var(--hl-seed) 42%, transparent) 0,
+      transparent 58%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in oklab, var(--hl-pink) 25%, transparent),
+      transparent 46%,
+      color-mix(in oklab, var(--hl-cyan) 25%, transparent)
+    );
+  opacity: 0.6;
+  filter: blur(0.08rem);
+}
+
+/* Pichkari splash blob / droplets at the bottom corner. */
+message-body::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  bottom: 0.4rem;
+  width: 1.4rem;
+  height: 0.6rem;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 12% 60%, var(--hl-cyan) 0 0.07rem, transparent 0.09rem),
+    radial-gradient(circle at 38% 30%, var(--hl-yellow) 0 0.08rem, transparent 0.1rem),
+    radial-gradient(circle at 62% 70%, var(--hl-pink) 0 0.06rem, transparent 0.08rem),
+    radial-gradient(circle at 84% 42%, var(--hl-green) 0 0.07rem, transparent 0.09rem);
+  opacity: 0.7;
+  animation: hl-splash-bob var(--ck-speed, 5.5s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+username {
+  font-family: 'Bungee', var(--ck-font-fallback, sans-serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0.02rem;
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: 0.5rem;
+  text-shadow: none;
+}
+
+user-rank-container {
+  letter-spacing: 0.02rem;
+}
+
+badge-container {
+  background-color: var(--ck-badge-panel-bg);
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: 0.5rem;
+}
+
+command {
+  border-left: 0.22rem solid var(--hl-cyan);
+  border-radius: 0.5rem;
+  background-image:
+    linear-gradient(
+      100deg,
+      color-mix(in oklab, var(--hl-yellow) 22%, transparent),
+      transparent 45%,
+      color-mix(in oklab, var(--hl-magenta) 22%, transparent)
+    );
+  font-family: 'Patrick Hand', var(--ck-font-fallback, cursive);
+  font-size: 1.05rem;
+  text-shadow: none;
+}
+
+icon-container {
+  border: 0.16rem solid color-mix(in oklab, var(--ck-user-color, var(--hl-pink)) 55%, var(--ck-mix-bg));
+  box-shadow: inset 0 0 0 0.12rem rgba(255, 255, 255, 0.2);
+}
+
+user-score-container,
+merit-container {
+  color: var(--ck-head-fg);
+}
+
+tail-container {
+  opacity: 0.8;
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-radius);
+  box-shadow: var(--ck-shadow);
+}
+
+/* ── Cheerful, seamless colour drift / float ─────────────────────────── */
+@keyframes hl-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-0.09rem) rotate(0.25deg); }
+}
+
+@keyframes hl-droplet-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.85; }
+  50% { transform: translate(-0.08rem, 0.08rem) scale(1.08); opacity: 0.6; }
+}
+
+@keyframes hl-splash-bob {
+  0%, 100% { transform: translate(0, 0); opacity: 0.7; }
+  50% { transform: translate(0.12rem, -0.06rem); opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  chat-message,
+  message-container,
+  message-head::after,
+  message-body::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  chat-message {
+    transform: none !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 2.4s;
+  --ck-aged-transform: translateY(-0.5rem) rotate(calc(var(--ck-rot, 0deg) * 2)) scale(0.95);
+  --ck-aged-filter: blur(0.1rem);
+}
+
+message-head {
+  border-left-color: color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 60%, var(--hl-pink));
+}
+username {
+  text-decoration: underline;
+  text-decoration-color: var(--ck-user-accent, var(--ck-user-color-comp));
+  text-decoration-thickness: 0.12rem;
+  text-underline-offset: 0.2rem;
+}

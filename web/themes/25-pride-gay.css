@@ -1,0 +1,218 @@
+/* 25-pride-gay — Gay pride flag, left-to-right gradient tilted per user uuid7. */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Nunito', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'IBM Plex Mono', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #ffffff;
+  --ck-muted: rgba(255, 255, 255, 0.72);
+  --ck-accent: #26CEAA;
+  --ck-accent-2: #5049CC;
+
+  --ck-border: rgba(255, 255, 255, 0.28);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.9rem;
+  --ck-radius-sm: 0.45rem;
+  --ck-shadow: 0 0.2rem 0.6rem rgba(0, 0, 0, 0.35);
+
+  --ck-overlay-bg: rgba(5, 5, 8, 0.9);
+
+  --ck-head-bg: #0b0b0f;
+  --ck-head-fg: #ffffff;
+  --ck-head-blend: normal;
+  --ck-body-bg: #000000;
+  --ck-body-fg: #ffffff;
+  --ck-name-fg: #ffffff;
+
+  --ck-platform-bg: rgba(0, 0, 0, 0.6);
+  --ck-platform-fg: #ffffff;
+  --ck-badge-bg: rgba(0, 0, 0, 0.6);
+  --ck-badge-fg: #ffffff;
+  --ck-badge-panel-bg: rgba(0, 0, 0, 0.55);
+  --ck-rank-bg: rgba(0, 0, 0, 0.55);
+  --ck-rank-fg: #ffffff;
+  --ck-rank-font: 'Nunito', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: rgba(0, 0, 0, 0.55);
+  --ck-donation-fg: #ffffff;
+  --ck-command-bg: #16161c;
+  --ck-command-fg: #f2f2f2;
+  --ck-flag-key: #26CEAA;
+
+  --ck-avatar-radius: 50%;
+  --ck-texture: none;
+
+  --pride-tile: 12rem;
+  --pride-stripes: linear-gradient(90deg, #078D70 0% 14.28%, #26CEAA 14.28% 28.57%, #98E8C1 28.57% 42.85%, #FFFFFF 42.85% 57.14%, #7BADE2 57.14% 71.42%, #5049CC 71.42% 85.71%, #3D1A78 85.71% 100%);
+  --pride-ink: #ffffff;
+  --pride-outline: rgba(0, 0, 0, 0.88);
+  --pride-body-border: rgba(255, 255, 255, 0.16);
+  --pride-command-border: rgba(255, 255, 255, 0.14);
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'Nunito', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'IBM Plex Mono', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #111111;
+  --ck-muted: rgba(17, 17, 17, 0.64);
+  --ck-accent: #0a6b5a;
+  --ck-accent-2: #2f2a8c;
+
+  --ck-border: rgba(0, 0, 0, 0.16);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.9rem;
+  --ck-radius-sm: 0.45rem;
+  --ck-shadow: 0 0.15rem 0.45rem rgba(0, 0, 0, 0.14);
+
+  --ck-overlay-bg: rgba(250, 250, 250, 0.94);
+
+  --ck-head-bg: #f4f4f4;
+  --ck-head-fg: #111111;
+  --ck-head-blend: normal;
+  --ck-body-bg: #ffffff;
+  --ck-body-fg: #111111;
+  --ck-name-fg: #111111;
+
+  --ck-platform-bg: rgba(255, 255, 255, 0.82);
+  --ck-platform-fg: #111111;
+  --ck-badge-bg: rgba(255, 255, 255, 0.82);
+  --ck-badge-fg: #111111;
+  --ck-badge-panel-bg: rgba(255, 255, 255, 0.75);
+  --ck-rank-bg: rgba(255, 255, 255, 0.75);
+  --ck-rank-fg: #111111;
+  --ck-rank-font: 'Nunito', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: rgba(255, 255, 255, 0.75);
+  --ck-donation-fg: #111111;
+  --ck-command-bg: #f0f0f2;
+  --ck-command-fg: #161616;
+  --ck-flag-key: #0a6b5a;
+
+  --ck-avatar-radius: 50%;
+  --ck-texture: none;
+
+  --pride-tile: 12rem;
+  --pride-stripes: linear-gradient(90deg, #078D70 0% 14.28%, #26CEAA 14.28% 28.57%, #98E8C1 28.57% 42.85%, #FFFFFF 42.85% 57.14%, #7BADE2 57.14% 71.42%, #5049CC 71.42% 85.71%, #3D1A78 85.71% 100%);
+  --pride-ink: #111111;
+  --pride-outline: rgba(255, 255, 255, 0.92);
+  --pride-body-border: rgba(0, 0, 0, 0.12);
+  --pride-command-border: rgba(0, 0, 0, 0.12);
+}
+
+chat-message {
+  padding: 0.7rem 1rem;
+}
+
+/* Header: pride flag as a left-to-right gradient, tilted via user uuid7 seed. */
+message-head {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--ck-radius);
+  background-color: #111111;
+  background-image: none;
+  overflow: hidden;
+  border: 0.0625rem solid rgba(255, 255, 255, 0.28);
+  box-shadow: var(--ck-shadow);
+  padding: 0.55rem 0.85rem;
+  margin-bottom: 0.25rem;
+}
+/* Flag stripes scroll slowly left to right, tilted per uuid7 seed. */
+message-head::before {
+  content: "";
+  position: absolute;
+  inset: -1rem -4rem;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--pride-stripes);
+  background-size: var(--pride-tile) 100%;
+  background-repeat: repeat-x;
+  transform: skewY(var(--ck-tilt, 0deg));
+  animation: pride-scroll 26s linear infinite;
+}
+
+message-head > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Body: plain white (light) / black (dark), no flag. */
+message-body {
+  position: relative;
+  border-radius: var(--ck-radius);
+  background-color: var(--ck-body-bg);
+  background-image: none;
+  color: var(--ck-body-fg);
+  border: 0.0625rem solid var(--pride-body-border);
+  box-shadow: var(--ck-shadow);
+  padding: 0.9rem 1rem;
+  line-height: 1.4;
+}
+
+username {
+  font-weight: 800;
+  color: var(--pride-ink);
+  text-shadow:
+    0.07rem 0.07rem 0 var(--pride-outline),
+    -0.07rem -0.07rem 0 var(--pride-outline),
+    0.07rem -0.07rem 0 var(--pride-outline),
+    -0.07rem 0.07rem 0 var(--pride-outline);
+}
+user-score-container,
+merit-container {
+  color: var(--pride-ink);
+  text-shadow:
+    0.055rem 0.055rem 0 var(--pride-outline),
+    -0.055rem -0.055rem 0 var(--pride-outline),
+    0.055rem -0.055rem 0 var(--pride-outline),
+    -0.055rem 0.055rem 0 var(--pride-outline);
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-radius-sm);
+}
+
+badge-container {
+  border-radius: var(--ck-radius-sm);
+}
+
+command {
+  border: 0.0625rem solid var(--pride-command-border);
+  border-radius: var(--ck-radius-sm);
+}
+
+icon-container {
+  border: 0.125rem solid var(--ck-user-color, var(--ck-accent));
+  box-sizing: border-box;
+}
+
+@keyframes pride-scroll {
+  from { background-position: 0 0; }
+  to { background-position: var(--pride-tile) 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  message-head::before,
+  message-container,
+  chat-message {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+username {
+  text-decoration: underline;
+  text-decoration-color: var(--ck-user-accent, var(--ck-user-color-comp));
+  text-decoration-thickness: 0.125rem;
+  text-underline-offset: 0.2rem;
+}
+tail-container {
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ck-mix-bg));
+  outline-offset: -0.125rem;
+}

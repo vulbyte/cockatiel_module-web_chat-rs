@@ -1,0 +1,329 @@
+/* ink-and-ember — The Hobbit-inspired ink on aged paper.
+ * Parchment gradients and fibre grain, sepia/umber ink, ink-wash blots,
+ * letterpress serifs, a hand-drawn rule under the name and a burned edge.
+ * Dark = candlelit dark parchment; light = sunlit cream page. */
+
+/* ── Dark (fallback + explicit dark) ─────────────────────────────────── */
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'IM Fell English', var(--ck-font-fallback, serif);
+  --ck-font-mono: 'EB Garamond', var(--ck-font-fallback, serif);
+
+  --ck-fg: #e9d6ae;
+  --ck-muted: rgba(233, 214, 174, 0.6);
+  --ck-accent: #d98a3a;
+  --ck-accent-2: #b3502c;
+
+  --ck-border: rgba(120, 82, 40, 0.5);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.3rem;
+  --ck-radius-sm: 0.2rem;
+  --ck-shadow:
+    0 0.2rem 0.5rem rgba(0, 0, 0, 0.45),
+    0 0.7rem 1.4rem rgba(0, 0, 0, 0.35);
+
+  --ck-overlay-bg: rgba(38, 28, 16, 0.9);
+
+  --ck-head-bg: #3a2b19;
+  --ck-head-fg: #f0dfba;
+  --ck-head-blend: normal;
+  --ck-body-bg: #2c2114;
+  --ck-body-fg: #ecd9b0;
+  --ck-name-fg: #f1d9a2;
+
+  --ck-platform-bg: #d9c293;
+  --ck-platform-fg: #5a3a1c;
+  --ck-badge-bg: #e3cb9a;
+  --ck-badge-fg: #3a2812;
+  --ck-badge-panel-bg: #4a3620;
+  --ck-rank-bg: #a5602a;
+  --ck-rank-fg: #f6e6c4;
+  --ck-rank-font: 'EB Garamond', serif;
+  --ck-donation-bg: #c9762f;
+  --ck-donation-fg: #241608;
+  --ck-command-bg: #1c1409;
+  --ck-command-fg: #e7cf9f;
+  --ck-flag-key: #d98a3a;
+
+  --ck-avatar-radius: 0.25rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+  --ck-texture: none;
+  --ck-grain: none;
+}
+
+/* ── Light ───────────────────────────────────────────────────────────── */
+:root[data-mode="light"] {
+  --ck-font: 'IM Fell English', var(--ck-font-fallback, serif);
+  --ck-font-mono: 'EB Garamond', var(--ck-font-fallback, serif);
+
+  --ck-fg: #3b2a18;
+  --ck-muted: rgba(59, 42, 24, 0.6);
+  --ck-accent: #9a5520;
+  --ck-accent-2: #7a2410;
+
+  --ck-border: rgba(110, 78, 42, 0.4);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.3rem;
+  --ck-radius-sm: 0.2rem;
+  --ck-shadow:
+    0 0.18rem 0.4rem rgba(90, 62, 30, 0.2),
+    0 0.6rem 1.2rem rgba(90, 62, 30, 0.15);
+
+  --ck-overlay-bg: rgba(246, 236, 210, 0.93);
+
+  --ck-head-bg: #e6d2a6;
+  --ck-head-fg: #4a3320;
+  --ck-head-blend: normal;
+  --ck-body-bg: #f4e8c9;
+  --ck-body-fg: #3b2a18;
+  --ck-name-fg: #432c16;
+
+  --ck-platform-bg: #fbf2da;
+  --ck-platform-fg: #6a3f1c;
+  --ck-badge-bg: #ecdcb6;
+  --ck-badge-fg: #3a2812;
+  --ck-badge-panel-bg: #d8c194;
+  --ck-rank-bg: #a5602a;
+  --ck-rank-fg: #f8ecd0;
+  --ck-rank-font: 'EB Garamond', serif;
+  --ck-donation-bg: #b8652a;
+  --ck-donation-fg: #fbf1d8;
+  --ck-command-bg: #3a2a18;
+  --ck-command-fg: #efe0bf;
+  --ck-flag-key: #8a4718;
+
+  --ck-avatar-radius: 0.25rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+  --ck-texture: none;
+  --ck-grain: none;
+}
+
+/* ── Structure ───────────────────────────────────────────────────────── */
+chat-message {
+  padding: 0.55rem 0.5rem;
+  transform: rotate(var(--ck-rot, 0deg));
+}
+
+message-container {
+  translate: var(--ck-ox, 0) var(--ck-oy, 0);
+}
+
+message-head {
+  position: relative;
+  border-radius: 0.3rem 0.3rem 0.35rem 0.1rem;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(232, 150, 48, 0.55) 0,
+      rgba(232, 150, 48, 0.32) 0.14rem,
+      transparent 0.42rem
+    ),
+    repeating-linear-gradient(
+      88deg,
+      rgba(90, 60, 30, 0.06) 0,
+      rgba(90, 60, 30, 0.06) 0.04rem,
+      transparent 0.04rem,
+      transparent 0.18rem
+    ),
+    var(--ck-grain, none);
+  background-blend-mode: normal, multiply, multiply;
+  box-shadow:
+    inset 0 0.0625rem 0 rgba(245, 176, 74, 0.55),
+    inset 0 -0.1rem 0 rgba(0, 0, 0, 0.2),
+    0 0.12rem 0.3rem rgba(0, 0, 0, 0.2);
+}
+
+message-body {
+  position: relative;
+  border-radius: 0.25rem 0.3rem 0.35rem 0.35rem;
+  background-color: var(--ck-body-bg);
+  background-image:
+    radial-gradient(35% 28% at 18% 26%, rgba(60, 38, 14, 0.16), transparent 70%),
+    radial-gradient(28% 22% at 82% 72%, rgba(60, 38, 14, 0.13), transparent 70%),
+    radial-gradient(22% 40% at 55% 12%, rgba(120, 80, 36, 0.1), transparent 75%),
+    var(--ck-grain, none);
+  background-blend-mode: multiply, multiply, multiply, multiply;
+  box-shadow:
+    inset 0 0 1.6rem rgba(90, 52, 16, 0.3),
+    inset 0 0 0.5rem rgba(60, 34, 10, 0.2),
+    var(--ck-shadow);
+  overflow: hidden;
+}
+
+/* Burned / ember edge vignette. */
+message-body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0.4rem rgba(120, 40, 10, 0.35),
+    inset 0 0 1.4rem rgba(60, 26, 6, 0.35);
+  background: radial-gradient(
+    140% 120% at 50% 50%,
+    transparent 60%,
+    rgba(60, 26, 6, 0.22) 100%
+  );
+}
+
+/* Subtle page curl at the lower-right corner. */
+message-body::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1.3rem;
+  height: 1.3rem;
+  background: linear-gradient(
+    135deg,
+    transparent 48%,
+    rgba(0, 0, 0, 0.16) 50%,
+    rgba(0, 0, 0, 0.1) 70%,
+    var(--ck-body-bg) 72%
+  );
+  box-shadow: -0.04rem -0.04rem 0.1rem rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+
+username {
+  font-weight: 700;
+  letter-spacing: 0.015rem;
+  text-shadow: 0 0.04rem 0 rgba(0, 0, 0, 0.3);
+  position: relative;
+  padding-bottom: 0.2rem;
+}
+
+/* Hand-drawn double rule beneath the name. */
+username::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.16rem;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      currentColor 0,
+      currentColor 0.18rem,
+      transparent 0.18rem,
+      transparent 0.28rem
+    );
+  opacity: 0.55;
+  transform: rotate(-0.4deg);
+}
+
+platform-info {
+  font-style: italic;
+  border-bottom: 0.0625rem solid currentColor;
+  font-size: 0.9rem;
+}
+
+user-perms {
+  border: 0.0625rem solid rgba(90, 60, 30, 0.4);
+  transform: rotate(calc(var(--ck-rot, 0deg) * -0.7));
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ck-head-fg);
+  text-shadow: 0 0.04rem 0.08rem rgba(0, 0, 0, 0.35);
+}
+
+user-rank-container {
+  font-style: italic;
+  box-shadow: inset 0 0 0.3rem rgba(0, 0, 0, 0.25);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ck-head-fg);
+  text-shadow: 0 0.04rem 0.08rem rgba(0, 0, 0, 0.35);
+}
+
+user-score-container,
+merit-container {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--ck-head-fg);
+}
+
+user-score-label,
+merit-label {
+  color: var(--ck-head-fg);
+  opacity: 0.85;
+}
+
+user-score-value,
+merit-display {
+  color: var(--ck-head-fg);
+  font-weight: 800;
+}
+
+donation-container {
+  font-style: italic;
+  box-shadow: inset 0 0 0.3rem rgba(0, 0, 0, 0.3);
+  font-size: 0.9rem;
+}
+
+badge-container {
+  border: 0.0625rem solid rgba(90, 60, 30, 0.4);
+  box-shadow: inset 0 0 0.4rem rgba(0, 0, 0, 0.18);
+}
+
+icon-container {
+  box-shadow: inset 0 0 0 0.0625rem rgba(255, 255, 255, 0.25), 0 0.1rem 0.25rem rgba(0, 0, 0, 0.25);
+}
+
+command {
+  border-left: 0.18rem solid var(--ck-accent);
+  border-radius: 0.1rem 0.3rem 0.1rem 0.3rem;
+  box-shadow: inset 0 0 0.4rem rgba(0, 0, 0, 0.25);
+}
+
+/* Chrome: wax and ink. */
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.0625rem solid var(--ck-border);
+  box-shadow: var(--ck-shadow);
+}
+#theme-bar,
+.ck-dropdown {
+  border-radius: 0.3rem 0.5rem 0.3rem 0.5rem;
+}
+
+/* Slow candle-flicker wash driven by the seeded timing. */
+@keyframes ck-candle {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 0.94; }
+  52% { opacity: 0.98; }
+}
+message-head {
+  animation: ck-candle var(--ck-speed, 5s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  chat-message,
+  message-container,
+  message-head {
+    animation: none !important;
+    transition: none !important;
+  }
+  chat-message {
+    transform: none !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 3s;
+  --ck-aged-transform: translateY(-0.3rem) rotate(calc(var(--ck-rot, 0deg) * 2)) scale(0.97);
+  --ck-aged-filter: blur(0.25rem) sepia(0.4);
+}
+
+message-head {
+  border-left: 0.2rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 60%, #e89630);
+}
+tail-container {
+  background-color: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 45%, var(--ck-mix-bg));
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 60%, #e89630);
+  outline-offset: -0.125rem;
+}

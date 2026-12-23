@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>cockatiel web-chat control</title>
+  <style>
+    :root {
+      --spacing-def: 1rem;
+      --spacing-xxl: calc(var(--spacing-def) * 8);
+      --spacing-xl: calc(var(--spacing-def) * 4);
+      --spacing-l: calc(var(--spacing-def) * 2);
+      --spacing-m: var(--spacing-def);
+      --spacing-s: calc(var(--spacing-def) / 2);
+      --spacing-xs: calc(var(--spacing-def) / 4);
+      --spacing-xxs: calc(var(--spacing-def) / 8);
+
+      --c-ok: #4ade80;
+      --c-bad: #f87171;
+      --c-accent: #9146FF;
+      --c-panel: rgba(0, 0, 0, 0.5);
+      --c-panel-border: rgba(255, 255, 255, 0.12);
+      --c-text: #fff;
+      --c-dim: rgba(255, 255, 255, 0.6);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 50% -10%, #2a1b3d 0%, #14111a 55%, #0d0b12 100%);
+      color: var(--c-text);
+      font-family: sans-serif;
+      font-size: 16px;
+    }
+
+    body {
+      padding: var(--spacing-l);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-l);
+      max-width: 48rem;
+      margin: 0 auto;
+    }
+
+    header { display: flex; flex-direction: column; gap: var(--spacing-s); }
+
+    h1 {
+      font-size: calc(var(--spacing-def) * 1.4);
+      margin: 0;
+      letter-spacing: 0.02em;
+    }
+
+    h2 {
+      font-size: var(--spacing-m);
+      margin: 0 0 var(--spacing-s);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--c-dim);
+      font-weight: 600;
+    }
+
+    #status-line {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xxs);
+      font-size: calc(var(--spacing-def) * 0.85);
+      color: var(--c-dim);
+    }
+
+    #status-dot {
+      width: calc(var(--spacing-def) * 0.55);
+      height: calc(var(--spacing-def) * 0.55);
+      border-radius: 100%;
+      background: #999;
+    }
+    #status-line.connected #status-dot { background: var(--c-ok); }
+    #status-line.disconnected #status-dot { background: var(--c-bad); }
+
+    #identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacing-xs);
+      font-size: var(--spacing-m);
+    }
+
+    #ident-platform {
+      background: var(--c-accent);
+      color: #fff;
+      border-radius: var(--spacing-l);
+      padding: 0 var(--spacing-xs);
+      height: var(--spacing-l);
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: calc(var(--spacing-def) * 0.75);
+    }
+
+    #ident-handle { font-weight: 600; }
+
+    .badge {
+      border-radius: var(--spacing-l);
+      background: #fff;
+      color: #000;
+      padding: 0 var(--spacing-xs);
+      height: var(--spacing-l);
+      display: inline-flex;
+      align-items: center;
+      font-size: calc(var(--spacing-def) * 0.7);
+      font-weight: 700;
+    }
+
+    .perm {
+      border-radius: var(--spacing-l);
+      padding: 0 var(--spacing-xs);
+      height: var(--spacing-l);
+      display: inline-flex;
+      align-items: center;
+      font-size: calc(var(--spacing-def) * 0.7);
+      font-weight: 700;
+      border: 1px solid var(--c-panel-border);
+    }
+    .perm.on { background: rgba(74, 222, 128, 0.15); color: var(--c-ok); }
+    .perm.off { background: rgba(248, 113, 113, 0.12); color: var(--c-bad); }
+
+    .panel {
+      background: var(--c-panel);
+      border: 1px solid var(--c-panel-border);
+      border-radius: var(--spacing-m);
+      padding: var(--spacing-m);
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-s);
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--spacing-xs);
+    }
+
+    button {
+      font-family: inherit;
+      font-size: var(--spacing-m);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--c-panel-border);
+      border-radius: var(--spacing-s);
+      padding: var(--spacing-xs) var(--spacing-m);
+      cursor: pointer;
+      height: calc(var(--spacing-def) * 2);
+    }
+    button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    input, select {
+      font-family: inherit;
+      font-size: var(--spacing-m);
+      color: #fff;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--c-panel-border);
+      border-radius: var(--spacing-s);
+      padding: var(--spacing-xs) var(--spacing-s);
+      height: calc(var(--spacing-def) * 2);
+    }
+    input::placeholder { color: rgba(255, 255, 255, 0.35); }
+    input:focus, select:focus { outline: 1px solid var(--c-accent); }
+
+    #send-text { flex: 1 1 12rem; min-width: 10rem; }
+    #mod-handle { flex: 1 1 10rem; min-width: 8rem; }
+
+    .hint { margin: 0; color: var(--c-dim); font-size: calc(var(--spacing-def) * 0.85); }
+
+    .result {
+      margin: 0;
+      padding: var(--spacing-xs) var(--spacing-s);
+      border-radius: var(--spacing-s);
+      font-size: calc(var(--spacing-def) * 0.85);
+    }
+    .result.ok { background: rgba(74, 222, 128, 0.15); color: var(--c-ok); }
+    .result.err { background: rgba(248, 113, 113, 0.15); color: var(--c-bad); }
+
+    #role-ladder {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+      gap: var(--spacing-xxs);
+      flex-wrap: wrap;
+    }
+    #role-ladder li {
+      flex: 1 1 auto;
+      text-align: center;
+      padding: var(--spacing-xs) var(--spacing-s);
+      border-radius: var(--spacing-s);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--c-dim);
+      font-size: calc(var(--spacing-def) * 0.8);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1px solid transparent;
+    }
+    #role-ladder li.reached { color: #fff; }
+    #role-ladder li.current {
+      background: var(--c-accent);
+      color: #fff;
+      border-color: #fff;
+      font-weight: 700;
+    }
+
+    #log {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xxs);
+      font-family: monospace;
+      font-size: calc(var(--spacing-def) * 0.8);
+      max-height: 12rem;
+      overflow-y: auto;
+      color: var(--c-dim);
+    }
+    #log .log-platform { color: var(--c-accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>cockatiel web-chat control</h1>
+    <div id="status-line">
+      <span id="status-dot"></span>
+      <span id="status-text">disconnected</span>
+    </div>
+    <div id="identity" hidden>
+      <span id="ident-platform"></span>
+      <span id="ident-handle"></span>
+      <span id="ident-badges"></span>
+      <span id="perm-send" class="perm"></span>
+      <span id="perm-mod" class="perm"></span>
+    </div>
+  </header>
+
+  <section class="panel">
+    <h2>Login</h2>
+    <div class="row">
+      <button data-platform="twitch">Log in with Twitch</button>
+      <button data-platform="kick">Log in with Kick</button>
+      <button data-platform="youtube">Log in with YouTube</button>
+      <button id="logout-btn" disabled>Log out</button>
+    </div>
+    <p id="login-hint" class="hint" hidden>Complete login in the popup; this page updates automatically.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Role</h2>
+    <ol id="role-ladder">
+      <li data-level="user">user</li>
+      <li data-level="sponsor">sponsor</li>
+      <li data-level="mod">mod</li>
+      <li data-level="admin">admin</li>
+      <li data-level="owner">owner</li>
+    </ol>
+  </section>
+
+  <section class="panel">
+    <h2>Send</h2>
+    <div class="row">
+      <select id="send-platform">
+        <option value="twitch">twitch</option>
+        <option value="kick">kick</option>
+        <option value="youtube">youtube</option>
+        <option value="all">all</option>
+      </select>
+      <input id="send-text" placeholder="message&hellip;" autocomplete="off">
+      <button id="send-btn" disabled>Send</button>
+    </div>
+    <p id="send-result" class="result" hidden></p>
+  </section>
+
+  <section class="panel">
+    <h2>Mod actions</h2>
+    <div class="row">
+      <select id="mod-platform">
+        <option value="twitch">twitch</option>
+        <option value="kick">kick</option>
+        <option value="youtube">youtube</option>
+      </select>
+      <input id="mod-handle" placeholder="handle" autocomplete="off">
+      <input id="mod-uuid" placeholder="uuid7 (optional)" autocomplete="off">
+      <input id="mod-duration" type="number" min="0" step="1" placeholder="timeout secs" title="used only for Timeout">
+    </div>
+    <div class="row">
+      <button data-action="mod_merit">Merit</button>
+      <button data-action="mod_demerit">Demerit</button>
+      <button data-action="mod_timeout">Timeout</button>
+      <button data-action="mod_kick">Kick</button>
+      <button data-action="mod_ban">Ban</button>
+    </div>
+    <p id="mod-result" class="result" hidden></p>
+  </section>
+
+  <section class="panel">
+    <h2>Live log</h2>
+    <div id="log"></div>
+  </section>
+
+<script>
+const PORT = 9735;
+const WS_URL = "ws://127.0.0.1:" + PORT + "/";
+
+const ROLE_LABELS = { owner: "OWNER", admin: "ADMIN", moderator: "MOD", sponsor: "SUB" };
+const LADDER = ["user", "sponsor", "mod", "admin", "owner"];
+const ROLE_TO_LEVEL = {
+  user: "user",
+  sponsor: "sponsor",
+  moderator: "mod",
+  admin: "admin",
+  owner: "owner"
+};
+
+const el = function (id) { return document.getElementById(id); };
+
+const identityEl = el("identity");
+const identPlatform = el("ident-platform");
+const identHandle = el("ident-handle");
+const identBadges = el("ident-badges");
+const permSend = el("perm-send");
+const permMod = el("perm-mod");
+const statusLine = el("status-line");
+const statusText = el("status-text");
+const loginHint = el("login-hint");
+const logoutBtn = el("logout-btn");
+const sendBtn = el("send-btn");
+const sendResult = el("send-result");
+const modResult = el("mod-result");
+const logEl = el("log");
+const ladderItems = document.querySelectorAll("#role-ladder li");
+
+let auth = null;              // last known auth frame (kept across reconnects)
+let pendingLogin = false;
+
+// ── WS plumbing (auto-reconnect with backoff, mirrors the overlay) ──
+
+let ws = null;
+let reconnectDelay = 500;
+let reconnectTimer = null;
+
+function connect() {
+  try { ws = new WebSocket(WS_URL); } catch (e) { scheduleReconnect(); return; }
+  ws.onopen = function () {
+    reconnectDelay = 500;
+    setStatus(true, "connected");
+    updateGating();
+  };
+  ws.onmessage = function (event) {
+    try { handleFrame(JSON.parse(event.data)); } catch (e) { /* ignore malformed frames */ }
+  };
+  ws.onclose = function () {
+    setStatus(false, "disconnected");
+    updateGating();
+    scheduleReconnect();
+  };
+  ws.onerror = function () {
+    try { ws.close(); } catch (e) { /* ignore */ }
+  };
+}
+
+function scheduleReconnect() {
+  if (reconnectTimer) return;
+  reconnectTimer = setTimeout(function () {
+    reconnectTimer = null;
+    reconnectDelay = Math.min(reconnectDelay * 2, 10000);
+    connect();
+  }, reconnectDelay);
+}
+
+function send(obj) {
+  if (ws && ws.readyState === WebSocket.OPEN) {
+    ws.send(JSON.stringify(obj));
+    return true;
+  }
+  return false;
+}
+
+function setStatus(connected, detail) {
+  statusLine.className = connected ? "connected" : "disconnected";
+  statusText.textContent = detail || (connected ? "connected" : "disconnected");
+}
+
+// ── Frame handling ──
+
+function handleFrame(frame) {
+  if (!frame || typeof frame !== "object") return;
+  switch (frame.type) {
+    case "hello":
+      break; // display config, unused on the control page
+    case "status":
+      setStatus(!!frame.connected, frame.detail || frame.notice || "");
+      break;
+    case "message":
+      addLogLine(frame);
+      break;
+    case "auth":
+      applyAuth(frame);
+      break;
+    case "login_url":
+      if (pendingLogin && frame.url && typeof frame.url === "string") {
+        window.open(frame.url, "_blank");
+      }
+      break;
+    case "query_result":
+      applyQueryResult(frame);
+      break;
+  }
+}
+
+function applyAuth(frame) {
+  auth = frame;
+  pendingLogin = false;
+  loginHint.hidden = true;
+  renderIdentity();
+  renderLadder();
+  updateGating();
+}
+
+function highestRole(roles) {
+  if (!roles) return "user";
+  if (roles.owner) return "owner";
+  if (roles.admin) return "admin";
+  if (roles.moderator) return "mod";
+  if (roles.sponsor) return "sponsor";
+  return "user";
+}
+
+function renderIdentity() {
+  const loggedIn = !!(auth && auth.handle);
+  identityEl.hidden = !loggedIn;
+  if (!loggedIn) {
+    logoutBtn.disabled = true;
+    return;
+  }
+
+  identPlatform.textContent = auth.platform || "";
+  identHandle.textContent = auth.handle || "";
+
+  const roles = auth.roles || {};
+  identBadges.textContent = "";
+  ["owner", "admin", "moderator", "sponsor"].forEach(function (role) {
+    if (roles[role]) {
+      const b = document.createElement("span");
+      b.className = "badge";
+      b.textContent = ROLE_LABELS[role];
+      identBadges.appendChild(b);
+    }
+  });
+
+  setPerm(permSend, !!auth.can_send, "send");
+  setPerm(permMod, !!auth.can_moderate, "moderate");
+
+  logoutBtn.disabled = false;
+}
+
+function setPerm(node, on, label) {
+  node.className = "perm " + (on ? "on" : "off");
+  node.textContent = label + ": " + (on ? "on" : "off");
+}
+
+function renderLadder() {
+  const held = highestRole(auth ? auth.roles : null);
+  const heldIdx = LADDER.indexOf(held);
+  ladderItems.forEach(function (li) {
+    const idx = LADDER.indexOf(li.dataset.level);
+    li.classList.toggle("current", idx === heldIdx);
+    li.classList.toggle("reached", idx <= heldIdx);
+  });
+}
+
+function applyQueryResult(frame) {
+  const qid = frame.query_id || "";
+  if (qid === "send") {
+    renderResult(sendResult, frame);
+  } else if (qid.indexOf("mod_") === 0) {
+    renderResult(modResult, frame);
+  } else if (qid === "login") {
+    pendingLogin = false;
+    loginHint.textContent = "Login failed" + (frame.error ? ": " + frame.error : "");
+    loginHint.style.color = "var(--c-bad)";
+    loginHint.hidden = false;
+  }
+}
+
+function renderResult(node, frame) {
+  node.hidden = false;
+  node.className = "result " + (frame.success ? "ok" : "err");
+  const label = frame.query_id || "action";
+  node.textContent = frame.success
+    ? label + ": success"
+    : label + " failed" + (frame.error ? ": " + frame.error : "");
+}
+
+function addLogLine(msg) {
+  const line = document.createElement("div");
+  const plat = document.createElement("span");
+  plat.className = "log-platform";
+  plat.textContent = (msg.platform || "?") + " ";
+  const name = document.createElement("span");
+  name.textContent = (msg.username || "") + ": ";
+  const body = document.createElement("span");
+  body.textContent = msg.content || "";
+  line.appendChild(plat);
+  line.appendChild(name);
+  line.appendChild(body);
+  logEl.appendChild(line);
+  while (logEl.children.length > 50) {
+    logEl.removeChild(logEl.firstElementChild);
+  }
+  logEl.scrollTop = logEl.scrollHeight;
+}
+
+// ── Gating (enable/disable based on auth + ws state) ──
+
+function wsOpen() {
+  return !!(ws && ws.readyState === WebSocket.OPEN);
+}
+
+function updateGating() {
+  const canSend = !!(auth && auth.can_send);
+  const canMod = !!(auth && auth.can_moderate);
+  sendBtn.disabled = !(canSend && wsOpen());
+  document.querySelectorAll("[data-action]").forEach(function (b) {
+    b.disabled = !(canMod && wsOpen());
+  });
+}
+
+// ── UI wiring ──
+
+document.querySelectorAll("[data-platform]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    if (!wsOpen()) return;
+    pendingLogin = true;
+    loginHint.textContent = "Complete login in the popup; this page updates automatically.";
+    loginHint.style.color = "";
+    loginHint.hidden = false;
+    send({ type: "login", platform: b.dataset.platform });
+  });
+});
+
+logoutBtn.addEventListener("click", function () {
+  pendingLogin = false;
+  loginHint.hidden = true;
+  send({ type: "logout" });
+});
+
+sendBtn.addEventListener("click", function () {
+  const text = el("send-text").value.trim();
+  if (!text) return;
+  send({ type: "send", platform: el("send-platform").value, text: text });
+  el("send-text").value = "";
+});
+
+document.querySelectorAll("[data-action]").forEach(function (b) {
+  b.addEventListener("click", function () {
+    const action = b.dataset.action;
+    const handle = el("mod-handle").value.trim();
+    if (!handle) return;
+    const cmd = {
+      type: "mod",
+      action: action,
+      platform: el("mod-platform").value,
+      handle: handle
+    };
+    const uuid7 = el("mod-uuid").value.trim();
+    if (uuid7) cmd.uuid7 = uuid7;
+    if (action === "mod_timeout") {
+      const secs = parseInt(el("mod-duration").value, 10);
+      cmd.duration_secs = isNaN(secs) ? 0 : secs;
+    }
+    send(cmd);
+  });
+});
+
+// ── boot ──
+
+renderLadder();
+updateGating();
+connect();
+</script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+/* miami-static — Hotline Miami 80s neon VHS.
+ * Sunset magenta/orange/cyan gradients, a receding perspective grid, VHS
+ * scanlines and chromatic jitter, neon outlines and a sunrise stripe. Dark =
+ * nightclub neon; light = pastel vaporwave daylight. */
+
+/* ── Dark (fallback + explicit dark) ──────────────────────────────────── */
+:root, :root[data-mode="dark"] {
+  --ck-font: 'Bebas Neue', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Bebas Neue', var(--ck-font-fallback, sans-serif);
+
+  --ck-fg: #fdf3ff;
+  --ck-muted: rgba(255, 220, 250, 0.6);
+  --ck-accent: #ff2fa8;
+  --ck-accent-2: #22e0ff;
+
+  --ck-border: rgba(255, 47, 168, 0.5);
+  --ck-border-width: 0.125rem;
+  --ck-radius: 0.2rem;
+  --ck-radius-sm: 0.1rem;
+  --ck-shadow: 0 0.2rem 0 rgba(0, 0, 0, 0.55);
+
+  --ck-overlay-bg: rgba(20, 4, 26, 0.85);
+
+  --ck-head-bg: rgba(26, 6, 34, 0.96);
+  --ck-head-fg: #ffe9fb;
+  --ck-head-blend: screen;
+  --ck-body-bg: rgba(14, 3, 22, 0.96);
+  --ck-body-fg: #ffe9fb;
+  --ck-name-fg: #ffd1f4;
+
+  --ck-platform-bg: rgba(255, 47, 168, 0.2);
+  --ck-platform-fg: #ff9bd8;
+  --ck-badge-bg: rgba(34, 224, 255, 0.18);
+  --ck-badge-fg: #a8f4ff;
+  --ck-badge-panel-bg: rgba(10, 2, 16, 0.9);
+  --ck-rank-bg: rgba(255, 140, 50, 0.25);
+  --ck-rank-fg: #ffd9a8;
+  --ck-rank-font: 'Bebas Neue', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: rgba(34, 224, 255, 0.22);
+  --ck-donation-fg: #c8f8ff;
+  --ck-command-bg: rgba(12, 2, 20, 0.9);
+  --ck-command-fg: #9ef3ff;
+  --ck-flag-key: #ff2fa8;
+
+  --ck-avatar-radius: 0.2rem;
+  --ck-texture: none;
+}
+
+/* ── Light: pastel vaporwave daylight ─────────────────────────────────── */
+:root[data-mode="light"] {
+  --ck-font: 'Bebas Neue', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Bebas Neue', var(--ck-font-fallback, sans-serif);
+
+  --ck-fg: #2a1238;
+  --ck-muted: rgba(42, 18, 56, 0.62);
+  --ck-accent: #d81b7a;
+  --ck-accent-2: #0f93b0;
+
+  --ck-border: rgba(216, 27, 122, 0.35);
+  --ck-border-width: 0.125rem;
+  --ck-radius: 0.2rem;
+  --ck-radius-sm: 0.1rem;
+  --ck-shadow: 0 0.3rem 0.9rem rgba(120, 60, 120, 0.18);
+
+  --ck-overlay-bg: rgba(250, 235, 248, 0.92);
+
+  --ck-head-bg: rgba(252, 232, 246, 0.96);
+  --ck-head-fg: #2a1238;
+  --ck-head-blend: multiply;
+  --ck-body-bg: rgba(255, 242, 250, 0.96);
+  --ck-body-fg: #2a1238;
+  --ck-name-fg: #9c0f63;
+
+  --ck-platform-bg: rgba(216, 27, 122, 0.16);
+  --ck-platform-fg: #8a0e55;
+  --ck-badge-bg: rgba(15, 147, 176, 0.16);
+  --ck-badge-fg: #0a6376;
+  --ck-badge-panel-bg: rgba(240, 214, 235, 0.9);
+  --ck-rank-bg: rgba(240, 140, 40, 0.22);
+  --ck-rank-fg: #7a4200;
+  --ck-rank-font: 'Bebas Neue', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: rgba(15, 147, 176, 0.18);
+  --ck-donation-fg: #075261;
+  --ck-command-bg: rgba(230, 214, 236, 0.9);
+  --ck-command-fg: #4a1a5e;
+  --ck-flag-key: #b31570;
+
+  --ck-avatar-radius: 0.2rem;
+  --ck-texture: none;
+}
+
+/* Backgrounds are confined to the message panels (no feed/row washes). */
+chat-message {
+  rotate: var(--ck-rot, 0deg);
+  --ck-border: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 60%, var(--ck-mix-fg));
+  --ck-miami-border: var(--ck-border);
+}
+
+message-container {
+  translate: var(--ck-ox, 0rem) var(--ck-oy, 0rem);
+}
+
+/* ── Neon header: chroma edges + receding perspective grid ────────────── */
+message-head {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(180deg,
+    color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 12%, transparent), transparent 50%);
+  box-shadow:
+    inset 0 0 0 0.0625rem color-mix(in oklab, var(--ck-miami-border) 35%, transparent),
+    var(--ck-shadow);
+}
+
+message-head::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 14%, transparent),
+    transparent 8%,
+    transparent 92%,
+    color-mix(in oklab, var(--ck-user-color-triad-b, var(--ck-accent-2)) 14%, transparent));
+  mix-blend-mode: screen;
+  animation: ck-miami-chroma var(--ck-speed, 3s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+message-head::after {
+  content: "";
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: 0;
+  height: 60%;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(90deg,
+      transparent 0, transparent 1.2rem,
+      rgba(34, 224, 255, 0.25) 1.2rem, rgba(34, 224, 255, 0.25) 1.26rem,
+      transparent 1.26rem, transparent 2.4rem),
+    repeating-linear-gradient(0deg,
+      transparent 0, transparent 0.8rem,
+      rgba(255, 47, 168, 0.25) 0.8rem, rgba(255, 47, 168, 0.25) 0.86rem,
+      transparent 0.86rem, transparent 1.6rem);
+  transform: perspective(8rem) rotateX(62deg);
+  transform-origin: bottom center;
+  -webkit-mask-image: linear-gradient(0deg, #000, transparent 92%);
+  mask-image: linear-gradient(0deg, #000, transparent 92%);
+  opacity: 0.5;
+  animation: ck-miami-grid var(--ck-speed, 4s) linear var(--ck-delay, 0s) infinite;
+}
+
+/* ── Body: sunrise stripe, scanlines and jitter ───────────────────────── */
+message-body {
+  position: relative;
+  overflow: hidden;
+  transform: skewX(var(--ck-skew, 0deg));
+  border-top: 0.125rem solid var(--ck-border);
+  background-image:
+    var(--ck-grain, none),
+    linear-gradient(180deg, rgba(34, 224, 255, 0.05), transparent 40%),
+    repeating-linear-gradient(0deg,
+      transparent 0, transparent 0.28rem,
+      rgba(255, 255, 255, 0.03) 0.28rem, rgba(255, 255, 255, 0.03) 0.3rem);
+  background-blend-mode: overlay, normal, normal;
+  animation: ck-miami-scan calc(var(--ck-speed, 3s) * 6) linear var(--ck-delay, 0s) infinite;
+}
+
+message-body::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0.2rem;
+  pointer-events: none;
+  background-image: linear-gradient(180deg,
+    var(--ck-user-color, #ff2fa8) 0%,
+    var(--ck-user-color-triad-a, #ff8c32) 33.333%,
+    var(--ck-user-color-triad-b, var(--ck-user-color-comp, #22e0ff)) 66.666%,
+    var(--ck-user-color, #ff2fa8) 100%);
+  background-size: 100% 1.5rem;
+  background-repeat: repeat;
+  animation: ck-miami-bar var(--ck-speed, 3s) linear var(--ck-delay, 0s) infinite;
+}
+
+message-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(0deg,
+    transparent 0, transparent 0.3rem,
+    rgba(34, 224, 255, 0.05) 0.3rem, rgba(34, 224, 255, 0.05) 0.32rem);
+  animation: ck-miami-jitter calc(var(--ck-speed, 3s) * 0.8) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+/* ── Warped neon type ─────────────────────────────────────────────────── */
+username {
+  font-family: 'Monoton', var(--ck-font-fallback, sans-serif);
+  letter-spacing: 0.04rem;
+  transform: skewX(calc(var(--ck-skew, 0deg) * -1));
+  text-shadow: 0.06rem 0 rgba(255, 47, 168, 0.8), -0.06rem 0 rgba(34, 224, 255, 0.8);
+}
+
+icon-container {
+  box-shadow: 0 0 0 0.0625rem color-mix(in oklab, var(--ck-miami-border) 50%, transparent);
+}
+
+platform-info,
+user-rank-container,
+donation-container {
+  box-shadow: inset 0 0 0 0.0625rem color-mix(in oklab, var(--ck-miami-border) 32%, transparent);
+}
+
+badge-container {
+  box-shadow: inset 0 0 0 0.0625rem color-mix(in oklab, var(--ck-miami-border) 32%, transparent);
+}
+
+command {
+  border-left: 0.15rem solid var(--ck-border);
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  box-shadow: var(--ck-shadow);
+}
+
+/* ── Light overrides ──────────────────────────────────────────────────── */
+:root[data-mode="light"] message-head {
+  background-image: linear-gradient(180deg,
+    color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 10%, transparent), transparent 50%);
+  box-shadow:
+    inset 0 0 0 0.0625rem color-mix(in oklab, var(--ck-miami-border) 30%, transparent),
+    var(--ck-shadow);
+}
+
+:root[data-mode="light"] message-head::before {
+  background: linear-gradient(90deg,
+    color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 10%, transparent),
+    transparent 8%,
+    transparent 92%,
+    color-mix(in oklab, var(--ck-user-color-triad-b, var(--ck-accent-2)) 10%, transparent));
+  mix-blend-mode: normal;
+}
+
+:root[data-mode="light"] message-head::after {
+  background-image:
+    repeating-linear-gradient(90deg,
+      transparent 0, transparent 1.2rem,
+      rgba(15, 147, 176, 0.22) 1.2rem, rgba(15, 147, 176, 0.22) 1.26rem,
+      transparent 1.26rem, transparent 2.4rem),
+    repeating-linear-gradient(0deg,
+      transparent 0, transparent 0.8rem,
+      rgba(216, 27, 122, 0.22) 0.8rem, rgba(216, 27, 122, 0.22) 0.86rem,
+      transparent 0.86rem, transparent 1.6rem);
+}
+
+:root[data-mode="light"] message-body {
+  border-top-color: var(--ck-border);
+  background-image:
+    var(--ck-grain, none),
+    linear-gradient(180deg, rgba(15, 147, 176, 0.06), transparent 40%),
+    repeating-linear-gradient(0deg,
+      transparent 0, transparent 0.28rem,
+      rgba(42, 18, 56, 0.04) 0.28rem, rgba(42, 18, 56, 0.04) 0.3rem);
+}
+
+:root[data-mode="light"] message-body::before {
+  background-image: linear-gradient(180deg,
+    var(--ck-user-color, #d81b7a) 0%,
+    var(--ck-user-color-triad-a, #e8862a) 33.333%,
+    var(--ck-user-color-triad-b, var(--ck-user-color-comp, #0f93b0)) 66.666%,
+    var(--ck-user-color, #d81b7a) 100%);
+}
+
+:root[data-mode="light"] message-body::after {
+  background-image: repeating-linear-gradient(0deg,
+    transparent 0, transparent 0.3rem,
+    rgba(15, 147, 176, 0.05) 0.3rem, rgba(15, 147, 176, 0.05) 0.32rem);
+}
+
+:root[data-mode="light"] username {
+  text-shadow: 0.06rem 0 rgba(216, 27, 122, 0.55), -0.06rem 0 rgba(15, 147, 176, 0.55);
+}
+
+:root[data-mode="light"] icon-container {
+  box-shadow: 0 0 0 0.0625rem color-mix(in oklab, var(--ck-miami-border) 45%, transparent);
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────── */
+@keyframes ck-miami-grid {
+  0% { transform: perspective(8rem) rotateX(62deg) translateY(0); }
+  100% { transform: perspective(8rem) rotateX(62deg) translateY(1.6rem); }
+}
+
+/* One full scanline period (0.3rem) per cycle: seamless vertical scroll. */
+@keyframes ck-miami-scan {
+  0% { background-position: 0 0, 0 0, 0 0; }
+  100% { background-position: 0 0, 0 0, 0 0.3rem; }
+}
+
+/* Bottom-to-top over one exact bar tile (1.5rem): seamless loop. */
+@keyframes ck-miami-bar {
+  0% { background-position: 0 1.5rem; }
+  100% { background-position: 0 0; }
+}
+
+@keyframes ck-miami-chroma {
+  0%, 100% { transform: translateX(0); opacity: 0.7; }
+  50% { transform: translateX(0.06rem); opacity: 0.85; }
+}
+
+@keyframes ck-miami-jitter {
+  0%, 100% { transform: translateX(0); opacity: 0.6; }
+  50% { transform: translateX(-0.05rem); opacity: 0.7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  message-head::before,
+  message-head::after,
+  message-body,
+  message-body::before,
+  message-body::after {
+    animation: none !important;
+  }
+  message-head::after {
+    transform: perspective(8rem) rotateX(62deg) !important;
+  }
+  chat-message {
+    rotate: 0deg !important;
+  }
+  message-body {
+    transform: none !important;
+  }
+  username {
+    transform: none !important;
+  }
+  message-container {
+    translate: 0 0 !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 1.8s;
+  --ck-aged-transform: translateX(var(--ck-ox, 0rem)) skewX(var(--ck-skew, 0deg)) scale(0.98);
+  --ck-aged-filter: blur(0.15rem) brightness(1.3);
+}
+
+message-head {
+  border-left: 0.22rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ck-accent-2));
+}
+tail-container {
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ck-accent-2));
+  outline-offset: -0.125rem;
+}

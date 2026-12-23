@@ -1,0 +1,1147 @@
+/* Cockatiel chat overlay — baseline stylesheet.
+ *
+ * The overlay is a transparent OBS browser source opened over file://. The
+ * baseline look (no theme) must stay faithful; themes loaded after this file
+ * (web/themes/<slug>.css) override the --ck-* contract below.
+ *
+ * Everything is rem-based: html has a percentage root size (never a fixed px
+ * size) so the whole overlay scales with font_scale and with theme overrides.
+ */
+
+html {
+	font-size: 100%;
+}
+
+/* Motion toggle (hover bar): freeze all CSS animation/transitions. */
+:root[data-motion="off"] *,
+:root[data-motion="off"] *::before,
+:root[data-motion="off"] *::after {
+	animation: none !important;
+	transition: none !important;
+	scroll-behavior: auto !important;
+}
+
+:root {
+	/* spacing scale (derive additional sizes from these) */
+	--spacing-def: 1rem;
+	--spacing-xxl: calc(var(--spacing-def) * 8);
+	--spacing-xl: calc(var(--spacing-def) * 4);
+	--spacing-l: calc(var(--spacing-def) * 2);
+	--spacing-m: var(--spacing-def);
+	--spacing-s: calc(var(--spacing-def) / 2);
+	--spacing-xs: calc(var(--spacing-def) / 4);
+	--spacing-xxs: calc(var(--spacing-def) / 8);
+
+	/* ── Theme contract: dark defaults (today's visual values) ───────── */
+	--ck-font: sans-serif;
+	--ck-font-mono: monospace;
+	--ck-font-fallback: sans-serif;
+
+	--ck-fg: #fff;
+	--ck-muted: rgba(255, 255, 255, 0.7);
+	--ck-accent: #4ade80;
+	--ck-accent-2: #f87171;
+
+	--ck-border: transparent;
+	--ck-border-width: 0;
+	--ck-radius: var(--spacing-m);
+	--ck-radius-sm: var(--spacing-s);
+	--ck-shadow: none;
+
+	--ck-overlay-bg: rgba(0, 0, 0, 0.4);
+	--ck-head-bg: rgba(0, 0, 0, 0.55);
+	--ck-head-fg: #fff;
+	--ck-body-bg: #000;
+	--ck-body-fg: #fff;
+	--ck-name-fg: #fff;
+
+	--ck-platform-bg: #fff;
+	--ck-platform-fg: #9146ff;
+	--ck-badge-bg: #fff;
+	--ck-badge-fg: #000;
+	--ck-badge-panel-bg: #000;
+	/* Achievement badge shelf + public profile card. Themes can override. */
+	--ck-badge-shelf-bg: color-mix(in oklab, var(--ck-badge-panel-bg) 70%, transparent);
+	--ck-badge-shelf-fg: var(--ck-badge-fg);
+	--ck-badge-slot-bg: color-mix(in oklab, var(--ck-badge-bg) 55%, var(--ck-mix-bg));
+	--ck-badge-slot-fg: var(--ck-badge-fg);
+	--ck-badge-slot-empty-bg: color-mix(in oklab, var(--ck-muted) 15%, transparent);
+	--ck-badge-slot-empty-border: color-mix(in oklab, var(--ck-muted) 35%, transparent);
+	/* Fixed 1:1 badge cell sizes (rem). Geometry is enforced with border-box
+	   so theme borders/padding never change the outer square dimensions. */
+	--ck-badge-cell-size: 3rem;
+	--ck-badge-slot-size: 1.5rem;
+	--ck-profile-badge-slot-size: 3rem;
+	--ck-profile-bg: var(--ck-overlay-bg);
+	--ck-profile-fg: var(--ck-fg);
+	--ck-profile-muted: var(--ck-muted);
+	--ck-profile-border: var(--ck-border);
+	--ck-profile-backdrop: rgba(0, 0, 0, 0.55);
+	--ck-rank-bg: hsl(160, 80%, 40%);
+	--ck-rank-fg: #fff;
+	--ck-rank-font: "Brush Script MT", cursive;
+	--ck-donation-bg: hsl(45, 90%, 55%);
+	--ck-donation-fg: #000;
+
+	--ck-command-bg: hsl(24, 100%, 5%);
+	--ck-command-fg: #fff;
+	--ck-flag-key: hsl(24, 100%, 70%);
+
+	--ck-avatar-radius: 100%;
+	--ck-tail-mask: url('assets/0001-0012.gif');
+
+	/* Themes may paint a texture on the message container only, and can use the
+	   per-message --ck-grain (set inline by JS) directly on message surfaces.
+	   Backgrounds stay inside message elements — never the feed/rows. */
+	--ck-texture: none;
+	--ck-grain: none;
+	--ck-head-blend: normal;
+
+	/* Oklab safety mix targets: backgrounds blend with black in dark mode and
+	   white in light mode; foregrounds blend with white (dark) / black (light). */
+	--ck-mix-bg: #000000;
+	--ck-mix-fg: #ffffff;
+
+	/* Aged-message fade defaults (themes can override per-theme). */
+	--ck-aged-duration: 2.5s;
+	--ck-aged-transform: translateY(-0.45rem) rotate(var(--ck-rot, 0deg)) skewX(var(--ck-skew, 0deg)) scale(0.96);
+	--ck-aged-filter: blur(0.12rem);
+}
+
+/* Light mode: only overrides tokens; the baseline dark :root above remains the
+   fallback (and applies when no data-mode attribute is present). */
+:root[data-mode="light"] {
+	--ck-mix-bg: #ffffff;
+	--ck-mix-fg: #000000;
+	--ck-fg: #111;
+	--ck-muted: rgba(0, 0, 0, 0.6);
+	--ck-accent: #16a34a;
+	--ck-accent-2: #dc2626;
+
+	--ck-border: rgba(0, 0, 0, 0.12);
+	--ck-overlay-bg: rgba(255, 255, 255, 0.88);
+	--ck-head-bg: #e8ddf7;
+	--ck-head-fg: #111;
+	--ck-body-bg: #fff;
+	--ck-body-fg: #111;
+	--ck-name-fg: #111;
+
+	--ck-platform-bg: #f1f1f1;
+	--ck-platform-fg: #9146ff;
+	--ck-badge-bg: #e5e5e5;
+	--ck-badge-fg: #111;
+	--ck-badge-panel-bg: #ddd;
+	--ck-rank-bg: hsl(160, 55%, 40%);
+	--ck-rank-fg: #fff;
+	--ck-donation-bg: hsl(45, 90%, 55%);
+	--ck-donation-fg: #000;
+
+	--ck-command-bg: hsl(24, 40%, 92%);
+	--ck-command-fg: #3a1a00;
+	--ck-flag-key: hsl(24, 80%, 40%);
+}
+
+/* OBS transparent overlay */
+html, body {
+	background: transparent;
+	margin: 0;
+	padding: 0;
+	height: 100%;
+	overflow: hidden;
+}
+
+/* OBS overlay: no user scrolling and no scrollbar. The feed is pinned to the
+   bottom; content that outgrows the source is clipped at the top (oldest
+   messages) instead of being scrollable. */
+#chat-feed {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+}
+
+#feed-inner {
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	box-sizing: border-box;
+	max-width: 80rem;
+	flex: 0 0 auto;
+}
+
+#status {
+	position: fixed;
+	top: var(--spacing-s);
+	right: var(--spacing-s);
+	z-index: 1100;
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-xxs);
+	font-family: var(--ck-font);
+	font-size: calc(var(--spacing-def) * 0.8);
+	color: var(--ck-muted);
+	background: var(--ck-overlay-bg);
+	padding: var(--spacing-xxs) var(--spacing-xs);
+	border-radius: var(--ck-radius-sm);
+	pointer-events: none;
+}
+
+#status-dot {
+	width: calc(var(--spacing-def) * 0.5);
+	height: calc(var(--spacing-def) * 0.5);
+	border-radius: 100%;
+	background: var(--ck-muted);
+}
+
+#status.connected #status-dot { background: var(--ck-accent); }
+#status.disconnected #status-dot { background: var(--ck-accent-2); }
+
+/* ── Hover control bar (overlay chrome) ──────────────────────────── */
+#theme-bar {
+	position: fixed;
+	top: var(--spacing-s);
+	left: 50%;
+	transform: translate(-50%, -0.5rem);
+	display: grid;
+	/* fixed proportional tracks: stable layout, but tracks can shrink to fit
+	   any viewport (minmax(0, …) + ellipsis) so the bar never overflows. */
+	grid-template-columns:
+		1.5rem minmax(0, 2.4fr) 1.5rem 0.0625rem
+		minmax(0, 1.3fr) minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, 1.5fr);
+	align-items: center;
+	width: 46rem;
+	max-width: calc(100vw - var(--spacing-s) * 2);
+	gap: var(--spacing-xxs);
+	padding: var(--spacing-xxs) var(--spacing-xs);
+	background: var(--ck-overlay-bg);
+	color: var(--ck-fg);
+	border: var(--ck-border-width) solid var(--ck-border);
+	border-radius: var(--ck-radius);
+	box-shadow: var(--ck-shadow);
+	font-family: var(--ck-font);
+	font-size: 0.8rem;
+	line-height: 1;
+	opacity: 0;
+	pointer-events: none;
+	z-index: 1000;
+	box-sizing: border-box;
+	transition: opacity 3s ease, transform 3s ease;
+}
+
+#theme-bar.show {
+	opacity: 1;
+	pointer-events: auto;
+	transform: translate(-50%, 0);
+	/* appear promptly on interaction; the base rule's 3s transition is the
+	   idle fade-out after 7s */
+	transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+#theme-bar button {
+	appearance: none;
+	-webkit-appearance: none;
+	background: transparent;
+	color: inherit;
+	border: 0;
+	font: inherit;
+	padding: var(--spacing-xxs) var(--spacing-xs);
+	border-radius: var(--ck-radius-sm);
+	cursor: pointer;
+	white-space: nowrap;
+	box-sizing: border-box;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	text-align: center;
+	min-width: 0;
+	width: 100%;
+}
+
+#theme-prev,
+#theme-next {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+#theme-bar button:hover,
+#theme-bar button:focus-visible {
+	background: rgba(127, 127, 127, 0.25);
+	outline: none;
+}
+
+.ck-sep {
+	width: 100%;
+	align-self: stretch;
+	margin: 0;
+	background: var(--ck-muted);
+	opacity: 0.5;
+}
+
+.ck-dropdown {
+	position: absolute;
+	top: calc(100% + var(--spacing-xxs));
+	left: 50%;
+	transform: translateX(-50%);
+	width: 16rem;
+	max-width: calc(100vw - var(--spacing-s) * 2);
+	max-height: calc(100vh - 4rem);
+	overflow-x: hidden;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 0.0625rem;
+	padding: var(--spacing-xxs);
+	background: var(--ck-overlay-bg);
+	color: var(--ck-fg);
+	border: var(--ck-border-width) solid var(--ck-border);
+	border-radius: var(--ck-radius);
+	box-shadow: var(--ck-shadow);
+	box-sizing: border-box;
+}
+
+.ck-dropdown[hidden] { display: none; }
+
+.ck-dropdown-item {
+	/* never let flex shrink the rows together; overflow scrolls instead */
+	flex: 0 0 auto;
+	display: flex;
+	align-items: center;
+	min-height: 1.3rem;
+	padding: 0.15rem var(--spacing-xs);
+	text-align: left;
+}
+
+/* Aged-message fade: themes tune --ck-aged-duration/transform/filter. */
+chat-message.ck-aged {
+	pointer-events: none;
+	animation: ck-aged-fade var(--ck-aged-duration, 2.5s) ease-in forwards !important;
+}
+
+@keyframes ck-aged-fade {
+	0% { opacity: 1; }
+	100% {
+		opacity: 0;
+		transform: var(--ck-aged-transform, translateY(-0.45rem) scale(0.96));
+		filter: var(--ck-aged-filter, blur(0.12rem));
+	}
+}
+
+chat-message {
+	background-color: transparent;
+	/* Per-user safe colors derived in OKLab from --ck-user-color. */
+	--ck-user-bg: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 45%, var(--ck-mix-bg));
+	--ck-user-fg: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 62%, var(--ck-mix-fg));
+	--ck-user-accent-safe: color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp, var(--ck-user-color, var(--ck-accent)))) 60%, var(--ck-mix-bg));
+	--ck-head-bg-actual: var(--ck-head-bg);
+	display: flex; /* Allows component to match iframe width */
+	width: 100%;
+	box-sizing: border-box;
+	color: var(--ck-fg); /*SA UA*/
+	font-family: var(--ck-font); /*SA UA*/
+	padding: var(--spacing-m); /*SA UA*/
+}
+
+tail-container {
+	aspect-ratio: 1;
+	height: var(--spacing-l);
+	width: var(--spacing-l);
+	display: block;
+	margin-top: var(--spacing-l);
+	background-color: var(--ck-user-bg, var(--ck-user-color, var(--ck-accent)));
+	outline: 0.125rem solid var(--ck-user-accent-safe, var(--ck-user-accent, var(--ck-accent)));
+	outline-offset: -0.125rem;
+
+	mask-image: var(--ck-tail-mask);
+	-webkit-mask-image: var(--ck-tail-mask);
+	mask-mode: luminance;
+	-webkit-mask-mode: luminance;
+
+	mask-size: contain;
+	-webkit-mask-size: contain;
+
+	mask-repeat: no-repeat;
+	-webkit-mask-repeat: no-repeat;
+}
+
+message-container {
+	width: 100%;
+	box-sizing: border-box;
+	background-image: var(--ck-texture);
+	background-repeat: repeat;
+	color: var(--ck-fg); /*SA UA*/
+	font-family: var(--ck-font); /*SA UA*/
+	min-width: 0;
+}
+message-head {
+	background-color: var(--ck-head-bg);
+	background-color: var(--ck-head-bg-actual, var(--ck-head-bg));
+	color: var(--ck-head-fg);
+	background-blend-mode: var(--ck-head-blend);
+	border: var(--ck-border-width) solid var(--ck-border);
+	border-left: 0.1875rem solid var(--ck-user-accent-safe, var(--ck-user-accent, var(--ck-accent)));
+	box-shadow: var(--ck-shadow);
+
+	border-radius: var(--ck-radius) var(--ck-radius) var(--ck-radius) 0;
+	display: grid;
+	grid-template-columns: var(--spacing-xl) minmax(0, 1fr) auto;
+	gap: var(--spacing-s);
+	align-items: start;
+	padding: var(--spacing-s);
+}
+
+/* Per-user header tint: OKLab-blended with the mode background for contrast. */
+chat-message[data-head-color="1"] {
+	--ck-head-bg-actual: color-mix(in oklab, var(--ck-head-color, var(--ck-head-bg)) 45%, var(--ck-mix-bg));
+}
+chat-message[data-head-color="1"] message-head {
+	background-color: var(--ck-head-bg-actual);
+}
+
+icon-container {
+	aspect-ratio: 1 !important;
+	border-radius: var(--ck-avatar-radius);
+	height: var(--spacing-xl); /*SA*/
+	width: var(--spacing-xl);
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+icon-container > img {
+	aspect-ratio: 1 !important;
+	border-radius: var(--ck-avatar-radius); /*SA UA*/
+	height: 100%;
+	width: 100%;
+	object-fit: cover;
+}
+
+/* Fallback avatar: no avatar URL yet, so render the user's initial on a tinted
+   disc. Fills the fixed grid column the example's avatar occupies. */
+icon-container > .avatar-initial {
+	width: 100%;
+	height: 100%;
+	border-radius: var(--ck-avatar-radius);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: var(--spacing-m);
+	font-weight: bolder;
+	color: var(--ck-fg);
+}
+
+user-info-container {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-width: 0; /* Prevents flex children from bursting out of grid bounds */
+}
+
+/* Flex layout allows user items to flow inline on wide screens and wrap on narrow overlays */
+user-info {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--spacing-xxs) var(--spacing-xs);
+	min-width: 0;
+	max-width: 100%;
+}
+
+username-container {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	max-width: 100%;
+	overflow: hidden;
+}
+
+username {
+	color: var(--ck-name-fg); /*SA UA*/
+	color: color-mix(in oklab, var(--ck-name-color, var(--ck-name-fg)) 68%, var(--ck-mix-fg));
+	font-size: var(--spacing-l);
+	font-weight: bolder; /*SA UA*/
+	line-height: 1;
+	display: block;
+	min-width: 0;
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+platform-container {
+	display: flex;
+	align-items: center;
+	white-space: nowrap;
+}
+
+platform-info {
+	align-items: center;
+	background-color: var(--ck-platform-bg); /*AV SA*/
+	border-radius: var(--ck-radius);
+	color: var(--ck-platform-fg);
+	display: flex; /*SA*/
+	flex-direction: row;
+	padding: 0 var(--spacing-xs);
+	overflow: hidden;
+	height: var(--spacing-l);
+}
+
+platform-name {
+	font-size: var(--spacing-m);
+	padding: 0 var(--spacing-xs);
+	height: 100%;
+	display: flex;
+	align-items: center;
+}
+
+platform-icon {
+	height: 100%;
+	aspect-ratio: 1;
+	display: flex; /*SA*/
+	align-items: center;
+	justify-content: center;
+}
+
+platform-icon > img {
+	border-radius: 0;
+	width: 80%;
+	height: 80%;
+}
+
+user-perms-container {
+	border-radius: var(--ck-radius-sm);
+	display: flex; /*SA*/
+	align-items: center;
+	overflow: hidden;
+	height: calc(var(--spacing-def) * 1.5);
+	gap: var(--spacing-xxs);
+}
+
+user-perms {
+	border-radius: var(--ck-radius);
+	background-color: var(--ck-badge-bg);
+	background-color: color-mix(in oklab, var(--ck-perm-color, var(--ck-badge-bg)) 45%, var(--ck-mix-bg));
+	color: var(--ck-badge-fg);
+	color: color-mix(in oklab, var(--ck-perm-color, var(--ck-badge-fg)) 62%, var(--ck-mix-fg));
+	display: flex; /*SA*/
+	align-items: center;
+	justify-content: center;
+	min-width: calc(var(--spacing-def) * 1.5);
+	height: calc(var(--spacing-def) * 1.5);
+	font-size: calc(var(--spacing-def) * 0.66);
+	font-weight: bolder;
+	padding: 0 var(--spacing-xs);
+	box-sizing: border-box;
+}
+
+user-perms > img {
+	border-radius: 0;
+	width: 80%;
+	height: 80%;
+}
+
+user-rank-container {
+	align-items: center;
+	background-color: var(--ck-rank-bg);
+	background-color: color-mix(in oklab, var(--ck-rank-color, var(--ck-rank-bg)) 45%, var(--ck-mix-bg));
+	color: var(--ck-rank-fg);
+	color: color-mix(in oklab, var(--ck-rank-color, var(--ck-rank-fg)) 62%, var(--ck-mix-fg));
+	border-radius: var(--ck-radius);
+	display: flex; /*SA*/
+	flex-direction: row;
+	font-family: var(--ck-rank-font); /*SA*/
+	font-size: calc(var(--spacing-def) * 0.78);
+	height: calc(var(--spacing-def) * 1.5);
+	padding: 0 var(--spacing-s);
+	white-space: nowrap;
+}
+
+user-rank-icon {
+	aspect-ratio: 1;
+	height: 80%;
+	display: flex; /*SA*/
+	align-items: center;
+}
+
+user-rank-icon > img {
+	border-radius: 0;
+	width: 100%;
+	height: 100%;
+}
+
+user-rank-name {
+	display: flex;
+	align-items: center;
+	height: 100%;
+}
+
+user-score-container {
+	display: flex;
+	font-size: calc(var(--spacing-def) * 0.78);
+	flex-direction: row;
+	align-items: center;
+	gap: var(--spacing-xxs);
+	height: calc(var(--spacing-def) * 1.5);
+	line-height: 1;
+	white-space: nowrap;
+}
+
+user-score-label {
+	font-weight: 300;
+}
+
+user-score-value {
+	font-weight: bolder;
+}
+
+merit-container {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: var(--spacing-xxs);
+	font-size: calc(var(--spacing-def) * 0.78);
+	height: calc(var(--spacing-def) * 1.5);
+	line-height: 1;
+	white-space: nowrap;
+}
+
+merit-label {
+	font-weight: 300;
+}
+
+merit-display {
+	font-weight: 900;
+}
+
+donation-container {
+	display: flex;
+	align-items: center;
+	height: var(--spacing-l);
+	border-radius: var(--ck-radius);
+	padding: 0 var(--spacing-m);
+	font-size: var(--spacing-m);
+	font-weight: bolder;
+	white-space: nowrap;
+	background-color: var(--ck-donation-bg);
+	color: var(--ck-donation-fg);
+}
+
+badge-container {
+	align-content: center;
+	display: grid;
+	/* Limits max columns to 6 while wrapping down to 3x2 or 2x3 as container shrinks */
+	grid-template-columns: repeat(auto-fill, minmax(var(--ck-badge-cell-size), 1fr));
+	width: max-content;
+	max-width: calc(var(--ck-badge-cell-size) * 6 + (var(--spacing-xxs) * 5) + (var(--spacing-xs) * 2));
+	justify-self: end; /* Docks to far right inside message-head grid */
+	align-content: start;
+	background-color: var(--ck-badge-panel-bg);
+	border-radius: var(--ck-radius);
+	padding: var(--spacing-xs);
+	gap: var(--spacing-xxs);
+	box-sizing: border-box;
+}
+
+badge {
+	box-sizing: border-box !important;
+	width: var(--ck-badge-cell-size) !important;
+	height: var(--ck-badge-cell-size) !important;
+	aspect-ratio: 1 / 1 !important;
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	flex: 0 0 auto;
+}
+
+badge > img,
+badge-slot > img {
+	box-sizing: border-box !important;
+	aspect-ratio: 1 / 1 !important;
+	height: 100% !important;
+	width: 100% !important;
+	max-width: 100%;
+	max-height: 100%;
+	padding: 0;
+	border: 0;
+	object-fit: contain;
+	display: block;
+}
+
+message-body {
+	display: block;
+	background-color: var(--ck-body-bg); /*SA UA */
+	color: var(--ck-body-fg);
+	border: var(--ck-border-width) solid var(--ck-border);
+	border-radius: 0 var(--ck-radius) var(--ck-radius) var(--ck-radius); /*SA UA*/
+	font-size: calc(var(--spacing-m) * 1.5);
+	padding: var(--spacing-m);
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+command {
+	background-color: var(--ck-command-bg);
+	border-radius: var(--ck-radius-sm);
+	color: var(--ck-command-fg);
+	display: block;
+	font-size: var(--spacing-m);
+	font-family: var(--ck-font-mono);
+	padding: var(--spacing-s);
+	margin-bottom: var(--spacing-m);
+}
+
+token {
+	font-size: var(--spacing-m);
+}
+
+flags {
+	filter: opacity(0.7);
+}
+
+flag-key {
+	color: var(--ck-flag-key);
+}
+
+message-parsed {
+	display: block;
+	padding: var(--spacing-s);
+	max-width: 100%;
+	overflow-wrap: anywhere;
+	word-break: break-word;
+}
+
+message-images {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--spacing-s);
+	margin-top: var(--spacing-s);
+}
+
+.image-container {
+	display: block;
+	border-radius: var(--ck-radius-sm);
+	position: relative;
+}
+
+.image-container canvas {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--ck-radius-sm);
+	image-rendering: -webkit-optimize-contrast;
+	image-rendering: pixelated;
+}
+
+.ascii-image {
+	display: block;
+	margin: 0;
+	font-family: var(--ck-font-mono);
+	line-height: 1;
+	letter-spacing: 0;
+	white-space: pre;
+	color: var(--ck-body-fg);
+	background: transparent;
+	font-size: var(--spacing-s);
+	overflow: hidden;
+}
+
+/* ── User avatar image ───────────────────────────────────────────── */
+.avatar-img {
+	width: 100%;
+	height: 100%;
+	border-radius: var(--ck-avatar-radius);
+	object-fit: cover;
+}
+
+/* ── Idle animations (on message-container) ──────────────────────── */
+@keyframes ck-drift {
+	0%, 100% { transform: translate(0, 0); }
+	50% { transform: translate(0.06rem, -0.12rem); }
+}
+.anim-drift { animation: ck-drift 3.6s ease-in-out infinite; }
+
+@keyframes ck-slide-left {
+	0%, 100% { transform: translateX(0); }
+	50% { transform: translateX(-0.15rem); }
+}
+.anim-slide-left { animation: ck-slide-left 4s ease-in-out infinite; }
+
+@keyframes ck-slide-right {
+	0%, 100% { transform: translateX(0); }
+	50% { transform: translateX(0.15rem); }
+}
+.anim-slide-right { animation: ck-slide-right 4s ease-in-out infinite; }
+
+@keyframes ck-slide-up {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-0.15rem); }
+}
+.anim-slide-up { animation: ck-slide-up 4s ease-in-out infinite; }
+
+@keyframes ck-fade {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.85; }
+}
+.anim-fade { animation: ck-fade 3s ease-in-out infinite; }
+/* keep the tail in sync when the message fades so it never shows through */
+chat-message:has(message-container.anim-fade) tail-container {
+	animation: ck-fade 3s ease-in-out infinite;
+}
+
+@keyframes ck-pop {
+	0%, 100% { transform: scale(1); }
+	50% { transform: scale(1.012); }
+}
+.anim-pop { animation: ck-pop 3.2s ease-in-out infinite; }
+
+/* ── Intro animations (on chat-message) ──────────────────────────── */
+@keyframes ck-intro-fade {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+.intro-fade {
+	animation-name: ck-intro-fade;
+	animation-timing-function: ease-out;
+	animation-fill-mode: both;
+}
+
+@keyframes ck-intro-slide-left {
+	from { opacity: 0; transform: translateX(-1rem); }
+	to { opacity: 1; transform: translateX(0); }
+}
+.intro-slide-left {
+	animation-name: ck-intro-slide-left;
+	animation-timing-function: ease-out;
+	animation-fill-mode: both;
+}
+
+@keyframes ck-intro-slide-right {
+	from { opacity: 0; transform: translateX(1rem); }
+	to { opacity: 1; transform: translateX(0); }
+}
+.intro-slide-right {
+	animation-name: ck-intro-slide-right;
+	animation-timing-function: ease-out;
+	animation-fill-mode: both;
+}
+
+@keyframes ck-intro-slide-up {
+	from { opacity: 0; transform: translateY(1rem); }
+	to { opacity: 1; transform: translateY(0); }
+}
+.intro-slide-up {
+	animation-name: ck-intro-slide-up;
+	animation-timing-function: ease-out;
+	animation-fill-mode: both;
+}
+
+@keyframes ck-intro-pop {
+	from { opacity: 0; transform: scale(0.9); }
+	to { opacity: 1; transform: scale(1); }
+}
+.intro-pop {
+	animation-name: ck-intro-pop;
+	animation-timing-function: ease-out;
+	animation-fill-mode: both;
+}
+
+/* ── Outro animations (on chat-message) ──────────────────────────── */
+@keyframes ck-outro-fade {
+	from { opacity: 1; }
+	to { opacity: 0; }
+}
+.outro-fade {
+	animation-name: ck-outro-fade;
+	animation-timing-function: ease-in;
+	animation-fill-mode: both;
+}
+
+@keyframes ck-outro-slide-left {
+	from { opacity: 1; transform: translateX(0); }
+	to { opacity: 0; transform: translateX(-1rem); }
+}
+.outro-slide-left {
+	animation-name: ck-outro-slide-left;
+	animation-timing-function: ease-in;
+	animation-fill-mode: both;
+}
+
+@keyframes ck-outro-slide-right {
+	from { opacity: 1; transform: translateX(0); }
+	to { opacity: 0; transform: translateX(1rem); }
+}
+.outro-slide-right {
+	animation-name: ck-outro-slide-right;
+	animation-timing-function: ease-in;
+	animation-fill-mode: both;
+}
+
+@keyframes ck-outro-slide-up {
+	from { opacity: 1; transform: translateY(0); }
+	to { opacity: 0; transform: translateY(-1rem); }
+}
+.outro-slide-up {
+	animation-name: ck-outro-slide-up;
+	animation-timing-function: ease-in;
+	animation-fill-mode: both;
+}
+
+@keyframes ck-outro-pop {
+	from { opacity: 1; transform: scale(1); }
+	to { opacity: 0; transform: scale(0.9); }
+}
+.outro-pop {
+	animation-name: ck-outro-pop;
+	animation-timing-function: ease-in;
+	animation-fill-mode: both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.anim-drift, .anim-slide-left, .anim-slide-right, .anim-slide-up,
+	.anim-fade, .anim-pop,
+	chat-message:has(message-container.anim-fade) tail-container {
+		animation: none;
+	}
+}
+
+/* ── Achievement badge shelf (inline header) ─────────────────────── */
+badge-shelf {
+	display: flex;
+	align-items: center;
+	flex-wrap: nowrap;
+	gap: var(--spacing-xxs);
+	min-width: 0;
+	max-width: 100%;
+	width: 100%;
+	overflow: hidden;
+}
+
+badge-shelf[hidden] {
+	display: none;
+}
+
+/* Fixed six-column slot grid: badge_1..badge_6 always occupy their own fixed
+   1:1 square cells so empty slots stay visible and badge order stays stable. */
+badge-slot-grid {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	grid-auto-rows: auto;
+	gap: var(--spacing-xxs);
+	width: min(100%, calc(var(--ck-badge-slot-size) * 6 + var(--spacing-xxs) * 5));
+	max-width: 100%;
+	flex: 0 1 auto;
+	min-width: 0;
+}
+
+badge-slot {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box !important;
+	width: 100% !important;
+	height: auto !important;
+	aspect-ratio: 1 / 1 !important;
+	min-width: 0;
+	padding: 0;
+	border-radius: 0.2rem;
+	font-size: 0.55rem;
+	line-height: 1;
+	overflow: hidden;
+	flex: 0 0 auto;
+}
+
+badge-slot-label {
+	display: block;
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+badge-slot.is-filled {
+	background-color: var(--ck-badge-slot-bg);
+	color: var(--ck-badge-slot-fg);
+	padding: 0 var(--spacing-xxs);
+	width: 100% !important;
+	height: auto !important;
+	aspect-ratio: 1 / 1 !important;
+	min-width: 0;
+	border-radius: var(--ck-radius-sm, 0.3rem);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+badge-slot.is-empty {
+	width: 100% !important;
+	height: auto !important;
+	aspect-ratio: 1 / 1 !important;
+	background-color: var(--ck-badge-slot-empty-bg);
+	border: 0.0625rem dashed var(--ck-badge-slot-empty-border);
+	box-sizing: border-box !important;
+}
+
+username {
+	cursor: pointer;
+}
+
+username[data-profile-openable="1"]:hover {
+	text-decoration: underline;
+}
+
+/* ── Public profile card modal ───────────────────────────────────── */
+.ck-profile-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--spacing-m);
+	box-sizing: border-box;
+}
+
+.ck-profile-modal[hidden] {
+	display: none;
+}
+
+.ck-profile-backdrop {
+	position: absolute;
+	inset: 0;
+	background: var(--ck-profile-backdrop);
+}
+
+.ck-profile-card {
+	position: relative;
+	z-index: 1;
+	min-width: 16rem;
+	max-width: min(28rem, calc(100vw - var(--spacing-l)));
+	max-height: calc(100vh - var(--spacing-l));
+	overflow: auto;
+	padding: var(--spacing-m);
+	box-sizing: border-box;
+	background: var(--ck-profile-bg);
+	color: var(--ck-profile-fg);
+	border: var(--ck-border-width) solid var(--ck-profile-border);
+	border-radius: var(--ck-radius);
+	box-shadow: var(--ck-shadow);
+	font-family: var(--ck-font);
+}
+
+.ck-profile-close {
+	position: absolute;
+	top: var(--spacing-xs);
+	right: var(--spacing-xs);
+	width: var(--spacing-l);
+	height: var(--spacing-l);
+	padding: 0;
+	border: 0;
+	border-radius: var(--ck-radius-sm);
+	background: transparent;
+	color: var(--ck-profile-fg);
+	font-size: var(--spacing-m);
+	line-height: 1;
+	cursor: pointer;
+}
+
+.ck-profile-close:hover {
+	background: var(--ck-badge-shelf-bg);
+}
+
+.ck-profile-title {
+	margin: 0 var(--spacing-l) var(--spacing-s) 0;
+	font-size: 1.1rem;
+	font-weight: bolder;
+	color: var(--ck-profile-fg);
+	overflow-wrap: anywhere;
+}
+
+.ck-profile-stats {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--spacing-xs) var(--spacing-s);
+	margin-bottom: var(--spacing-m);
+}
+
+.ck-profile-stat {
+	display: flex;
+	flex-direction: column;
+	gap: var(--spacing-xxs);
+	min-width: 0;
+}
+
+.ck-profile-stat-label {
+	font-size: 0.7rem;
+	color: var(--ck-profile-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.ck-profile-stat-value {
+	font-size: 0.95rem;
+	font-weight: bolder;
+	overflow-wrap: anywhere;
+}
+
+.ck-profile-shelf-title {
+	margin: 0 0 var(--spacing-xs) 0;
+	font-size: 0.7rem;
+	color: var(--ck-profile-muted);
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.ck-profile-shelf {
+	display: grid;
+	grid-template-columns: repeat(6, var(--ck-profile-badge-slot-size));
+	grid-auto-rows: var(--ck-profile-badge-slot-size);
+	gap: var(--spacing-xs);
+	justify-content: start;
+}
+
+.ck-profile-shelf badge-slot {
+	box-sizing: border-box !important;
+	width: var(--ck-profile-badge-slot-size) !important;
+	height: var(--ck-profile-badge-slot-size) !important;
+	aspect-ratio: 1 / 1 !important;
+	min-height: 0;
+	border-radius: var(--ck-radius-sm);
+	font-size: 0.7rem;
+	text-align: center;
+	padding: var(--spacing-xxs);
+	flex-direction: column;
+	gap: var(--spacing-xxs);
+	white-space: normal;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+}
+
+.ck-profile-shelf badge-slot.is-empty {
+	color: var(--ck-profile-muted);
+}
+
+.ck-profile-slot-name {
+	font-weight: bolder;
+	line-height: 1.1;
+}
+
+.ck-profile-slot-id {
+	font-size: 0.6rem;
+	color: var(--ck-profile-muted);
+	line-height: 1.1;
+	overflow-wrap: anywhere;
+}
+
+.ck-profile-message {
+	font-size: var(--spacing-m);
+	color: var(--ck-profile-fg);
+}

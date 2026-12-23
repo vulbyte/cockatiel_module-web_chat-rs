@@ -1,0 +1,249 @@
+/* flatline — restrained minimalism: near-monochrome, hairline borders,
+ * generous whitespace, flat surfaces, no shadows, one quiet accent. */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Geist', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #ededed;
+  --ck-muted: rgba(255, 255, 255, 0.5);
+  --ck-accent: #8fb8ff;
+  --ck-accent-2: #ff9a9a;
+
+  --ck-border: rgba(255, 255, 255, 0.14);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.375rem;
+  --ck-radius-sm: 0.25rem;
+  --ck-shadow: none;
+
+  --ck-overlay-bg: rgba(26, 26, 28, 0.86);
+
+  --ck-head-bg: rgba(255, 255, 255, 0.035);
+  --ck-head-fg: #f0f0f0;
+  --ck-head-blend: normal;
+  --ck-body-bg: rgba(255, 255, 255, 0.02);
+  --ck-body-fg: #dcdcdc;
+  --ck-name-fg: #f5f5f5;
+
+  --ck-platform-bg: transparent;
+  --ck-platform-fg: #cfcfcf;
+  --ck-badge-bg: transparent;
+  --ck-badge-fg: #cfcfcf;
+  --ck-badge-panel-bg: transparent;
+  --ck-rank-bg: transparent;
+  --ck-rank-fg: #bdbdbd;
+  --ck-rank-font: 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: transparent;
+  --ck-donation-fg: var(--ck-accent);
+  --ck-command-bg: rgba(255, 255, 255, 0.04);
+  --ck-command-fg: #cfcfcf;
+  --ck-flag-key: #9db8d6;
+
+  --ck-avatar-radius: 0.25rem;
+  --ck-texture: none;
+
+  --fl-line: rgba(255, 255, 255, 0.5);
+  --fl-accent-l: 62%;
+  --fl-accent-s: 72%;
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Geist', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #1a1a1a;
+  --ck-muted: rgba(0, 0, 0, 0.5);
+  --ck-accent: #2f5bd0;
+  --ck-accent-2: #c0392b;
+
+  --ck-border: rgba(0, 0, 0, 0.1);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.375rem;
+  --ck-radius-sm: 0.25rem;
+  --ck-shadow: none;
+
+  --ck-overlay-bg: rgba(250, 250, 248, 0.9);
+
+  --ck-head-bg: rgba(0, 0, 0, 0.02);
+  --ck-head-fg: #141414;
+  --ck-head-blend: normal;
+  --ck-body-bg: rgba(0, 0, 0, 0.012);
+  --ck-body-fg: #2a2a2a;
+  --ck-name-fg: #111111;
+
+  --ck-platform-bg: transparent;
+  --ck-platform-fg: #4a4a4a;
+  --ck-badge-bg: transparent;
+  --ck-badge-fg: #4a4a4a;
+  --ck-badge-panel-bg: transparent;
+  --ck-rank-bg: transparent;
+  --ck-rank-fg: #555555;
+  --ck-rank-font: 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: transparent;
+  --ck-donation-fg: var(--ck-accent);
+  --ck-command-bg: rgba(0, 0, 0, 0.03);
+  --ck-command-fg: #3a3a3a;
+  --ck-flag-key: #2f5bd0;
+
+  --ck-avatar-radius: 0.25rem;
+  --ck-texture: none;
+
+  --fl-line: rgba(0, 0, 0, 0.45);
+  --fl-accent-l: 44%;
+  --fl-accent-s: 68%;
+}
+
+/* ── layout: airy, flat, no chrome ──────────────────────────────────── */
+chat-message {
+  padding: 0.85rem 1.5rem;
+}
+
+tail-container {
+  /* No negative margin: the tail meets the head edge without sliding under
+   * the message, so the synced anim-fade opacity can't bleed through. */
+  position: relative;
+  z-index: 0;
+  margin-top: 1rem;
+  margin-right: 0;
+}
+
+message-head {
+  padding: 0.6rem 1rem;
+  border-radius: var(--ck-radius);
+  background-image: none;
+  box-shadow: none;
+}
+
+message-body {
+  position: relative;
+  border-radius: var(--ck-radius);
+  margin-top: 0.2rem;
+  padding: 1rem 1.1rem 1rem;
+  line-height: 1.5;
+  background-image: none;
+}
+
+/* ── restrained type hierarchy ──────────────────────────────────────── */
+username {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.01rem;
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+  background: transparent;
+  border: 0;
+  padding-left: 0.35rem;
+  padding-right: 0.35rem;
+}
+
+platform-info::before {
+  content: "·";
+  margin-right: 0.35rem;
+  color: var(--ck-muted);
+}
+
+user-perms {
+  color: var(--ck-muted);
+}
+
+user-rank-container {
+  color: var(--ck-muted);
+}
+
+donation-container {
+  border: var(--ck-border-width) solid var(--ck-accent);
+}
+
+user-score-label,
+merit-label {
+  color: var(--ck-muted);
+  font-weight: 400;
+}
+
+badge-container {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+command {
+  background: transparent;
+  border-left: 0.125rem solid var(--ck-border);
+  border-radius: 0;
+  color: var(--ck-muted);
+  padding: 0.2rem 0.6rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+}
+
+icon-container {
+  position: relative;
+  border: var(--ck-border-width) solid var(--ck-border);
+}
+
+/* quiet breathing hairline just inside each avatar */
+icon-container::after {
+  content: "";
+  position: absolute;
+  inset: 0.15rem;
+  border: 0.0625rem solid hsl(var(--ck-hue, 210) var(--fl-accent-s) var(--fl-accent-l) / 0.65);
+  border-radius: inherit;
+  pointer-events: none;
+  /* `both` fills the 0% frame during a positive --ck-delay so the line never
+   * flashes at full opacity before the loop starts. 0%/100% are identical. */
+  animation: fl-breathe var(--ck-speed, 4s) ease-in-out var(--ck-delay, 0s) infinite both;
+}
+
+@keyframes fl-breathe {
+  0%, 100% { opacity: 0.15; transform: scale(0.98); }
+  50% { opacity: 0.75; transform: scale(1); }
+}
+
+/* ── overlay chrome stays hairline + flat ───────────────────────────── */
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: var(--ck-border-width) solid var(--ck-border);
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  message-container,
+  chat-message {
+    animation: none !important;
+    transition: none !important;
+  }
+  chat-message {
+    transform: none !important;
+  }
+  icon-container::after {
+    animation: none !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 2.6s;
+  --ck-aged-transform: translateY(-0.2rem);
+  --ck-aged-filter: none;
+}
+
+message-body {
+  border-left: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 60%, var(--fl-line));
+}
+tail-container {
+  background-color: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 45%, var(--ck-mix-bg));
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 60%, var(--fl-line));
+  outline-offset: -0.125rem;
+}

@@ -1,0 +1,359 @@
+/* tombstone — carved graveyard stone derived from runestone.
+ * Square stone icons (no polygon frame or rotation), marble user-info panels
+ * with coloured engraved lettering, and rough broken-stone message bodies with
+ * a jagged bottom edge. Dark = weathered slate; light = white marble / pale
+ * stone with dark carved text. */
+
+/* ── Dark (fallback + explicit dark) ─────────────────────────────────── */
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Cinzel', var(--ck-font-fallback, serif);
+  --ck-font-mono: 'IM Fell English', var(--ck-font-fallback, serif);
+
+  --ck-fg: #e6e2d6;
+  --ck-muted: rgba(230, 226, 214, 0.58);
+  --ck-accent: #c9d1dc;
+  --ck-accent-2: #8fa3b8;
+
+  --ck-border: rgba(8, 8, 10, 0.85);
+  --ck-border-width: 0.12rem;
+  --ck-radius: 0.35rem;
+  --ck-radius-sm: 0.15rem;
+  --ck-shadow: 0 0.18rem 0 rgba(0, 0, 0, 0.55);
+
+  --ck-overlay-bg: rgba(18, 18, 21, 0.94);
+
+  --ck-head-bg: #24252a;
+  --ck-head-fg: #ece6d8;
+  --ck-head-blend: normal;
+  --ck-body-bg: #3a3c41;
+  --ck-body-fg: #eae5d8;
+  --ck-name-fg: #d9d2c2;
+
+  --ck-platform-bg: #c9c0a8;
+  --ck-platform-fg: #2f2a20;
+  --ck-badge-bg: #bdb39a;
+  --ck-badge-fg: #262116;
+  --ck-badge-panel-bg: #1a1b1e;
+  --ck-rank-bg: #7d6230;
+  --ck-rank-fg: #f2e6c6;
+  --ck-rank-font: 'IM Fell English', serif;
+  --ck-donation-bg: #a56e2d;
+  --ck-donation-fg: #201708;
+  --ck-command-bg: #141518;
+  --ck-command-fg: #d8c9a6;
+  --ck-flag-key: #b9c3d0;
+
+  --ck-avatar-radius: 0.3rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+  --ck-texture: none;
+  --ck-grain: none;
+
+  --ts-marble-vein: rgba(206, 214, 226, 0.16);
+  --ts-marble-vein-2: rgba(137, 150, 170, 0.14);
+  --ts-marble-highlight: rgba(255, 255, 255, 0.09);
+  --ts-marble-edge: rgba(4, 4, 6, 0.8);
+  --ts-stone-edge: rgba(4, 4, 6, 0.75);
+  --ts-carve-shadow: rgba(0, 0, 0, 0.85);
+  --ts-carve-light: rgba(255, 255, 255, 0.14);
+  --ts-stone-lo: rgba(0, 0, 0, 0.5);
+  --ts-stone-hi: rgba(255, 255, 255, 0.12);
+  --ts-rough-light: rgba(255, 255, 255, 0.08);
+  --ts-rough-dark: rgba(0, 0, 0, 0.16);
+  --ts-rough-line: rgba(0, 0, 0, 0.12);
+  --ts-drop: drop-shadow(0.25rem 0.3rem 0 rgba(0, 0, 0, 0.45));
+  --ts-icon-bg: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Light: white marble / pale broken stone ─────────────────────────── */
+:root[data-mode="light"] {
+  --ck-font: 'Cinzel', var(--ck-font-fallback, serif);
+  --ck-font-mono: 'IM Fell English', var(--ck-font-fallback, serif);
+
+  --ck-fg: #2c2923;
+  --ck-muted: rgba(44, 41, 35, 0.58);
+  --ck-accent: #6f7887;
+  --ck-accent-2: #4b5c72;
+
+  --ck-border: rgba(80, 74, 64, 0.6);
+  --ck-border-width: 0.12rem;
+  --ck-radius: 0.35rem;
+  --ck-radius-sm: 0.15rem;
+  --ck-shadow: 0 0.16rem 0 rgba(90, 82, 68, 0.35);
+
+  --ck-overlay-bg: rgba(244, 241, 234, 0.95);
+
+  --ck-head-bg: #f3f1eb;
+  --ck-head-fg: #25221c;
+  --ck-head-blend: normal;
+  --ck-body-bg: #f1efe8;
+  --ck-body-fg: #2a2721;
+  --ck-name-fg: #3b2f1e;
+
+  --ck-platform-bg: #e8e2d2;
+  --ck-platform-fg: #3a3326;
+  --ck-badge-bg: #c4bba4;
+  --ck-badge-fg: #2c2719;
+  --ck-badge-panel-bg: #d8d2c4;
+  --ck-rank-bg: #8a6a2c;
+  --ck-rank-fg: #f8efd8;
+  --ck-rank-font: 'IM Fell English', serif;
+  --ck-donation-bg: #a56a26;
+  --ck-donation-fg: #fbf1d8;
+  --ck-command-bg: #2f2b24;
+  --ck-command-fg: #ddd2b6;
+  --ck-flag-key: #5c6a7c;
+
+  --ck-avatar-radius: 0.3rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+  --ck-texture: none;
+  --ck-grain: none;
+
+  --ts-marble-vein: rgba(120, 128, 142, 0.3);
+  --ts-marble-vein-2: rgba(168, 174, 184, 0.28);
+  --ts-marble-highlight: rgba(255, 255, 255, 0.85);
+  --ts-marble-edge: rgba(105, 100, 92, 0.6);
+  --ts-stone-edge: rgba(105, 100, 92, 0.55);
+  --ts-carve-shadow: rgba(0, 0, 0, 0.26);
+  --ts-carve-light: rgba(255, 255, 255, 0.85);
+  --ts-stone-lo: rgba(90, 86, 78, 0.22);
+  --ts-stone-hi: rgba(255, 255, 255, 0.75);
+  --ts-rough-light: rgba(255, 255, 255, 0.65);
+  --ts-rough-dark: rgba(70, 64, 56, 0.1);
+  --ts-rough-line: rgba(70, 64, 56, 0.1);
+  --ts-drop: drop-shadow(0.2rem 0.25rem 0 rgba(80, 72, 60, 0.28));
+  --ts-icon-bg: rgba(0, 0, 0, 0.04);
+}
+
+/* ── Structure ───────────────────────────────────────────────────────── */
+chat-message {
+  padding: 0.55rem 0.5rem;
+  transform: rotate(var(--ck-rot, 0deg));
+  transform-origin: center left;
+}
+
+message-container {
+  translate: var(--ck-ox, 0) var(--ck-oy, 0);
+}
+
+/* ── Marble user-info panel with coloured engraved lettering ─────────── */
+chat-message[data-head-color="1"] message-head {
+  background-color: var(--ck-head-bg);
+}
+
+message-head {
+  position: relative;
+  overflow: hidden;
+  border: 0.0625rem solid var(--ts-marble-edge);
+  border-radius: 0.5rem 0.5rem 0.22rem 0.22rem;
+  background-color: var(--ck-head-bg);
+  background-image:
+    radial-gradient(120% 85% at 12% 18%, transparent 0 42%, var(--ts-marble-vein) 43% 44.5%, transparent 45.5%),
+    radial-gradient(95% 70% at 82% 72%, transparent 0 38%, var(--ts-marble-vein-2) 39% 40.5%, transparent 41.5%),
+    radial-gradient(75% 120% at 46% 118%, transparent 0 47%, var(--ts-marble-vein) 48% 49.5%, transparent 50.5%),
+    linear-gradient(135deg, var(--ts-marble-highlight), transparent 42%),
+    linear-gradient(90deg, color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 16%, transparent), transparent 48%);
+  background-size: 160% 160%, 150% 150%, 150% 150%, 100% 100%, 100% 100%;
+  box-shadow:
+    inset 0 0.1rem 0 var(--ts-carve-light),
+    inset 0.1rem 0 0 var(--ts-stone-hi),
+    inset 0 -0.16rem 0 var(--ts-stone-lo),
+    inset -0.12rem 0 0 var(--ts-stone-lo),
+    var(--ck-shadow);
+  text-shadow:
+    0 0.06rem 0 var(--ts-carve-shadow),
+    0 -0.04rem 0 var(--ts-carve-light);
+}
+
+/* ── Square stone icon (no polygon frame, no rotation) ───────────────── */
+icon-container {
+  border: 0.09rem solid var(--ts-stone-edge);
+  border-radius: var(--ck-avatar-radius);
+  clip-path: none;
+  transform: none;
+  background-color: var(--ts-icon-bg);
+  box-shadow:
+    inset 0 0.08rem 0 var(--ts-carve-light),
+    inset 0 -0.1rem 0 var(--ts-stone-lo),
+    0 0.12rem 0 rgba(0, 0, 0, 0.4);
+}
+
+icon-container > img,
+icon-container > .avatar-initial {
+  transform: none;
+  border-radius: var(--ck-avatar-radius);
+}
+
+/* ── Rough broken-stone body with jagged bottom edge ─────────────────── */
+message-body {
+  position: relative;
+  border: 0.0625rem solid var(--ts-stone-edge);
+  border-bottom-color: transparent;
+  border-radius: 0.16rem 0.16rem 0.2rem 0.2rem;
+  padding-bottom: calc(var(--spacing-m) + 0.8rem);
+  background-color: var(--ck-body-bg);
+  background-image:
+    radial-gradient(circle at 20% 30%, var(--ts-rough-light) 0 0.055rem, transparent 0.065rem),
+    radial-gradient(circle at 70% 65%, var(--ts-rough-dark) 0 0.08rem, transparent 0.09rem),
+    repeating-linear-gradient(
+      118deg,
+      transparent 0,
+      transparent 0.55rem,
+      var(--ts-rough-line) 0.55rem,
+      var(--ts-rough-line) 0.62rem,
+      transparent 0.62rem,
+      transparent 1.35rem
+    ),
+    linear-gradient(160deg, var(--ts-rough-light), transparent 32%, var(--ts-rough-dark) 100%);
+  background-size: 0.75rem 0.9rem, 1.1rem 1.3rem, 100% 100%, 100% 100%;
+  box-shadow:
+    inset 0 0.12rem 0 var(--ts-stone-hi),
+    inset 0.12rem 0 0 var(--ts-stone-hi),
+    inset 0 -0.16rem 0 var(--ts-stone-lo),
+    inset -0.12rem 0 0 var(--ts-stone-lo);
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 74%,
+    97% 81%,
+    99% 87%,
+    95% 92%,
+    97% 100%,
+    91% 95%,
+    86% 100%,
+    80% 94%,
+    73% 98%,
+    68% 92%,
+    61% 97%,
+    55% 91%,
+    49% 96%,
+    43% 90%,
+    36% 95%,
+    30% 89%,
+    23% 94%,
+    17% 88%,
+    11% 93%,
+    6% 87%,
+    2% 91%,
+    0% 83%
+  );
+  filter: var(--ts-drop);
+}
+
+/* ── Engraved coloured lettering ─────────────────────────────────────── */
+username {
+  color: var(--ck-user-fg, var(--ck-name-color, var(--ck-head-fg)));
+  font-weight: 700;
+  letter-spacing: 0.04rem;
+  text-shadow:
+    0 0.08rem 0 var(--ts-carve-shadow),
+    0 -0.05rem 0 var(--ts-carve-light);
+}
+
+user-score-container {
+  color: var(--ck-head-fg);
+}
+
+user-score-value,
+merit-display {
+  color: var(--ck-user-fg, var(--ck-name-color, var(--ck-head-fg)));
+  text-shadow:
+    0 0.06rem 0 var(--ts-carve-shadow),
+    0 -0.04rem 0 var(--ts-carve-light);
+}
+
+/* ── Carved stone chips ──────────────────────────────────────────────── */
+platform-info {
+  border: 0.0625rem solid var(--ts-stone-edge);
+  box-shadow:
+    inset 0 0.06rem 0 var(--ts-carve-light),
+    inset 0 -0.06rem 0 var(--ts-stone-lo);
+}
+
+user-perms {
+  border: 0.0625rem solid var(--ts-stone-edge);
+  box-shadow:
+    inset 0 0.06rem 0 var(--ts-carve-light),
+    inset 0 -0.08rem 0 var(--ts-stone-lo);
+}
+
+user-rank-container {
+  border: 0.0625rem solid var(--ts-stone-edge);
+  box-shadow:
+    inset 0 0.08rem 0 var(--ts-carve-light),
+    inset 0 -0.1rem 0 var(--ts-stone-lo),
+    0 0.1rem 0 var(--ts-stone-lo);
+}
+
+donation-container {
+  border: 0.0625rem solid var(--ts-stone-edge);
+  box-shadow:
+    inset 0 0.08rem 0 var(--ts-carve-light),
+    inset 0 -0.1rem 0 var(--ts-stone-lo);
+}
+
+badge-container {
+  border: 0.09rem solid var(--ts-stone-edge);
+  border-radius: 0.15rem;
+  box-shadow:
+    inset 0 0.1rem 0 var(--ts-carve-light),
+    inset 0 -0.14rem 0 var(--ts-stone-lo),
+    0 0.12rem 0 var(--ts-stone-lo);
+}
+
+command {
+  border: 0.0625rem solid var(--ts-stone-edge);
+  box-shadow:
+    inset 0 0.08rem 0 var(--ts-carve-light),
+    inset 0 -0.1rem 0 var(--ts-stone-lo);
+}
+
+/* ── Chrome ──────────────────────────────────────────────────────────── */
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.0625rem solid var(--ck-border);
+  box-shadow: var(--ck-shadow);
+}
+
+#status {
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+}
+
+#theme-bar,
+.ck-dropdown {
+  border-radius: 0.2rem;
+}
+
+/* ── Motion ──────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  chat-message,
+  message-container {
+    animation: none !important;
+    transition: none !important;
+  }
+  chat-message {
+    transform: none !important;
+  }
+  message-container {
+    translate: 0 0 !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 2.8s;
+  --ck-aged-transform: translateY(0.6rem) scale(0.96);
+  --ck-aged-filter: blur(0.1rem) grayscale(0.4);
+}
+
+message-head {
+  border-bottom: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 60%, var(--ts-stone-edge));
+}
+username {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ts-stone-edge));
+  text-decoration-thickness: 0.09rem;
+  text-underline-offset: 0.18rem;
+}

@@ -1,0 +1,148 @@
+/* gnome50 — GNOME Adwaita: rounded cards, generous radii, clean Adwaita Sans /
+ * Cantarell type and the GNOME blue accent. Static (no motion). */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Adwaita Sans', 'Cantarell', 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Adwaita Mono', 'JetBrains Mono', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #ffffff;
+  --ck-muted: rgba(255, 255, 255, 0.55);
+  --ck-accent: #3584e4;
+  --ck-accent-2: #f66151;
+
+  --ck-border: rgba(255, 255, 255, 0.1);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.75rem;
+  --ck-radius-sm: 0.5rem;
+  --ck-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.3);
+
+  --ck-overlay-bg: rgba(36, 36, 36, 0.94);
+
+  --ck-head-bg: rgba(48, 48, 48, 0.94);
+  --ck-head-fg: #ffffff;
+  --ck-head-blend: normal;
+  --ck-body-bg: rgba(36, 36, 36, 0.94);
+  --ck-body-fg: #ffffff;
+  --ck-name-fg: #ffffff;
+
+  --ck-platform-bg: rgba(255, 255, 255, 0.08);
+  --ck-platform-fg: #ffffff;
+  --ck-badge-bg: rgba(53, 132, 228, 0.25);
+  --ck-badge-fg: #cfe3ff;
+  --ck-badge-panel-bg: rgba(0, 0, 0, 0.25);
+  --ck-rank-bg: #3584e4;
+  --ck-rank-fg: #ffffff;
+  --ck-rank-font: 'Adwaita Sans', 'Cantarell', 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #3584e4;
+  --ck-donation-fg: #ffffff;
+  --ck-command-bg: rgba(0, 0, 0, 0.3);
+  --ck-command-fg: #cfe3ff;
+  --ck-flag-key: #99c1f1;
+
+  --ck-avatar-radius: 100%;
+  --ck-texture: none;
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'Adwaita Sans', 'Cantarell', 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Adwaita Mono', 'JetBrains Mono', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #2e3436;
+  --ck-muted: rgba(46, 52, 54, 0.6);
+  --ck-accent: #3584e4;
+  --ck-accent-2: #e01b24;
+
+  --ck-border: rgba(0, 0, 0, 0.1);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.75rem;
+  --ck-radius-sm: 0.5rem;
+  --ck-shadow: 0 0.15rem 0.4rem rgba(0, 0, 0, 0.12);
+
+  --ck-overlay-bg: rgba(250, 250, 250, 0.95);
+
+  --ck-head-bg: #ffffff;
+  --ck-head-fg: #2e3436;
+  --ck-head-blend: normal;
+  --ck-body-bg: #f6f6f6;
+  --ck-body-fg: #2e3436;
+  --ck-name-fg: #2e3436;
+
+  --ck-platform-bg: rgba(0, 0, 0, 0.06);
+  --ck-platform-fg: #2e3436;
+  --ck-badge-bg: rgba(53, 132, 228, 0.15);
+  --ck-badge-fg: #1c5fb8;
+  --ck-badge-panel-bg: rgba(0, 0, 0, 0.06);
+  --ck-rank-bg: #3584e4;
+  --ck-rank-fg: #ffffff;
+  --ck-rank-font: 'Adwaita Sans', 'Cantarell', 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #3584e4;
+  --ck-donation-fg: #ffffff;
+  --ck-command-bg: rgba(0, 0, 0, 0.05);
+  --ck-command-fg: #2e3436;
+  --ck-flag-key: #1c71d8;
+
+  --ck-avatar-radius: 100%;
+  --ck-texture: none;
+}
+
+/* ── Adwaita cards ──────────────────────────────────────────────────── */
+chat-message {
+  padding: 0.7rem 0.8rem;
+}
+
+message-head {
+  border-radius: var(--ck-radius) var(--ck-radius) 0.3rem var(--ck-radius);
+  box-shadow: inset 0 0.0625rem 0 rgba(255, 255, 255, 0.1);
+}
+
+message-body {
+  margin-top: 0.2rem;
+  border-radius: 0.3rem var(--ck-radius) var(--ck-radius) var(--ck-radius);
+  color: var(--ck-body-fg);
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+/* ── Adwaita controls ───────────────────────────────────────────────── */
+username {
+  font-weight: 700;
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-radius);
+}
+
+badge-container {
+  background: transparent;
+}
+
+command {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-radius-sm);
+}
+
+icon-container {
+  border: 0.0625rem solid var(--ck-border);
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  box-shadow: var(--ck-shadow);
+}
+
+message-head {
+  border-left: 0.2rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ck-accent));
+}
+tail-container {
+  background-color: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 45%, var(--ck-mix-bg));
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ck-accent));
+  outline-offset: -0.125rem;
+}

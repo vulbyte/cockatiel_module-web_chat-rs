@@ -1,0 +1,235 @@
+/* thought-bubble — soft cloud-like bubbles with a curved "(" tail on the left. */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Nunito', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'JetBrains Mono', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #f5f3ff;
+  --ck-muted: rgba(237, 233, 254, 0.62);
+  --ck-accent: #a5b4fc;
+  --ck-accent-2: #f472b6;
+
+  --ck-border: rgba(199, 210, 254, 0.38);
+  --ck-border-width: 0.1rem;
+  --ck-radius: 1.6rem;
+  --ck-radius-sm: 0.95rem;
+  --ck-shadow: 0 0.3rem 0.95rem rgba(15, 23, 42, 0.42);
+
+  --ck-overlay-bg: rgba(23, 20, 43, 0.82);
+
+  --ck-head-bg: transparent;
+  --ck-head-fg: #f5f3ff;
+  --ck-head-blend: normal;
+  --ck-body-bg: #eef2ff;
+  --ck-body-fg: #1e1b4b;
+  --ck-name-fg: #c7d2fe;
+
+  --ck-platform-bg: rgba(165, 180, 252, 0.2);
+  --ck-platform-fg: #c7d2fe;
+  --ck-badge-bg: rgba(255, 255, 255, 0.12);
+  --ck-badge-fg: #f5f3ff;
+  --ck-badge-panel-bg: transparent;
+  --ck-rank-bg: rgba(165, 180, 252, 0.2);
+  --ck-rank-fg: #dbe4ff;
+  --ck-rank-font: 'Nunito', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #a5b4fc;
+  --ck-donation-fg: #1e1b4b;
+  --ck-command-bg: rgba(30, 27, 75, 0.18);
+  --ck-command-fg: #1e1b4b;
+  --ck-flag-key: #6366f1;
+
+  --ck-avatar-radius: 50%;
+  --ck-texture: none;
+
+  --tb-bubble: #eef2ff;
+  --tb-line: rgba(99, 102, 241, 0.62);
+  --tb-tail: #818cf8;
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'Nunito', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'JetBrains Mono', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #1e1b4b;
+  --ck-muted: rgba(49, 46, 129, 0.6);
+  --ck-accent: #4f46e5;
+  --ck-accent-2: #db2777;
+
+  --ck-border: rgba(99, 102, 241, 0.26);
+  --ck-border-width: 0.1rem;
+  --ck-radius: 1.6rem;
+  --ck-radius-sm: 0.95rem;
+  --ck-shadow: 0 0.3rem 0.85rem rgba(79, 70, 229, 0.16);
+
+  --ck-overlay-bg: rgba(248, 247, 255, 0.88);
+
+  --ck-head-bg: transparent;
+  --ck-head-fg: #1e1b4b;
+  --ck-head-blend: normal;
+  --ck-body-bg: #ffffff;
+  --ck-body-fg: #1e1b4b;
+  --ck-name-fg: #4338ca;
+
+  --ck-platform-bg: rgba(79, 70, 229, 0.12);
+  --ck-platform-fg: #4338ca;
+  --ck-badge-bg: rgba(79, 70, 229, 0.1);
+  --ck-badge-fg: #1e1b4b;
+  --ck-badge-panel-bg: transparent;
+  --ck-rank-bg: rgba(79, 70, 229, 0.12);
+  --ck-rank-fg: #4338ca;
+  --ck-rank-font: 'Nunito', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #4f46e5;
+  --ck-donation-fg: #ffffff;
+  --ck-command-bg: rgba(79, 70, 229, 0.08);
+  --ck-command-fg: #1e1b4b;
+  --ck-flag-key: #4f46e5;
+
+  --ck-avatar-radius: 50%;
+  --ck-texture: none;
+
+  --tb-bubble: #ffffff;
+  --tb-line: rgba(99, 102, 241, 0.38);
+  --tb-tail: #6366f1;
+}
+
+/* The curved tail is drawn on the bubble itself; hide the baseline tail. */
+tail-container {
+  display: none;
+}
+
+chat-message {
+  padding: 0.55rem 0.7rem 0.55rem 1.5rem;
+}
+
+message-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+message-head {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0 0.35rem 0 0.75rem;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Rounded thought-cloud bubble. */
+message-body {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: fit-content;
+  max-width: calc(100% - 0.9rem);
+  box-sizing: border-box;
+  margin-left: 0.9rem;
+  padding: 0.9rem 1.3rem 0.85rem 1.45rem;
+  background: var(--tb-bubble);
+  color: var(--ck-body-fg);
+  border: 0.14rem solid var(--tb-line);
+  border-radius: 1.85rem;
+  box-shadow: var(--ck-shadow);
+  line-height: 1.38;
+  overflow: visible;
+  translate: var(--ck-ox, 0rem) var(--ck-oy, 0rem);
+}
+
+/* Thought-bubble tail on the LEFT: a little "(" curve. */
+message-body::after {
+  content: "";
+  position: absolute;
+  left: -0.82rem;
+  bottom: 0.45rem;
+  width: 0.85rem;
+  height: 1.5rem;
+  box-sizing: border-box;
+  border-left: 0.3rem solid var(--tb-tail);
+  border-radius: 85% 0 0 85% / 50% 0 0 50%;
+  transform: rotate(-10deg);
+  background: transparent;
+}
+
+username {
+  color: var(--ck-head-fg);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  border-radius: var(--ck-radius-sm);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+user-rank-container,
+platform-info {
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+}
+
+command {
+  border-radius: 0.85rem;
+  font-size: 0.85rem;
+}
+
+badge-container {
+  background: transparent;
+}
+
+icon-container {
+  border-radius: var(--ck-avatar-radius);
+  box-shadow: 0 0.05rem 0.2rem rgba(0, 0, 0, 0.14);
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border-radius: var(--ck-radius-sm);
+  border: 0.0625rem solid var(--ck-border);
+  backdrop-filter: blur(0.4rem);
+  -webkit-backdrop-filter: blur(0.4rem);
+}
+
+message-container {
+  animation: tb-float var(--ck-speed, 5s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+@keyframes tb-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.1rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  message-container,
+  chat-message,
+  message-body {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    translate: none !important;
+  }
+}
+
+chat-message.ck-aged {
+  --ck-aged-duration: 2.2s;
+  --ck-aged-transform: translateY(-0.4rem) scale(0.94);
+  --ck-aged-filter: blur(0.14rem);
+}
+
+message-body {
+  border-color: color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 40%, var(--tb-line));
+}
+message-body::after {
+  border-left-color: color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--tb-tail));
+}
+username {
+  color: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 42%, var(--ck-mix-fg));
+}

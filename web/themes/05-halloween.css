@@ -1,0 +1,428 @@
+/* 05-halloween — orange/black/purple Halloween night.
+ * Bats, cobwebs, dripping candy-corn trim on message surfaces only.
+ * Dark = night orange/purple; light = muted autumn cream with dark ink. */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Patrick Hand', var(--ck-font-fallback, cursive);
+  --ck-font-mono: 'Special Elite', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: cursive;
+
+  --ck-mix-bg: #000000;
+  --ck-mix-fg: #ffffff;
+
+  --ck-fg: #f4e6c8;
+  --ck-muted: rgba(244, 230, 200, 0.62);
+  --ck-accent: #ff9a3c;
+  --ck-accent-2: #b784ff;
+
+  --ck-border: rgba(255, 150, 50, 0.28);
+  --ck-border-width: 0.125rem;
+  --ck-radius: 0.75rem;
+  --ck-radius-sm: 0.45rem;
+  --ck-shadow: 0 0.25rem 0.7rem rgba(0, 0, 0, 0.5);
+
+  --ck-overlay-bg: rgba(22, 10, 30, 0.9);
+
+  --ck-head-bg: #261233;
+  --ck-head-fg: #ffe6bf;
+  --ck-head-blend: normal;
+  --ck-body-bg: #0c0512;
+  --ck-body-fg: #f4e6c8;
+  --ck-name-fg: #ffb347;
+
+  --ck-platform-bg: #34194a;
+  --ck-platform-fg: #ffcc80;
+  --ck-badge-bg: #3b1e52;
+  --ck-badge-fg: #ffe6bf;
+  --ck-badge-panel-bg: #1e0e2b;
+  --ck-rank-bg: #d96a12;
+  --ck-rank-fg: #1a0b00;
+  --ck-rank-font: 'Bangers', var(--ck-font-fallback, cursive);
+  --ck-donation-bg: #ffb703;
+  --ck-donation-fg: #1a0b00;
+  --ck-command-bg: #0d0613;
+  --ck-command-fg: #ffb347;
+  --ck-flag-key: #ff9a3c;
+
+  --ck-avatar-radius: 0.6rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+  --ck-texture: none;
+  --ck-grain: none;
+
+  --hw-orange: #ff7a18;
+  --hw-orange-soft: #ffb347;
+  --hw-purple: #8b4dff;
+  --hw-purple-deep: #3a1d55;
+  --hw-candy-yellow: #ffd166;
+  --hw-candy-white: #fff3d1;
+  --hw-ink: #1a0d22;
+  --hw-bone: #f4e6c8;
+  --hw-web: rgba(226, 214, 255, 0.22);
+  --hw-glow: rgba(255, 122, 24, 0.32);
+  --hw-drip-a: #ff7a18;
+  --hw-drip-b: #8b4dff;
+  --hw-bat: #b784ff;
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'Patrick Hand', var(--ck-font-fallback, cursive);
+  --ck-font-mono: 'Special Elite', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: cursive;
+
+  --ck-mix-bg: #ffffff;
+  --ck-mix-fg: #000000;
+
+  --ck-fg: #2a1608;
+  --ck-muted: rgba(42, 22, 8, 0.62);
+  --ck-accent: #c2410c;
+  --ck-accent-2: #6d28d9;
+
+  --ck-border: rgba(122, 58, 12, 0.3);
+  --ck-border-width: 0.125rem;
+  --ck-radius: 0.75rem;
+  --ck-radius-sm: 0.45rem;
+  --ck-shadow: 0 0.2rem 0.6rem rgba(60, 30, 10, 0.16);
+
+  --ck-overlay-bg: rgba(255, 246, 230, 0.92);
+
+  --ck-head-bg: #f3d3a1;
+  --ck-head-fg: #2a1205;
+  --ck-head-blend: normal;
+  --ck-body-bg: #fff6e6;
+  --ck-body-fg: #2a1608;
+  --ck-name-fg: #4a1a7a;
+
+  --ck-platform-bg: #fbe8c8;
+  --ck-platform-fg: #7a2a00;
+  --ck-badge-bg: #f6dcb2;
+  --ck-badge-fg: #2a1205;
+  --ck-badge-panel-bg: #e6c18c;
+  --ck-rank-bg: #d95d0c;
+  --ck-rank-fg: #fff8ec;
+  --ck-rank-font: 'Bangers', var(--ck-font-fallback, cursive);
+  --ck-donation-bg: #b45309;
+  --ck-donation-fg: #fff8ec;
+  --ck-command-bg: #2a1608;
+  --ck-command-fg: #ffd9a0;
+  --ck-flag-key: #9a3412;
+
+  --ck-avatar-radius: 0.6rem;
+  --ck-tail-mask: url('../assets/0001-0012.gif');
+  --ck-texture: none;
+  --ck-grain: none;
+
+  --hw-orange: #d9530b;
+  --hw-orange-soft: #f08a24;
+  --hw-purple: #6d28d9;
+  --hw-purple-deep: #c9a8f0;
+  --hw-candy-yellow: #e0a100;
+  --hw-candy-white: #fffaf0;
+  --hw-ink: #2a1608;
+  --hw-bone: #fffaf0;
+  --hw-web: rgba(90, 50, 20, 0.18);
+  --hw-glow: rgba(217, 83, 11, 0.18);
+  --hw-drip-a: #e0630f;
+  --hw-drip-b: #7c3aed;
+  --hw-bat: #6d28d9;
+}
+
+/* ── Message shape ──────────────────────────────────────────────────── */
+chat-message {
+  padding: 0.6rem 0.55rem;
+  transform: rotate(var(--ck-rot, 0deg));
+}
+
+message-container {
+  translate: var(--ck-ox, 0rem) var(--ck-oy, 0rem);
+}
+
+message-head {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.85rem 0.85rem 0.5rem 0.35rem;
+  background-color: var(--ck-head-bg-actual, var(--ck-head-bg));
+  background-image:
+    radial-gradient(
+      circle at 100% 0%,
+      transparent 0 0.36rem,
+      var(--hw-web) 0.37rem 0.41rem,
+      transparent 0.42rem
+    ),
+    repeating-radial-gradient(
+      circle at 100% 0%,
+      transparent 0 0.5rem,
+      var(--hw-web) 0.51rem 0.55rem,
+      transparent 0.56rem
+    ),
+    linear-gradient(180deg, rgba(255, 150, 60, 0.18), transparent 62%),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 0.9rem,
+      rgba(255, 188, 90, 0.08) 0.9rem 1rem
+    );
+  box-shadow:
+    inset 0 0 0 0.0625rem var(--ck-border),
+    inset 0 0 1.2rem var(--hw-glow);
+  animation: ck-hw-flicker calc(4s + var(--ck-noise, 0.5) * 2s) ease-in-out
+    var(--ck-delay, 0s) infinite;
+}
+
+message-body {
+  position: relative;
+  overflow: hidden;
+  border: var(--ck-border-width) solid var(--ck-border);
+  border-radius: 0.45rem 0.9rem 0.85rem 0.7rem;
+  background-color: var(--ck-body-bg);
+  background-image:
+    linear-gradient(
+      180deg,
+      transparent 0 58%,
+      rgba(255, 209, 102, 0.1) 58% 66%,
+      rgba(255, 122, 24, 0.12) 66% 74%,
+      transparent 74%
+    ),
+    radial-gradient(circle at 100% 100%, var(--hw-glow) 0, transparent 44%),
+    radial-gradient(
+      ellipse 42% 34% at 86% 80%,
+      rgba(255, 122, 24, 0.14) 0 58%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 30% 26% at 10% 88%,
+      rgba(139, 77, 255, 0.14) 0 55%,
+      transparent 57%
+    ),
+    var(--ck-grain, none);
+  background-blend-mode: normal, screen, normal, normal, normal;
+  box-shadow:
+    inset 0 0 1.4rem rgba(139, 77, 255, 0.18),
+    inset 0 0 0.5rem rgba(255, 122, 24, 0.2),
+    var(--ck-shadow);
+  padding-top: 1.05rem;
+  color: var(--ck-body-fg);
+}
+
+message-body > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Spooky drips along the top of the message body. */
+message-body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0.5rem;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(circle at 0.55rem 0, var(--hw-drip-a) 0 0.42rem, transparent 0.43rem),
+    radial-gradient(circle at 0.45rem 0, var(--hw-drip-b) 0 0.3rem, transparent 0.31rem);
+  background-size: 1.6rem 0.5rem, 1.9rem 0.5rem;
+  background-position: 0 0, 0.6rem 0;
+  background-repeat: repeat-x;
+  opacity: 0.82;
+}
+
+/* Procedural bat silhouette seeded per message. */
+message-body::after {
+  content: "";
+  position: absolute;
+  top: 1.05rem;
+  right: 0.55rem;
+  width: 1.05rem;
+  height: 0.62rem;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--hw-bat);
+  opacity: 0.3;
+  clip-path: polygon(
+    50% 38%,
+    62% 48%,
+    72% 30%,
+    83% 42%,
+    100% 36%,
+    88% 62%,
+    68% 58%,
+    58% 78%,
+    50% 68%,
+    42% 78%,
+    32% 58%,
+    12% 62%,
+    0 36%,
+    17% 42%,
+    28% 30%,
+    38% 48%
+  );
+  transform: rotate(calc(var(--ck-spin, 0deg) * 0.35));
+}
+
+/* ── Text / pills ───────────────────────────────────────────────────── */
+username {
+  font-family: 'Bangers', var(--ck-font-fallback, cursive);
+  font-weight: 400;
+  letter-spacing: 0.04rem;
+  color: color-mix(
+    in oklab,
+    var(--ck-user-color, var(--hw-orange)) 38%,
+    var(--ck-mix-fg)
+  );
+  text-decoration: underline 0.075rem wavy
+    var(--ck-user-color-comp, var(--hw-purple));
+  text-underline-offset: 0.14rem;
+  text-shadow:
+    0 0.05rem 0 rgba(0, 0, 0, 0.35),
+    0 0 0.5rem rgba(255, 122, 24, 0.22);
+}
+
+platform-info {
+  box-shadow: inset 0 0 0.4rem rgba(255, 150, 50, 0.18);
+  font-family: 'Special Elite', var(--ck-font-fallback, monospace);
+}
+
+user-perms {
+  background-color: color-mix(
+    in oklab,
+    var(--ck-perm-color, var(--ck-badge-bg)) 45%,
+    var(--ck-mix-bg)
+  );
+  color: color-mix(
+    in oklab,
+    var(--ck-perm-color, var(--ck-badge-fg)) 50%,
+    var(--ck-mix-fg)
+  );
+  box-shadow: inset 0 0 0 0.0625rem rgba(255, 150, 50, 0.25);
+}
+
+user-rank-container {
+  font-family: var(--ck-rank-font);
+  letter-spacing: 0.03rem;
+  background-color: color-mix(
+    in oklab,
+    var(--ck-rank-color, var(--ck-rank-bg)) 45%,
+    var(--ck-mix-bg)
+  );
+  color: color-mix(
+    in oklab,
+    var(--ck-rank-color, var(--ck-rank-fg)) 52%,
+    var(--ck-mix-fg)
+  );
+  box-shadow:
+    inset 0 0 0 0.0625rem rgba(255, 210, 130, 0.25),
+    inset 0 0 0.5rem rgba(255, 122, 24, 0.28);
+}
+
+user-score-container,
+merit-container {
+  color: var(--ck-head-fg);
+}
+
+user-score-label,
+merit-label {
+  color: var(--ck-head-fg);
+  opacity: 0.78;
+}
+
+user-score-value,
+merit-display {
+  color: color-mix(in oklab, var(--ck-accent) 55%, var(--ck-mix-fg));
+  font-weight: 800;
+  text-shadow: 0 0.04rem 0 rgba(0, 0, 0, 0.25);
+}
+
+donation-container {
+  font-family: 'Bangers', var(--ck-font-fallback, cursive);
+  letter-spacing: 0.03rem;
+  box-shadow: inset 0 0 0.4rem rgba(255, 240, 180, 0.3);
+}
+
+badge-container {
+  box-shadow: inset 0 0 0.5rem rgba(255, 122, 24, 0.16);
+}
+
+icon-container {
+  background-color: var(--ck-user-bg);
+  box-shadow:
+    inset 0 0 0 0.0625rem rgba(255, 200, 120, 0.3),
+    0 0.12rem 0.3rem rgba(0, 0, 0, 0.35);
+}
+
+icon-container > .avatar-initial {
+  color: var(--ck-user-fg);
+}
+
+tail-container {
+  background-color: var(--ck-user-bg);
+}
+
+command {
+  border-left: 0.18rem solid var(--ck-accent);
+  border-radius: 0.15rem 0.45rem 0.15rem 0.45rem;
+  box-shadow: inset 0 0 0.5rem rgba(255, 122, 24, 0.16);
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-radius);
+  box-shadow: var(--ck-shadow);
+}
+
+/* ── Motion (seamless flicker) ──────────────────────────────────────── */
+@keyframes ck-hw-flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  44% {
+    opacity: 0.94;
+  }
+  50% {
+    opacity: 0.99;
+  }
+  56% {
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  chat-message,
+  message-container,
+  message-head,
+  message-body {
+    animation: none !important;
+    transition: none !important;
+  }
+  chat-message {
+    transform: none !important;
+  }
+  message-container {
+    translate: 0 0 !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 3s;
+  --ck-aged-transform: translateY(-0.3rem) rotate(calc(var(--ck-rot, 0deg) * 2)) scale(0.97);
+  --ck-aged-filter: blur(0.22rem) sepia(0.25);
+}
+
+message-head {
+  border-left: 0.22rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 60%, var(--hw-orange));
+}
+username {
+  text-decoration: underline;
+  text-decoration-color: var(--ck-user-accent, var(--ck-user-color-comp));
+  text-decoration-thickness: 0.12rem;
+  text-underline-offset: 0.2rem;
+}
+tail-container {
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 55%, var(--hw-purple));
+  outline-offset: -0.125rem;
+}

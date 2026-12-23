@@ -1,0 +1,21 @@
+[submodule "web/assets/fonts/geist"]
+	path = web/assets/fonts/geist
+	url = https://github.com/vercel/geist-font
+[submodule "web/assets/fonts/orbitron"]
+	path = web/assets/fonts/orbitron
+	url = https://github.com/theleagueof/orbitron
+[submodule "web/assets/fonts/nunito"]
+	path = web/assets/fonts/nunito
+	url = https://github.com/googlefonts/nunito
+[submodule "web/assets/fonts/cormorant"]
+	path = web/assets/fonts/cormorant
+	url = https://github.com/CatharsisFonts/Cormorant
+[submodule "web/assets/fonts/jetbrains-mono"]
+	path = web/assets/fonts/jetbrains-mono
+	url = https://github.com/JetBrains/JetBrainsMono
+[submodule "web/assets/fonts/archivo"]
+	path = web/assets/fonts/archivo
+	url = https://github.com/Omnibus-Type/Archivo
+[submodule "web/assets/fonts/inter"]
+	path = web/assets/fonts/inter
+	url = https://github.com/rsms/inter

@@ -1,0 +1,27 @@
+{
+  "fonts": [
+    { "family": "Anton", "label": "Anton" },
+    { "family": "Archivo Black", "label": "Archivo Black" },
+    { "family": "Bangers", "label": "Bangers" },
+    { "family": "Bebas Neue", "label": "Bebas Neue" },
+    { "family": "Bungee", "label": "Bungee" },
+    { "family": "Caveat", "label": "Caveat" },
+    { "family": "Cinzel", "label": "Cinzel" },
+    { "family": "Comic Neue", "label": "Comic Neue" },
+    { "family": "Cormorant", "label": "Cormorant" },
+    { "family": "EB Garamond", "label": "EB Garamond" },
+    { "family": "Geist", "label": "Geist" },
+    { "family": "IBM Plex Mono", "label": "IBM Plex Mono" },
+    { "family": "IM Fell English", "label": "IM Fell English" },
+    { "family": "Inter", "label": "Inter" },
+    { "family": "JetBrains Mono", "label": "JetBrains Mono" },
+    { "family": "Monoton", "label": "Monoton" },
+    { "family": "Nunito", "label": "Nunito" },
+    { "family": "Orbitron", "label": "Orbitron" },
+    { "family": "Patrick Hand", "label": "Patrick Hand" },
+    { "family": "Press Start 2P", "label": "Press Start 2P" },
+    { "family": "Share Tech Mono", "label": "Share Tech Mono" },
+    { "family": "Special Elite", "label": "Special Elite" },
+    { "family": "VT323", "label": "VT323" }
+  ]
+}

@@ -1,0 +1,311 @@
+/* 12-earth-day — Earth Day, leafy greens, sky and soil.
+ * Organic leafy cards with a vine border, water ripples and a leaf sway.
+ * Dark = forest night/deep green-blue; light = spring sky, green and earth. */
+
+/* ── Dark (fallback + explicit dark) ─────────────────────────────────── */
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Nunito', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Patrick Hand', var(--ck-font-fallback, cursive);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #e7f3e5;
+  --ck-muted: rgba(231, 243, 229, 0.62);
+  --ck-accent: #6fd08c;
+  --ck-accent-2: #e08a5a;
+
+  --ck-border: rgba(170, 230, 180, 0.28);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 1.1rem;
+  --ck-radius-sm: 0.45rem;
+  --ck-shadow: 0 0.25rem 0.6rem rgba(2, 14, 10, 0.45);
+
+  --ck-overlay-bg: rgba(14, 34, 26, 0.9);
+
+  --ck-head-bg: #1d3a2b;
+  --ck-head-fg: #eaf6e8;
+  --ck-head-blend: normal;
+  --ck-body-bg: #142b20;
+  --ck-body-fg: #e8f3e6;
+  --ck-name-fg: #bde8c4;
+
+  --ck-platform-bg: #dff3e2;
+  --ck-platform-fg: #1d6a3a;
+  --ck-badge-bg: #244a37;
+  --ck-badge-fg: #e6f2e4;
+  --ck-badge-panel-bg: rgba(120, 200, 150, 0.12);
+  --ck-rank-bg: #2f7d4f;
+  --ck-rank-fg: #f0fff2;
+  --ck-rank-font: 'Patrick Hand', var(--ck-font-fallback, cursive);
+  --ck-donation-bg: #66c98a;
+  --ck-donation-fg: #0d2217;
+  --ck-command-bg: #0d1f17;
+  --ck-command-fg: #bfe8c7;
+  --ck-flag-key: #7fe0a0;
+
+  --ck-avatar-radius: 0.7rem;
+  --ck-texture: none;
+  --ck-grain: none;
+  --ck-mix-bg: #000000;
+  --ck-mix-fg: #ffffff;
+
+  --ed-leaf: #62b879;
+  --ed-leaf-2: #8fd48a;
+  --ed-sky: #7ec8e3;
+  --ed-soil: #8a5a3b;
+  --ed-ripple: rgba(126, 200, 227, 0.22);
+  --ed-vein: rgba(180, 235, 195, 0.12);
+  --ed-sheen: rgba(255, 255, 255, 0.05);
+  --ed-seed-tint: 16%;
+}
+
+/* ── Light ───────────────────────────────────────────────────────────── */
+:root[data-mode="light"] {
+  --ck-font: 'Nunito', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Patrick Hand', var(--ck-font-fallback, cursive);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #1e3323;
+  --ck-muted: rgba(30, 51, 35, 0.62);
+  --ck-accent: #2e7d4f;
+  --ck-accent-2: #b5622f;
+
+  --ck-border: rgba(46, 125, 79, 0.28);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 1.1rem;
+  --ck-radius-sm: 0.45rem;
+  --ck-shadow: 0 0.2rem 0.5rem rgba(40, 80, 55, 0.18);
+
+  --ck-overlay-bg: rgba(244, 251, 238, 0.94);
+
+  --ck-head-bg: #d9f0dc;
+  --ck-head-fg: #1e3323;
+  --ck-head-blend: normal;
+  --ck-body-bg: #f7fbf2;
+  --ck-body-fg: #213522;
+  --ck-name-fg: #1c5a34;
+
+  --ck-platform-bg: #eaf6ff;
+  --ck-platform-fg: #2a6f8f;
+  --ck-badge-bg: #d8eed9;
+  --ck-badge-fg: #1e3323;
+  --ck-badge-panel-bg: #cfe8d2;
+  --ck-rank-bg: #2e7d4f;
+  --ck-rank-fg: #ffffff;
+  --ck-rank-font: 'Patrick Hand', var(--ck-font-fallback, cursive);
+  --ck-donation-bg: #c9652f;
+  --ck-donation-fg: #ffffff;
+  --ck-command-bg: #eaf4e0;
+  --ck-command-fg: #2b4a2e;
+  --ck-flag-key: #2e7d4f;
+
+  --ck-avatar-radius: 0.7rem;
+  --ck-texture: none;
+  --ck-grain: none;
+  --ck-mix-bg: #ffffff;
+  --ck-mix-fg: #000000;
+
+  --ed-leaf: #3f9a5c;
+  --ed-leaf-2: #6abf69;
+  --ed-sky: #5fb0d6;
+  --ed-soil: #9a6a45;
+  --ed-ripple: rgba(95, 176, 214, 0.24);
+  --ed-vein: rgba(46, 125, 79, 0.14);
+  --ed-sheen: rgba(255, 255, 255, 0.5);
+  --ed-seed-tint: 14%;
+}
+
+/* ── Organic leafy card ──────────────────────────────────────────────── */
+chat-message {
+  padding: 0.55rem 0.75rem;
+}
+
+message-container {
+  animation: ed-leaf-sway var(--ck-speed, 6s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+message-head {
+  position: relative;
+  border-radius: 1.1rem 0.4rem 0.4rem 0.4rem;
+  border-left: 0.2rem solid var(--ed-leaf);
+  background-image:
+    linear-gradient(
+      118deg,
+      color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) var(--ed-seed-tint), transparent),
+      transparent 58%
+    ),
+    radial-gradient(circle at 92% 20%, var(--ed-ripple) 0 0.35rem, transparent 0.5rem),
+    linear-gradient(180deg, var(--ed-sheen), transparent 55%);
+  box-shadow:
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.14),
+    var(--ck-shadow);
+}
+
+/* Vine border: a repeating row of little leaves under the header. */
+message-head::after {
+  content: "";
+  position: absolute;
+  left: 0.25rem;
+  right: 0.25rem;
+  bottom: -0.34rem;
+  height: 0.34rem;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 0.32rem 0.16rem at 50% 50%, var(--ed-leaf) 0 62%, transparent 66%),
+    linear-gradient(90deg, var(--ed-leaf) 0 0.08rem, transparent 0.08rem);
+  background-size: 0.8rem 0.34rem, 0.8rem 0.34rem;
+  background-repeat: repeat-x;
+  opacity: 0.55;
+}
+
+/* Body: soft organic corners, water ripples low in the card. */
+message-body {
+  position: relative;
+  margin-top: 0.35rem;
+  border-radius: 0.4rem 1.1rem 1.1rem 0.4rem / 0.4rem 1.1rem 1.2rem 0.5rem;
+  font-family: 'EB Garamond', var(--ck-font-fallback, serif);
+  font-size: 1.15rem;
+  line-height: 1.4;
+  background-color: var(--ck-body-bg);
+  background-image:
+    repeating-radial-gradient(
+      circle at 88% 118%,
+      transparent 0,
+      transparent 0.85rem,
+      var(--ed-ripple) 0.87rem,
+      var(--ed-ripple) 0.92rem,
+      transparent 0.94rem,
+      transparent 1.4rem
+    ),
+    linear-gradient(160deg, var(--ed-sheen), transparent 45%);
+  box-shadow:
+    inset 0 0.0625rem 0 rgba(255, 255, 255, 0.16),
+    inset 0 -0.08rem 0 rgba(0, 0, 0, 0.14),
+    var(--ck-shadow);
+  padding-top: 1rem;
+}
+
+/* Leaf corner motif (seeded leaf silhouette, sways gently). */
+message-body::before {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  background:
+    linear-gradient(135deg, transparent 48%, var(--ck-body-bg) 49% 51%, transparent 52%),
+    var(--ck-user-color, var(--ed-leaf));
+  border-radius: 0 70% 0 70%;
+  opacity: 0.5;
+  pointer-events: none;
+  transform-origin: 0 100%;
+  animation: ed-sprout var(--ck-speed, 6s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+/* Small leaf sprig along the bottom edge. */
+message-body::after {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  bottom: 0.4rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--ed-leaf);
+  border-radius: 0 70% 0 70%;
+  opacity: 0.35;
+  pointer-events: none;
+  transform: rotate(28deg);
+}
+
+username {
+  font-weight: 800;
+  letter-spacing: 0.01rem;
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: 0.7rem 0.3rem 0.7rem 0.3rem;
+}
+
+badge-container {
+  background-color: var(--ck-badge-panel-bg);
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: 0.7rem;
+}
+
+command {
+  border-left: 0.2rem solid var(--ed-leaf);
+  border-radius: 0.3rem 0.8rem 0.3rem 0.8rem;
+  font-family: 'Patrick Hand', var(--ck-font-fallback, cursive);
+  font-size: 1rem;
+}
+
+icon-container {
+  border: 0.125rem solid color-mix(in oklab, var(--ck-user-color, var(--ed-leaf)) 45%, var(--ck-mix-bg));
+  box-shadow: inset 0 0 0 0.125rem rgba(143, 212, 138, 0.2);
+}
+
+user-score-container,
+merit-container {
+  color: var(--ck-head-fg);
+}
+
+tail-container {
+  opacity: 0.75;
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-radius);
+  box-shadow: var(--ck-shadow);
+}
+
+/* ── Seamless leaf sway / sprout ─────────────────────────────────────── */
+@keyframes ed-leaf-sway {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  35% { transform: translateX(0.05rem) rotate(0.18deg); }
+  70% { transform: translateX(-0.05rem) rotate(-0.18deg); }
+}
+
+@keyframes ed-sprout {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(8deg) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  chat-message,
+  message-container,
+  message-body::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  chat-message {
+    transform: none !important;
+  }
+  message-body::before {
+    transform: none !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 2.4s;
+  --ck-aged-transform: translateY(-0.5rem) rotate(calc(var(--ck-rot, 0deg) * 2)) scale(0.95);
+  --ck-aged-filter: blur(0.1rem);
+}
+
+message-head {
+  border-left-color: color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ed-leaf));
+}
+username {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 70%, var(--ed-leaf));
+  text-decoration-thickness: 0.09rem;
+  text-underline-offset: 0.18rem;
+}

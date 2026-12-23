@@ -1,0 +1,419 @@
+/* abyss-explosion — user-colour bioluminescent explosion.
+ * Standalone derivative of abyss-bloom: the whole message (header, body,
+ * borders, text, icon, badges, tail, blooms) is driven by the speaker's colour,
+ * mixed safely with the mode background/foreground in OKLab. Dark = deep ocean
+ * burst; light = bright sunlit bloom with dark ink. */
+
+/* ── Dark (fallback + explicit dark) ──────────────────────────────────── */
+:root, :root[data-mode="dark"] {
+  --ck-font: 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'JetBrains Mono', var(--ck-font-fallback, monospace);
+
+  --ck-fg: #d9f7ff;
+  --ck-muted: rgba(150, 230, 255, 0.6);
+  --ck-accent: #38f0d0;
+  --ck-accent-2: #4fc3ff;
+
+  --ck-border: rgba(56, 240, 208, 0.3);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.85rem;
+  --ck-radius-sm: 0.45rem;
+  --ck-shadow: 0 0.35rem 1rem rgba(0, 20, 30, 0.55);
+
+  --ck-overlay-bg: rgba(3, 20, 32, 0.85);
+
+  --ck-head-bg: rgba(6, 30, 46, 0.72);
+  --ck-head-fg: #d9f7ff;
+  --ck-head-blend: screen;
+  --ck-body-bg: rgba(2, 14, 22, 0.82);
+  --ck-body-fg: #d7f3fb;
+  --ck-name-fg: #9dfbea;
+
+  --ck-platform-bg: rgba(79, 195, 255, 0.18);
+  --ck-platform-fg: #9fe4ff;
+  --ck-badge-bg: rgba(56, 240, 208, 0.16);
+  --ck-badge-fg: #b6fff0;
+  --ck-badge-panel-bg: rgba(2, 16, 26, 0.8);
+  --ck-rank-bg: rgba(79, 195, 255, 0.2);
+  --ck-rank-fg: #aee8ff;
+  --ck-rank-font: 'JetBrains Mono', var(--ck-font-fallback, monospace);
+  --ck-donation-bg: rgba(56, 240, 208, 0.22);
+  --ck-donation-fg: #d6fff4;
+  --ck-command-bg: rgba(2, 18, 30, 0.85);
+  --ck-command-fg: #a8e9ff;
+  --ck-flag-key: #38f0d0;
+
+  --ck-avatar-radius: 0.75rem;
+  --ck-texture: none;
+}
+
+/* ── Light: shallow sunlit water ──────────────────────────────────────── */
+:root[data-mode="light"] {
+  --ck-font: 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'JetBrains Mono', var(--ck-font-fallback, monospace);
+
+  --ck-fg: #0c3b47;
+  --ck-muted: rgba(12, 59, 71, 0.62);
+  --ck-accent: #0b8f86;
+  --ck-accent-2: #1f7fb3;
+
+  --ck-border: rgba(11, 143, 134, 0.3);
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.85rem;
+  --ck-radius-sm: 0.45rem;
+  --ck-shadow: 0 0.4rem 1.4rem rgba(20, 90, 110, 0.18);
+
+  --ck-overlay-bg: rgba(226, 247, 250, 0.9);
+
+  --ck-head-bg: rgba(200, 235, 240, 0.82);
+  --ck-head-fg: #0c3b47;
+  --ck-head-blend: multiply;
+  --ck-body-bg: rgba(206, 234, 240, 0.86);
+  --ck-body-fg: #0c3b47;
+  --ck-name-fg: #045e63;
+
+  --ck-platform-bg: rgba(31, 127, 179, 0.16);
+  --ck-platform-fg: #0a5a80;
+  --ck-badge-bg: rgba(11, 143, 134, 0.16);
+  --ck-badge-fg: #0a5f58;
+  --ck-badge-panel-bg: rgba(196, 230, 236, 0.85);
+  --ck-rank-bg: rgba(31, 127, 179, 0.18);
+  --ck-rank-fg: #0a4f70;
+  --ck-rank-font: 'JetBrains Mono', var(--ck-font-fallback, monospace);
+  --ck-donation-bg: rgba(11, 143, 134, 0.2);
+  --ck-donation-fg: #07524c;
+  --ck-command-bg: rgba(200, 232, 238, 0.85);
+  --ck-command-fg: #073a44;
+  --ck-flag-key: #0b7f78;
+
+  --ck-avatar-radius: 0.75rem;
+  --ck-texture: none;
+}
+
+/* Backgrounds are confined to the message panels (no feed/row washes). */
+chat-message {
+  rotate: var(--ck-rot, 0deg);
+  /* Everything below derives from the speaker's colour + safe mode mixes. */
+  --ae-user: var(--ck-user-color, var(--ck-accent));
+  --ae-bg: color-mix(in oklab, var(--ae-user) 42%, var(--ck-mix-bg));
+  --ae-bg-deep: color-mix(in oklab, var(--ae-user) 28%, var(--ck-mix-bg));
+  --ae-fg: color-mix(in oklab, var(--ae-user) 62%, var(--ck-mix-fg));
+  --ae-border: color-mix(in oklab, var(--ae-user) 55%, var(--ck-mix-bg));
+  --ae-glow: color-mix(in oklab, var(--ae-user) 60%, transparent);
+  --ck-user-bg: color-mix(in oklab, var(--ae-user) 45%, var(--ck-mix-bg));
+  --ck-user-fg: color-mix(in oklab, var(--ae-user) 62%, var(--ck-mix-fg));
+}
+
+message-container {
+  translate: var(--ck-ox, 0rem) var(--ck-oy, 0rem);
+}
+
+/* ── Header: user-coloured glass with caustic streaks ─────────────────── */
+message-head {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ck-radius);
+  background-color: var(--ae-bg);
+  background-image: linear-gradient(180deg,
+    color-mix(in oklab, var(--ae-user) 34%, transparent), transparent 52%);
+  border-color: var(--ae-border);
+  box-shadow:
+    inset 0 0.0625rem 0 color-mix(in oklab, var(--ae-user) 55%, transparent),
+    var(--ck-shadow);
+}
+
+/* Always user-coloured, even when the user supplied a separate head colour. */
+chat-message[data-head-color="1"] message-head {
+  background-color: var(--ae-bg);
+}
+
+message-head::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(60deg,
+    transparent 0, transparent 1.5rem,
+    color-mix(in oklab, var(--ae-user) 55%, transparent) 1.5rem,
+    color-mix(in oklab, var(--ae-user) 55%, transparent) 1.56rem,
+    transparent 1.56rem, transparent 3rem);
+  mix-blend-mode: screen;
+  opacity: 0.45;
+  animation: ck-ae-caustic var(--ck-speed, 5s) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+message-head > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Body: user-coloured deep panel with exploding blooms ─────────────── */
+message-body {
+  position: relative;
+  overflow: hidden;
+  transform: skewX(var(--ck-skew, 0deg));
+  border-radius: var(--ck-radius);
+  border-color: var(--ae-border);
+  background-color: var(--ae-bg-deep);
+  color: color-mix(in oklab, var(--ck-body-fg) 58%, var(--ae-fg));
+  background-image:
+    var(--ck-grain, none),
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--ae-user) 26%, transparent), transparent 42%),
+    repeating-linear-gradient(-60deg,
+      transparent 0, transparent 2.4rem,
+      color-mix(in oklab, var(--ae-user) 22%, transparent) 2.4rem,
+      color-mix(in oklab, var(--ae-user) 22%, transparent) 2.46rem,
+      transparent 2.46rem, transparent 4.8rem);
+  background-blend-mode: overlay, normal, normal;
+  box-shadow: inset 0 0 0.9rem color-mix(in oklab, var(--ae-user) 22%, transparent);
+}
+
+message-body > * {
+  position: relative;
+  z-index: 1;
+}
+
+message-body::before,
+message-body::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+
+message-body::before {
+  background-image:
+    radial-gradient(circle at calc(14% + var(--ck-hue, 0) * 0.14%) 26%,
+      color-mix(in oklab, var(--ae-user) 62%, transparent), transparent 58%),
+    radial-gradient(circle at calc(68% + var(--ck-pattern, 0) * 2%) 70%,
+      color-mix(in oklab, var(--ae-user) 48%, transparent), transparent 56%);
+  animation: ck-ae-burst-a calc(var(--ck-speed, 5s) * 2) ease-in-out var(--ck-delay, 0s) infinite;
+}
+
+message-body::after {
+  background-image:
+    radial-gradient(circle at calc(36% + var(--ck-hue, 0) * 0.1%) 78%,
+      color-mix(in oklab, var(--ae-user) 42%, transparent), transparent 54%),
+    radial-gradient(circle at calc(84% - var(--ck-hue, 0) * 0.08%) 18%,
+      color-mix(in oklab, var(--ae-user) 38%, transparent), transparent 50%);
+  animation: ck-ae-burst-b calc(var(--ck-speed, 5s) * 2.6) ease-in-out calc(var(--ck-delay, 0s) + 0.6s) infinite;
+}
+
+/* ── User-coloured trim ───────────────────────────────────────────────── */
+username {
+  color: color-mix(in oklab, var(--ck-name-color, var(--ck-name-fg)) 55%, var(--ae-fg));
+  text-shadow: 0 0 0.5rem color-mix(in oklab, var(--ae-user) 45%, transparent);
+}
+
+/* Coloured avatar: keep the user's picture, tint it toward their colour. */
+icon-container {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--ck-avatar-radius);
+  box-shadow: 0 0 0 0.0625rem color-mix(in oklab, var(--ae-user) 65%, var(--ck-mix-bg));
+}
+
+icon-container > img,
+icon-container > .avatar-initial {
+  filter: saturate(1.15);
+}
+
+icon-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: var(--ae-user);
+  mix-blend-mode: color;
+  opacity: 0.35;
+}
+
+/* Rounded everywhere: no sharp square corners. */
+tail-container {
+  background-color: var(--ck-user-bg);
+  border-radius: var(--ck-radius-sm);
+  overflow: hidden;
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container,
+badge-container,
+command {
+  border-radius: var(--ck-radius-sm);
+}
+
+platform-info {
+  background-color: color-mix(in oklab,
+    color-mix(in oklab, var(--ae-user) 45%, var(--ck-platform-bg)) 45%,
+    var(--ck-mix-bg));
+  color: color-mix(in oklab,
+    color-mix(in oklab, var(--ae-user) 45%, var(--ck-platform-fg)) 62%,
+    var(--ck-mix-fg));
+  box-shadow: inset 0 0 0.5rem color-mix(in oklab, var(--ae-user) 25%, transparent);
+}
+
+user-rank-container {
+  background-color: color-mix(in oklab,
+    color-mix(in oklab, var(--ck-rank-color, var(--ae-user)) 45%, var(--ae-user)) 45%,
+    var(--ck-mix-bg));
+  color: color-mix(in oklab,
+    color-mix(in oklab, var(--ck-rank-color, var(--ae-user)) 45%, var(--ae-user)) 62%,
+    var(--ck-mix-fg));
+  box-shadow: inset 0 0 0.5rem color-mix(in oklab, var(--ae-user) 25%, transparent);
+}
+
+user-perms {
+  background-color: color-mix(in oklab,
+    color-mix(in oklab, var(--ck-perm-color, var(--ae-user)) 45%, var(--ae-user)) 45%,
+    var(--ck-mix-bg));
+  color: color-mix(in oklab,
+    color-mix(in oklab, var(--ck-perm-color, var(--ae-user)) 45%, var(--ae-user)) 62%,
+    var(--ck-mix-fg));
+}
+
+donation-container {
+  background-color: color-mix(in oklab,
+    color-mix(in oklab, var(--ae-user) 45%, var(--ck-donation-bg)) 45%,
+    var(--ck-mix-bg));
+  color: color-mix(in oklab,
+    color-mix(in oklab, var(--ae-user) 45%, var(--ck-donation-fg)) 62%,
+    var(--ck-mix-fg));
+}
+
+badge-container {
+  background-color: color-mix(in oklab, var(--ae-user) 18%, var(--ck-badge-panel-bg));
+  box-shadow: inset 0 0 0.6rem color-mix(in oklab, var(--ae-user) 25%, transparent);
+}
+
+command {
+  background-color: color-mix(in oklab, var(--ae-user) 14%, var(--ck-command-bg));
+  color: color-mix(in oklab, var(--ck-command-fg) 62%, var(--ae-fg));
+  border-left: 0.125rem solid color-mix(in oklab, var(--ae-user) 60%, var(--ck-mix-bg));
+}
+
+#status {
+  box-shadow: 0 0 0 0.0625rem color-mix(in oklab, var(--ae-user) 35%, var(--ck-mix-bg));
+}
+
+#theme-bar,
+.ck-dropdown {
+  box-shadow: var(--ck-shadow);
+}
+
+/* ── Light overrides ──────────────────────────────────────────────────── */
+:root[data-mode="light"] message-head {
+  background-image: linear-gradient(180deg,
+    color-mix(in oklab, var(--ae-user) 22%, transparent), transparent 52%);
+}
+
+:root[data-mode="light"] message-head::after {
+  mix-blend-mode: normal;
+  opacity: 0.32;
+}
+
+:root[data-mode="light"] message-body {
+  background-image:
+    var(--ck-grain, none),
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--ae-user) 16%, transparent), transparent 42%),
+    repeating-linear-gradient(-60deg,
+      transparent 0, transparent 2.4rem,
+      color-mix(in oklab, var(--ae-user) 14%, transparent) 2.4rem,
+      color-mix(in oklab, var(--ae-user) 14%, transparent) 2.46rem,
+      transparent 2.46rem, transparent 4.8rem);
+}
+
+:root[data-mode="light"] message-body::before {
+  background-image:
+    radial-gradient(circle at calc(14% + var(--ck-hue, 0) * 0.14%) 26%,
+      color-mix(in oklab, var(--ae-user) 34%, transparent), transparent 58%),
+    radial-gradient(circle at calc(68% + var(--ck-pattern, 0) * 2%) 70%,
+      color-mix(in oklab, var(--ae-user) 26%, transparent), transparent 56%);
+}
+
+:root[data-mode="light"] message-body::after {
+  background-image:
+    radial-gradient(circle at calc(36% + var(--ck-hue, 0) * 0.1%) 78%,
+      color-mix(in oklab, var(--ae-user) 24%, transparent), transparent 54%),
+    radial-gradient(circle at calc(84% - var(--ck-hue, 0) * 0.08%) 18%,
+      color-mix(in oklab, var(--ae-user) 20%, transparent), transparent 50%);
+}
+
+:root[data-mode="light"] username {
+  text-shadow: 0 0 0.35rem color-mix(in oklab, var(--ae-user) 30%, transparent);
+}
+
+:root[data-mode="light"] platform-info,
+:root[data-mode="light"] user-rank-container,
+:root[data-mode="light"] donation-container,
+:root[data-mode="light"] badge-container,
+:root[data-mode="light"] message-body,
+:root[data-mode="light"] #status {
+  box-shadow: none;
+}
+
+/* ── Motion ───────────────────────────────────────────────────────────── */
+@keyframes ck-ae-caustic {
+  0%, 100% { transform: translate(-1.5%, 1%); opacity: 0.35; }
+  50% { transform: translate(2%, -1.5%); opacity: 0.6; }
+}
+
+@keyframes ck-ae-burst-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.55; }
+  50% { transform: translate3d(3%, -4%, 0) scale(1.18); opacity: 0.95; }
+}
+
+@keyframes ck-ae-burst-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1.1); opacity: 0.7; }
+  50% { transform: translate3d(-3.5%, 3%, 0) scale(0.92); opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  message-head::after,
+  message-body::before,
+  message-body::after {
+    animation: none !important;
+  }
+  chat-message {
+    rotate: 0deg !important;
+  }
+  message-body {
+    transform: none !important;
+  }
+  message-container {
+    translate: 0 0 !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 3s;
+  --ck-aged-transform: translateY(-0.9rem) scale(0.94);
+  --ck-aged-filter: blur(0.25rem);
+}
+
+chat-message {
+  --ae-accent: color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp, var(--ck-user-color, var(--ck-accent)))) 55%, var(--ck-accent));
+}
+message-head {
+  border-left: 0.2rem solid var(--ae-accent);
+}
+username {
+  text-decoration: underline;
+  text-decoration-color: var(--ae-accent);
+  text-decoration-thickness: 0.1rem;
+  text-underline-offset: 0.2rem;
+}
+tail-container {
+  outline: 0.125rem solid var(--ae-accent);
+  outline-offset: -0.125rem;
+}

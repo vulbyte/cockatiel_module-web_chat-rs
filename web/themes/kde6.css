@@ -1,0 +1,151 @@
+/* kde6 — KDE Plasma 6 Breeze: crisp flat panels, compact radii, Noto Sans
+ * type and the Breeze blue accent. Static (no motion). */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Noto Sans', 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Noto Sans Mono', 'JetBrains Mono', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #eff0f1;
+  --ck-muted: #a7adb4;
+  --ck-accent: #3daee9;
+  --ck-accent-2: #f67400;
+
+  --ck-border: #31363b;
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.25rem;
+  --ck-radius-sm: 0.15rem;
+  --ck-shadow: 0 0.1rem 0.3rem rgba(0, 0, 0, 0.35);
+
+  --ck-overlay-bg: #232629;
+
+  --ck-head-bg: #2a2e32;
+  --ck-head-fg: #eff0f1;
+  --ck-head-blend: normal;
+  --ck-body-bg: #232629;
+  --ck-body-fg: #eff0f1;
+  --ck-name-fg: #eff0f1;
+
+  --ck-platform-bg: #31363b;
+  --ck-platform-fg: #eff0f1;
+  --ck-badge-bg: #31363b;
+  --ck-badge-fg: #eff0f1;
+  --ck-badge-panel-bg: #1b1e20;
+  --ck-rank-bg: #3daee9;
+  --ck-rank-fg: #06141b;
+  --ck-rank-font: 'Noto Sans', 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #3daee9;
+  --ck-donation-fg: #06141b;
+  --ck-command-bg: #1b1e20;
+  --ck-command-fg: #3daee9;
+  --ck-flag-key: #3daee9;
+
+  --ck-avatar-radius: 0.2rem;
+  --ck-texture: none;
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'Noto Sans', 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Noto Sans Mono', 'JetBrains Mono', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #232629;
+  --ck-muted: rgba(35, 38, 41, 0.6);
+  --ck-accent: #3daee9;
+  --ck-accent-2: #f67400;
+
+  --ck-border: #c7c9cb;
+  --ck-border-width: 0.0625rem;
+  --ck-radius: 0.25rem;
+  --ck-radius-sm: 0.15rem;
+  --ck-shadow: 0 0.1rem 0.25rem rgba(0, 0, 0, 0.12);
+
+  --ck-overlay-bg: #eff0f1;
+
+  --ck-head-bg: #fcfcfc;
+  --ck-head-fg: #232629;
+  --ck-head-blend: normal;
+  --ck-body-bg: #eff0f1;
+  --ck-body-fg: #232629;
+  --ck-name-fg: #232629;
+
+  --ck-platform-bg: #e1e3e4;
+  --ck-platform-fg: #232629;
+  --ck-badge-bg: #e1e3e4;
+  --ck-badge-fg: #232629;
+  --ck-badge-panel-bg: #d6d8da;
+  --ck-rank-bg: #3daee9;
+  --ck-rank-fg: #ffffff;
+  --ck-rank-font: 'Noto Sans', 'Inter', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #3daee9;
+  --ck-donation-fg: #ffffff;
+  --ck-command-bg: #e1e3e4;
+  --ck-command-fg: #232629;
+  --ck-flag-key: #2980b9;
+
+  --ck-avatar-radius: 0.2rem;
+  --ck-texture: none;
+}
+
+/* ── Breeze panels ──────────────────────────────────────────────────── */
+chat-message {
+  padding: 0.55rem 0.65rem;
+}
+
+message-head {
+  border-radius: var(--ck-radius) var(--ck-radius) 0 0;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 50%);
+  box-shadow: var(--ck-shadow);
+}
+
+message-body {
+  margin-top: 0;
+  border-top: 0;
+  border-radius: 0 0 var(--ck-radius) var(--ck-radius);
+  color: var(--ck-body-fg);
+  font-size: 1.05rem;
+  line-height: 1.4;
+  box-shadow: var(--ck-shadow);
+}
+
+/* ── Breeze controls ────────────────────────────────────────────────── */
+username {
+  font-weight: 600;
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-radius-sm);
+}
+
+badge-container {
+  background: transparent;
+}
+
+command {
+  border: 0.0625rem solid var(--ck-border);
+  border-radius: var(--ck-radius-sm);
+}
+
+icon-container {
+  border: 0.0625rem solid var(--ck-border);
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  box-shadow: var(--ck-shadow);
+}
+
+message-head {
+  border-left: 0.2rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ck-accent));
+}
+tail-container {
+  background-color: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 45%, var(--ck-mix-bg));
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 65%, var(--ck-accent));
+  outline-offset: -0.125rem;
+}

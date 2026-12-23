@@ -1,0 +1,278 @@
+/* halftone — comic book: halftone dot fields, thick ink outlines, speech
+ * bubbles with tails, bold panel shadows and primary red/yellow/blue. */
+
+:root,
+:root[data-mode="dark"] {
+  --ck-font: 'Comic Neue', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Comic Neue', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #f4f1e6;
+  --ck-muted: rgba(244, 241, 230, 0.62);
+  --ck-accent: #ffe14d;
+  --ck-accent-2: #ff3b3b;
+
+  --ck-border: #08080c;
+  --ck-border-width: 0.1875rem;
+  --ck-radius: 0.9rem;
+  --ck-radius-sm: 0.5rem;
+  --ck-shadow: 0.4rem 0.4rem 0 0 #08080c;
+
+  --ck-overlay-bg: rgba(20, 20, 26, 0.92);
+
+  --ck-head-bg: #1a1a22;
+  --ck-head-fg: #ffe14d;
+  --ck-head-blend: normal;
+  --ck-body-bg: #23232d;
+  --ck-body-fg: #f4f1e6;
+  --ck-name-fg: #ffe14d;
+
+  --ck-platform-bg: #ff3b3b;
+  --ck-platform-fg: #ffffff;
+  --ck-badge-bg: #4d7bff;
+  --ck-badge-fg: #ffffff;
+  --ck-badge-panel-bg: #101017;
+  --ck-rank-bg: #ffe14d;
+  --ck-rank-fg: #08080c;
+  --ck-rank-font: 'Bangers', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #ff3b3b;
+  --ck-donation-fg: #ffffff;
+  --ck-command-bg: #08080c;
+  --ck-command-fg: #ffe14d;
+  --ck-flag-key: #ffe14d;
+
+  --ck-avatar-radius: 0.35rem;
+  --ck-texture: none;
+
+  --ht-ink: #08080c;
+  --ht-dot: rgba(255, 255, 255, 0.16);
+  --ht-shadow: #08080c;
+  --ht-chip-bg: #101017;
+  --ht-chip-fg: #f4f1e6;
+  --ht-chip-border: #ffe14d;
+}
+
+:root[data-mode="light"] {
+  --ck-font: 'Comic Neue', var(--ck-font-fallback, sans-serif);
+  --ck-font-mono: 'Comic Neue', var(--ck-font-fallback, monospace);
+  --ck-font-fallback: sans-serif;
+
+  --ck-fg: #16130d;
+  --ck-muted: rgba(22, 19, 13, 0.6);
+  --ck-accent: #d62020;
+  --ck-accent-2: #1f5be0;
+
+  --ck-border: #16130d;
+  --ck-border-width: 0.1875rem;
+  --ck-radius: 0.9rem;
+  --ck-radius-sm: 0.5rem;
+  --ck-shadow: 0.4rem 0.4rem 0 0 #16130d;
+
+  --ck-overlay-bg: rgba(255, 253, 244, 0.94);
+
+  --ck-head-bg: #ffe14d;
+  --ck-head-fg: #16130d;
+  --ck-head-blend: normal;
+  --ck-body-bg: #fffdf4;
+  --ck-body-fg: #16130d;
+  --ck-name-fg: #d62020;
+
+  --ck-platform-bg: #d62020;
+  --ck-platform-fg: #ffffff;
+  --ck-badge-bg: #1f5be0;
+  --ck-badge-fg: #ffffff;
+  --ck-badge-panel-bg: #f0e9d2;
+  --ck-rank-bg: #1f5be0;
+  --ck-rank-fg: #ffffff;
+  --ck-rank-font: 'Bangers', var(--ck-font-fallback, sans-serif);
+  --ck-donation-bg: #ffc93c;
+  --ck-donation-fg: #16130d;
+  --ck-command-bg: #ffe14d;
+  --ck-command-fg: #16130d;
+  --ck-flag-key: #d62020;
+
+  --ck-avatar-radius: 0.35rem;
+  --ck-texture: none;
+
+  --ht-ink: #16130d;
+  --ht-dot: rgba(22, 19, 13, 0.2);
+  --ht-shadow: #16130d;
+  --ht-chip-bg: #fffdf4;
+  --ht-chip-fg: #16130d;
+  --ht-chip-border: #16130d;
+}
+
+/* ── ink-outlined panels ────────────────────────────────────────────── */
+chat-message {
+  padding: 0.85rem 1.1rem;
+}
+
+message-head {
+  position: relative;
+  border-style: solid;
+  border-radius: 0.9rem 0.9rem 0.3rem 0.9rem;
+  --ht-dot-head: calc(0.07rem + var(--ck-noise, 0.5) * 0.05rem);
+  --ht-cell-head: calc(0.42rem + var(--ck-noise, 0.5) * 0.16rem);
+  --ht-off-x-head: calc(var(--ck-pattern, 0) * 0.0625rem + var(--ck-noise, 0.5) * 0.6rem + var(--ck-msg-hue, 0) * 0.01rem);
+  --ht-off-y-head: calc(var(--ck-msg-hue, 0) * 0.012rem);
+  background-image: radial-gradient(
+    var(--ht-dot) var(--ht-dot-head),
+    transparent var(--ht-dot-head)
+  );
+  background-size: var(--ht-cell-head) var(--ht-cell-head);
+  background-position: var(--ht-off-x-head) var(--ht-off-y-head);
+  box-shadow: 0.35rem 0.35rem 0 0 var(--ht-shadow);
+}
+
+/* speech bubble body + tail */
+message-body {
+  position: relative;
+  border-style: solid;
+  border-radius: 1.1rem;
+  --ht-dot-body: calc(0.065rem + var(--ck-noise, 0.5) * 0.04rem);
+  --ht-cell-body: calc(0.4rem + var(--ck-noise, 0.5) * 0.14rem);
+  --ht-off-x-body: calc(var(--ck-noise, 0.5) * 0.5rem + var(--ck-msg-hue, 0) * 0.014rem);
+  --ht-off-y-body: calc(var(--ck-noise, 0.5) * 0.4rem + var(--ck-msg-hue, 0) * -0.01rem);
+  background-image:
+    radial-gradient(var(--ht-dot) var(--ht-dot-body), transparent var(--ht-dot-body)),
+    var(--ck-grain);
+  background-size: var(--ht-cell-body) var(--ht-cell-body), auto;
+  background-position: var(--ht-off-x-body) var(--ht-off-y-body), 0 0;
+  background-blend-mode: normal, overlay;
+  box-shadow: 0.4rem 0.4rem 0 0 var(--ht-shadow);
+  font-size: 1.35rem;
+  line-height: 1.25;
+  margin-top: 0.35rem;
+}
+
+message-body::before {
+  content: "";
+  position: absolute;
+  top: 1.15rem;
+  left: -0.6rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  background: var(--ck-body-bg);
+  border-left: var(--ck-border-width) solid var(--ht-ink);
+  border-bottom: var(--ck-border-width) solid var(--ht-ink);
+  transform: rotate(45deg);
+}
+
+/* ── comic type ─────────────────────────────────────────────────────── */
+username {
+  font-family: 'Bangers', var(--ck-font-fallback, sans-serif);
+  font-size: 1.7rem;
+  letter-spacing: 0.02rem;
+  text-transform: uppercase;
+  /* room for the glyph + ink shadow so the final letter is not clipped */
+  padding-right: 0.18rem;
+  text-shadow:
+    0.09375rem 0.09375rem 0 hsl(var(--ck-hue, 4) 80% 45% / 0.55);
+}
+
+/* Contrast chips for the name, score and rep so yellow text stays legible. */
+username-container,
+user-score-container,
+merit-container {
+  background: var(--ht-chip-bg);
+  color: var(--ht-chip-fg);
+  border: 0.125rem solid var(--ht-chip-border);
+  border-radius: 0.4rem;
+  box-shadow: 0.12rem 0.12rem 0 0 var(--ht-shadow);
+  padding: 0.05rem 0.55rem;
+  box-sizing: border-box;
+  line-height: 1.2;
+}
+
+user-score-label,
+merit-label {
+  color: var(--ht-chip-fg);
+  opacity: 0.78;
+}
+
+user-score-value,
+merit-display {
+  color: var(--ht-chip-fg);
+}
+
+platform-info,
+user-perms,
+user-rank-container,
+donation-container {
+  font-family: 'Bangers', var(--ck-font-fallback, sans-serif);
+  letter-spacing: 0.04rem;
+  text-transform: uppercase;
+  border: 0.125rem solid var(--ht-ink);
+  border-radius: 0.35rem;
+  box-shadow: 0.15rem 0.15rem 0 0 var(--ht-shadow);
+}
+
+command {
+  border: 0.125rem solid var(--ht-ink);
+  border-radius: 0.4rem;
+  box-shadow: 0.15rem 0.15rem 0 0 var(--ht-shadow);
+  font-family: 'Bangers', var(--ck-font-fallback, monospace);
+  letter-spacing: 0.04rem;
+  font-size: 1rem;
+}
+
+badge-container {
+  border: 0.125rem solid var(--ht-ink);
+  border-radius: 0.4rem;
+  box-shadow: 0.15rem 0.15rem 0 0 var(--ht-shadow);
+}
+
+icon-container {
+  position: relative;
+  overflow: hidden;
+  border: var(--ck-border-width) solid var(--ht-ink);
+}
+
+/* color halftone screen over the avatar */
+icon-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle, var(--ht-dot) 0.055rem, transparent 0.06rem);
+  background-size: 0.2rem 0.2rem;
+  opacity: 0.9;
+}
+
+#status,
+#theme-bar,
+.ck-dropdown {
+  border: 0.125rem solid var(--ht-ink);
+  border-radius: 0.5rem;
+  box-shadow: 0.2rem 0.2rem 0 0 var(--ht-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  message-container,
+  chat-message {
+    animation: none !important;
+    transition: none !important;
+  }
+  chat-message {
+    transform: none !important;
+  }
+}
+
+/* aged-message fade */
+chat-message.ck-aged {
+  --ck-aged-duration: 1.9s;
+  --ck-aged-transform: scale(1.05) rotate(var(--ck-rot, 0deg));
+  --ck-aged-filter: blur(0.2rem);
+}
+
+message-head {
+  border-left: 0.25rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 70%, var(--ht-ink));
+}
+username-container {
+  border-color: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 55%, var(--ht-ink));
+}
+tail-container {
+  background-color: color-mix(in oklab, var(--ck-user-color, var(--ck-accent)) 45%, var(--ck-mix-bg));
+  outline: 0.125rem solid color-mix(in oklab, var(--ck-user-accent, var(--ck-user-color-comp)) 70%, var(--ht-ink));
+  outline-offset: -0.125rem;
+}
